@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Media;
+use GdImage;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use RuntimeException;
+
+/**
+ * Turns an image file into responsive WebP variants on the "public" disk.
+ *
+ * Seed images are identified by a "source" key such as "2025/05/dunkeld" (path without
+ * extension). If no file exists for a key yet, a placeholder record is created and
+ * "php artisan media:import" fills it in once the file is available.
+ */
+class MediaLibrary
+{
+    private const WIDTHS = [480, 800, 1200, 1920];
+
+    private const QUALITY = 78;
+
+    /** @var array<string, array<string, string>> file index per directory */
+    private array $indexes = [];
+
+    /** Create (or update) a Media record from an image file. */
+    public function ingest(string $path, string $alt = '', ?string $source = null, ?Media $media = null): Media
+    {
+        $image = $this->read($path);
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $max = min($width, max(self::WIDTHS));
+
+        $variants = collect(self::WIDTHS)->filter(fn ($w) => $w < $max)->push($max)->values()->all();
+        $directory = 'media/'.Str::slug(pathinfo($source ?? $path, PATHINFO_FILENAME)).'-'.substr(md5_file($path), 0, 10);
+        $disk = Storage::disk('public');
+        $disk->makeDirectory($directory);
+
+        foreach ($variants as $w) {
+            $h = max(1, (int) round($height * $w / $width));
+            $canvas = imagecreatetruecolor($w, $h);
+            imagealphablending($canvas, false);
+            imagesavealpha($canvas, true);
+            imagecopyresampled($canvas, $image, 0, 0, 0, 0, $w, $h, $width, $height);
+            imagewebp($canvas, $disk->path("{$directory}/{$w}.webp"), self::QUALITY);
+        }
+
+        $media ??= $source ? Media::firstOrNew(['source' => $source]) : new Media;
+        $media->fill([
+            'source' => $source,
+            'directory' => $directory,
+            'width' => $max,
+            'height' => max(1, (int) round($height * $max / $width)),
+            'variants' => $variants,
+            'alt' => $alt !== '' ? $alt : ($media->alt ?? ''),
+            'is_placeholder' => false,
+        ])->save();
+
+        return $media;
+    }
+
+    /** Resolve a seed image key to a Media record, creating a placeholder when the file is missing. */
+    public function fromSource(string $source, string $alt, int $width = 1200, int $height = 800): Media
+    {
+        $source = $this->key($source);
+        $existing = Media::where('source', $source)->first();
+
+        if ($existing && ! $existing->is_placeholder) {
+            return $existing;
+        }
+
+        if ($file = $this->find($source)) {
+            return $this->ingest($file, $alt, $source, $existing);
+        }
+
+        return $existing ?? Media::create([
+            'source' => $source,
+            'alt' => $alt,
+            'width' => $width,
+            'height' => $height,
+            'is_placeholder' => true,
+        ]);
+    }
+
+    /** Locate the file for a source key in the committed seed images or the import folder. */
+    public function find(string $source): ?string
+    {
+        foreach ([database_path('seeders/media'), storage_path('app/import/uploads')] as $directory) {
+            if ($file = $this->index($directory)[$this->key($source)] ?? null) {
+                return $file;
+            }
+        }
+
+        return null;
+    }
+
+    /** "2025/05/Dunkeld-1024x576.jpg" -> "2025/05/dunkeld" */
+    public function key(string $path): string
+    {
+        $path = strtolower(str_replace('\\', '/', $path));
+        $path = preg_replace('/\.(jpe?g|png|webp|gif)$/', '', $path);
+
+        return preg_replace('/(-\d+x\d+|-scaled)$/', '', $path);
+    }
+
+    private function index(string $directory): array
+    {
+        if (isset($this->indexes[$directory])) {
+            return $this->indexes[$directory];
+        }
+
+        $index = [];
+        if (is_dir($directory)) {
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
+            foreach ($files as $file) {
+                if (! preg_match('/\.(jpe?g|png|webp|gif)$/i', $file->getFilename())) {
+                    continue;
+                }
+                $key = $this->key(substr($file->getPathname(), strlen($directory) + 1));
+                // WordPress keeps several sizes of each upload; keep the largest file.
+                if (! isset($index[$key]) || filesize($index[$key]) < $file->getSize()) {
+                    $index[$key] = $file->getPathname();
+                }
+            }
+        }
+
+        return $this->indexes[$directory] = $index;
+    }
+
+    private function read(string $path): GdImage
+    {
+        $data = @file_get_contents($path);
+        $image = $data === false ? false : @imagecreatefromstring($data);
+
+        if (! $image) {
+            throw new RuntimeException("Not a readable image: {$path}");
+        }
+
+        imagepalettetotruecolor($image);
+
+        // Rotate photos that carry an EXIF orientation flag.
+        if (function_exists('exif_read_data') && preg_match('/\.jpe?g$/i', $path)) {
+            $angle = [3 => 180, 6 => -90, 8 => 90][@exif_read_data($path)['Orientation'] ?? 0] ?? 0;
+            $image = $angle ? imagerotate($image, $angle, 0) : $image;
+        }
+
+        return $image;
+    }
+}

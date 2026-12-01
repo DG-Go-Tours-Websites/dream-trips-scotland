@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../js/**/*.js';
+
+/* ---------------------------------------------------------------------------
+ * Self-hosted fonts (latin subset only). See docs/reference/DESIGN_SYSTEM.md.
+ * ------------------------------------------------------------------------ */
+@font-face {
+    font-family: 'Marcellus';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'DM Sans';
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Inter';
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Inter Tight';
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Jost';
+    font-weight: 500;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/jost/files/jost-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Raleway';
+    font-weight: 600;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/raleway/files/raleway-latin-600-normal.woff2') format('woff2');
+}
+
+/* ---------------------------------------------------------------------------
+ * Design tokens. Re-skin the whole site from this block.
+ * ------------------------------------------------------------------------ */
+@theme {
+    --font-display: 'Marcellus', Georgia, serif;           /* headings */
+    --font-sans: 'DM Sans', system-ui, sans-serif;         /* body copy and buttons */
+    --font-ui: 'Inter', system-ui, sans-serif;             /* navigation, cards */
+    --font-tight: 'Inter Tight', system-ui, sans-serif;    /* small supporting text */
+    --font-label: 'Jost', system-ui, sans-serif;           /* some eyebrows */
+    --font-figure: 'Raleway', system-ui, sans-serif;       /* large figures */
+
+    --color-navy: #012c49;          /* top bar, sticky header */
+    --color-ink: #021a29;           /* body text */
+    --color-heading: #0b293d;       /* section headings, testimonial cards */
+    --color-brand: #046cac;
+    --color-brand-bright: #0973bd;  /* icon tiles, dots */
+    --color-brand-deep: #004e80;    /* blue sections, quiz card */
+    --color-brand-card: #045c99;    /* cards on blue sections */
+    --color-brand-dark: #01406e;    /* outline buttons */
+    --color-cta: #e64a42;           /* primary buttons */
+    --color-cta-dark: #cb4c46;
+    --color-accent: #f06a63;        /* hero highlight */
+    --color-urgent: #dc1f34;        /* offer countdown */
+    --color-mist: #c5d4e0;
+    --color-wash: #f9fcff;          /* tinted section background */
+    --color-pale: #edf4fa;
+    --color-card: #f7fafc;
+    --color-footer: #0b3450;
+    --color-deep: #002540;          /* testimonials background */
+    --color-star: #ffb000;
+    --color-muted: #5f5f5f;
+
+    --shadow-card: 0 5px 20px -5px rgb(0 0 0 / 0.18);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-family: var(--font-sans);
+        color: var(--color-ink);
+        background: #fff;
+        font-size: 18px;
+        line-height: 1.5;
+        overflow-x: clip;
+    }
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-star);
+        outline-offset: 2px;
+    }
+    button:not(:disabled), [role='button'] {
+        cursor: pointer;
+    }
+    /* Alpine elements stay hidden until it starts. Without JavaScript nothing is hidden. */
+    .js [x-cloak] {
+        display: none !important;
+    }
+    html:not(.js) .js-only {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .container-site {
+        width: 100%;
+        max-width: 1300px;
+        margin-inline: auto;
+        padding-inline: 15px;
+    }
+    @media (width >= 64rem) {
+        .container-site {
+            padding-inline: 10px;
+        }
+    }
+
+    /* Short blue / red / blue rule under section eyebrows. */
+    .eyebrow-rule::after {
+        content: '';
+        display: block;
+        width: 70px;
+        height: 3px;
+        margin-top: 5px;
+        background: linear-gradient(to right,
+            var(--color-brand) 0 18px, transparent 18px 26px,
+            var(--color-cta) 26px 44px, transparent 44px 52px,
+            var(--color-brand) 52px 70px);
+    }
+
+    /* Diagonal lattice on the blue "why choose us" section. */
+    .pattern-lattice {
+        background-image:
+            repeating-linear-gradient(45deg, rgb(200 169 126 / 0.05) 0 1px, transparent 1px 40px),
+            repeating-linear-gradient(-45deg, rgb(200 169 126 / 0.05) 0 1px, transparent 1px 40px);
+    }
+
+    /* Horizontal scroll-snap track used by every carousel. Works without JavaScript. */
+    .track {
+        position: relative; /* keeps screen-reader text inside the scroll area */
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+    }
+    .track::-webkit-scrollbar {
+        display: none;
+    }
+    .track > * {
+        flex: none;
+        scroll-snap-align: start;
+    }
+
+    .field {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid #c9d3dc;
+        border-radius: 4px;
+        background: #fff;
+        padding: 10px 12px;
+        font-family: var(--font-ui);
+        font-size: 16px; /* 16px stops iOS zooming on focus */
+        color: var(--color-ink);
+    }
+    .field:focus {
+        border-color: var(--color-brand);
+    }
+    .field[aria-invalid='true'] {
+        border-color: var(--color-urgent);
+    }
+
+    .marquee-box {
+        position: relative;
+    }
+    .marquee {
+        display: flex;
+        width: max-content;
+        animation: marquee 40s linear infinite;
+    }
+    .marquee-box:hover .marquee,
+    .marquee-box:focus-within .marquee {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+    .marquee {
+        flex-wrap: wrap;
+        width: auto;
+    }
+}

@@ -1,0 +1,54 @@
+{{--
+    Base page. <x-layouts.app :title="…" :description="…" :image="$media" noindex>
+    Use the "head" slot for page-specific tags such as image preloads.
+--}}
+@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false])
+@php
+    $title = $title ?: site('default_seo_title', site('brand_name'));
+    $description = $description ?: site('default_meta_description');
+    $image = $image ?: site()->media('default_social_media_id');
+    $imageUrl = $image?->url(1200) ? url($image->url(1200)) : null;
+    $canonical = url()->current();
+@endphp
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}">
+    <link rel="canonical" href="{{ $canonical }}">
+    @if ($noindex)
+        <meta name="robots" content="noindex, nofollow">
+    @endif
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site('brand_name') }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    @if ($imageUrl)
+        <meta property="og:image" content="{{ $imageUrl }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="{{ $imageUrl }}">
+    @endif
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
+    <meta name="theme-color" content="#012c49">
+    <script>document.documentElement.classList.add('js')</script>
+    @foreach (['@fontsource/marcellus/files/marcellus-latin-400-normal.woff2', '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2'] as $font)
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/'.$font) }}">
+    @endforeach
+    {{ $head ?? '' }}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+    <a href="#main" class="sr-only z-[60] bg-white px-4 py-2 text-ink focus:not-sr-only focus:absolute focus:left-2 focus:top-2">Skip to content</a>
+    <x-site.header />
+    <main id="main">
+        {{ $slot }}
+    </main>
+    <x-site.footer />
+    <x-modal />
+</body>
+</html>

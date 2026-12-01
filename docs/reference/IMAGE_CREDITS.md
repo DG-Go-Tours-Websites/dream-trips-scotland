@@ -1,0 +1,309 @@
+# Image credits
+
+## Licence basis
+
+All photographs and logos below come from the company's previous website, dreamtripsscotland.com. On 1 December 2026 the site owner confirmed that the company owns that site and holds the rights to its photographs. Copies were retrieved from Internet Archive (web.archive.org) captures. Original photographer and licence information was **not** available, so check these before launch:
+
+- **AI-generated artwork.** At least one file name says it was generated with Gemini (`gemini_generated_image_...`, the Self Drive card). Confirm that no AI image is presented as a real traveller or real tour.
+- **Testimonial portraits.** The files are named `jen-san-fillippo`, `cindy-rigoli` and `brendan-tolley`, but appear beside Sandra & William T., Patricia H. and The Morrison Family. Confirm the pairing and the consent of the people shown.
+- **Third-party marks.** The Google "G" logo (`public/images/google-g.webp`) and the partner logos are trademarks of their owners.
+- **Section icons.** `public/images/icons/*.svg` were copied from the previous site and look like stock icon-library artwork. Confirm the licence, or any attribution it requires.
+
+Made for this project (no third-party rights): the interface and survey icons in `resources/views/components/icon.blade.php` and `public/images/saltire-flag.svg`.
+
+Fonts: Marcellus, DM Sans, Inter, Inter Tight, Jost and Raleway (SIL Open Font License), installed through Fontsource.
+
+The home page testimonial band embeds the YouTube video `VEgYa9z4-s4`, as the previous site did. Confirm the company may use it.
+
+## Missing images (placeholders shown)
+
+176 images are not available yet. To add them, copy `wp-content/uploads` into `storage/app/import/uploads` and run `php artisan media:import`.
+
+### On the home page (2)
+
+| File (under wp-content/uploads) | Used for |
+|---|---|
+| `2026/06/edinburgh-castle` | Home section: gallery |
+| `2026/10/untitled-design-44-6a311a2eb0f38` | Home section: about |
+
+The survey tiles for season, travel style, flights, budget and likelihood use drawn icons because the original icon files were unavailable.
+
+### Package pages (174)
+
+| File (under wp-content/uploads) | Used for |
+|---|---|
+| `2025/05/1` | Package map: scotlands-iconic-landscapes |
+| `2025/05/2` | Package map: highlands-isle-of-skye-adventure |
+| `2025/05/2-1` | Package map: chauffeured-highlands-isle-of-skye-adventure |
+| `2025/05/3` | Package map: scotland-at-your-leisure |
+| `2025/05/4-1` | Package map: chauffeured-scotlands-majestic-islands-highlands |
+| `2025/05/5-2` | Package map: chauffeured-the-best-of-scotland-exploration |
+| `2025/05/5-3` | Package map: scotlands-majestic-islands-highlands |
+| `2025/05/6` | Package map: scotlands-heart-highlands |
+| `2025/05/7-1` | Package map: chauffeured-scotlands-essence |
+| `2025/05/aberdeenshire-drum-castle` | Itinerary: scotland-at-your-leisure |
+| `2025/05/ardnamurchan-peninsula` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotland-at-your-leisure (+1 more) |
+| `2025/05/ardvreck-castle` | Itinerary: scotlands-majesty-the-orkney-islands; Itinerary: the-best-of-scotland-exploration |
+| `2025/05/balmoral-castle` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotland-at-your-leisure (+2 more) |
+| `2025/05/battlefield-of-culloden-moor` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: chauffeured-outlander-scotland-adventure; Itinerary: chauffeured-scotlands-majestic-islands-highlands (+4 more) |
+| `2025/05/blackness-castle` | Itinerary: outlander-scotland-adventure |
+| `2025/05/cairngorms-national-park` | Itinerary: chauffeured-scotlands-essence; Itinerary: highlands-isle-of-skye-adventure; Itinerary: scotlands-iconic-landscapes (+2 more) |
+| `2025/05/callanish-standing-stones` | Itinerary: the-best-of-scotland-exploration |
+| `2025/05/camusdarach-beach` | Itinerary: scotlands-iconic-landscapes |
+| `2025/05/cawdor-castle` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotland-at-your-leisure (+1 more) |
+| `2025/05/claigan-coral-beach` | Itinerary: scotland-at-your-leisure |
+| `2025/05/clava-cairns` | Itinerary: outlander-scotland-adventure |
+| `2025/05/corrieshalloch-gorge` | Itinerary: scotlands-majesty-the-orkney-islands |
+| `2025/05/corrieshalloch-gorge-1` | Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotlands-majestic-islands-highlands |
+| `2025/05/crathes-castle` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration (+1 more) |
+| `2025/05/dean-village` | Itinerary: chauffeured-scotlands-majestic-islands-highlands |
+| `2025/05/doune-castle` | Itinerary: chauffeured-scotlands-essence; Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: chauffeured-the-best-of-scotland-exploration (+5 more) |
+| `2025/05/dunnottar-castle` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotland-at-your-leisure (+1 more) |
+| `2025/05/dunrobin-castle` | Itinerary: scotlands-majesty-the-orkney-islands; Itinerary: the-best-of-scotland-exploration |
+| `2025/05/dunvegan-castle` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotland-at-your-leisure (+2 more) |
+| `2025/05/edinburgh-2` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: scotlands-majestic-islands-highlands; Itinerary: the-best-of-scotland-exploration |
+| `2025/05/edinburgh-3` | Itinerary: scotlands-heart-highlands |
+| `2025/05/edinburgh-museum` | Itinerary: chauffeured-outlander-scotland-adventure; Itinerary: chauffeured-scotlands-essence; Itinerary: chauffeured-scotlands-iconic-landscapes (+8 more) |
+| `2025/05/edinburgh-old-town` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: highlands-isle-of-skye-adventure (+2 more) |
+| `2025/05/fairy-glen` | Itinerary: chauffeured-scotlands-essence; Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: highlands-isle-of-skye-adventure (+3 more) |
+| `2025/05/fairy-pools` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: highlands-isle-of-skye-adventure (+1 more) |
+| `2025/05/falkland-1` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: scotlands-iconic-landscapes (+1 more) |
+| `2025/05/falls-of-dochart` | Itinerary: highlands-isle-of-skye-adventure; Itinerary: scotlands-majesty-the-orkney-islands; Itinerary: the-best-of-scotland-exploration |
+| `2025/05/fort-william` | Itinerary: chauffeured-outlander-scotland-adventure |
+| `2025/05/glen-affric` | Itinerary: outlander-scotland-adventure |
+| `2025/05/glen-coe` | Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-essence; Itinerary: chauffeured-scotlands-iconic-landscapes (+7 more) |
+| `2025/05/holyrood-palace` | Itinerary: chauffeured-scotlands-majestic-islands-highlands |
+| `2025/05/isle-of-harris-2` | Itinerary: the-best-of-scotland-exploration |
+| `2025/05/jacobite-steam-train-1` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotland-at-your-leisure (+1 more) |
+| `2025/05/kilmartin-glen` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration (+4 more) |
+| `2025/05/kilt-rock-waterfall` | Itinerary: chauffeured-scotlands-essence; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: the-best-of-scotland-exploration |
+| `2025/05/loch-katrine` | Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: scotlands-majesty-the-orkney-islands |
+| `2025/05/luskentyre-beach` | Itinerary: the-best-of-scotland-exploration |
+| `2025/05/north-coast-500` | Itinerary: chauffeured-scotlands-majestic-islands-highlands |
+| `2025/05/old-man-of-hoy` | Itinerary: the-best-of-scotland-exploration |
+| `2025/05/quiraing` | Itinerary: scotlands-majestic-islands-highlands |
+| `2025/05/scottish-highlands` | Itinerary: scotlands-majestic-islands-highlands |
+| `2025/05/screenshot-2024-04-12-180742` | Package map: outlander-scotland-adventure |
+| `2025/05/skara-brae` | Itinerary: the-best-of-scotland-exploration |
+| `2025/05/sleat-peninsula` | Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-essence; Itinerary: chauffeured-scotlands-iconic-landscapes (+4 more) |
+| `2025/05/smoo-cave` | Itinerary: scotlands-majesty-the-orkney-islands; Itinerary: the-best-of-scotland-exploration |
+| `2025/05/speyside` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: the-best-of-scotland-exploration |
+| `2025/05/st-andrews` | Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotlands-iconic-landscapes |
+| `2025/05/st-magnus-cathedral` | Itinerary: scotlands-majesty-the-orkney-islands |
+| `2025/05/standing-stones-of-stenness` | Itinerary: scotlands-majesty-the-orkney-islands |
+| `2025/05/stirling-castle` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-outlander-scotland-adventure (+5 more) |
+| `2025/05/stornoway` | Itinerary: the-best-of-scotland-exploration |
+| `2025/05/the-old-man-of-storr` | Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: scotlands-essence (+4 more) |
+| `2025/05/the-outlander-scotland_easy-resize.com_-1024x900-1` | Package map: chauffeured-scotland-at-your-leisure |
+| `2025/05/torridon-hills` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: scotland-at-your-leisure (+2 more) |
+| `2025/05/trossachs-national-park` | Itinerary: scotland-at-your-leisure |
+| `2025/05/trotternish-peninsula` | Itinerary: scotland-at-your-leisure; Itinerary: scotlands-iconic-landscapes |
+| `2025/05/trotternish-peninsula-1` | Itinerary: chauffeured-the-best-of-scotland-exploration; Itinerary: highlands-isle-of-skye-adventure |
+| `2025/05/urquhart-castle` | Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-outlander-scotland-adventure; Itinerary: chauffeured-scotlands-essence (+10 more) |
+| `2025/06/2` | Package map: celtic-capitals-coastal-legends |
+| `2025/06/3` | Package map: castles-cliffs-celtic-dreams |
+| `2025/06/8` | Package map: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/80730-edinburgh-castle-large-1-683fce21dbdcd` | Itinerary: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/antrim-coast` | Itinerary: celtic-capitals-coastal-legends |
+| `2025/06/armadale-castle` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/athlone` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/bath-1` | Itinerary: epic-britain-ireland-journey |
+| `2025/06/belfast-4` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/belfast-cathedral` | Itinerary: epic-britain-ireland-journey |
+| `2025/06/big-ben-london` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: castles-countryside-timeless-charm; Itinerary: epic-britain-ireland-grand-adventure (+2 more) |
+| `2025/06/blarney-castle-2` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: highland-roads-emerald-shores |
+| `2025/06/british-museum` | Itinerary: epic-britain-ireland-grand-adventure |
+| `2025/06/buckingham-palace` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/burren` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/cardiff-castle` | Package card: epic-britain-ireland-grand-adventure; Package banner: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-grand-adventure (+1 more) |
+| `2025/06/cavern-club` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/cliffs-of-moher` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: highland-roads-emerald-shores |
+| `2025/06/cliffs-of-moher-2` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: highland-roads-emerald-shores |
+| `2025/06/connemara` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/conwy-castle-2` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/06/cotswolds` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: castles-countryside-timeless-charm; Itinerary: epic-britain-ireland-grand-adventure (+2 more) |
+| `2025/06/culloden-battlefield` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/culzean-castle-2` | Itinerary: celtic-capitals-coastal-legends |
+| `2025/06/dublin` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-capitals-coastal-legends; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland (+2 more) |
+| `2025/06/dublin-2` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-capitals-coastal-legends; Itinerary: epic-britain-ireland-grand-adventure (+1 more) |
+| `2025/06/dublin-3` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-capitals-coastal-legends; Itinerary: epic-britain-ireland-journey (+1 more) |
+| `2025/06/dublin-temple-bar` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/dun-laoghaire-2` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/dunluce-castle` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/edinburgh-14` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-britain-ireland-grand-adventure |
+| `2025/06/fort-augustus` | Itinerary: highland-roads-emerald-shores; Itinerary: scotland-explorer |
+| `2025/06/galway-2` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/galway-3` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/glamis-castle` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/glenveagh-national-park` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/glenveagh-national-park-2` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/grampian-mountains` | Itinerary: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/houses-of-parliament` | Itinerary: epic-britain-ireland-journey; Itinerary: icons-of-england-royal-residences-historic-splendor |
+| `2025/06/isle-of-arran` | Itinerary: scotland-in-a-snapshot |
+| `2025/06/journey-through-scotland-ireland` | Package map: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/kenmare` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/kilkenny-castle` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/killarney` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: highland-roads-emerald-shores |
+| `2025/06/killarney-national-park` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: highland-roads-emerald-shores |
+| `2025/06/kylemore-abbey` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/lake-district` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/06/lake-windermere` | Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/06/lake-windermere-2` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/liverpool` | Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/06/london-4` | Itinerary: castles-countryside-timeless-charm; Itinerary: icons-of-england-royal-residences-historic-splendor |
+| `2025/06/london-5` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey (+1 more) |
+| `2025/06/piccadilly-circus` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/pitlochry` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland (+1 more) |
+| `2025/06/river-liffey` | Itinerary: celtic-capitals-coastal-legends |
+| `2025/06/river-shannon` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: highland-roads-emerald-shores |
+| `2025/06/river-shannon-6` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: highland-roads-emerald-shores |
+| `2025/06/roman-baths` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/06/screenshot-2025-06-11-181219` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/screenshot-2025-06-11-181911` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/screenshot-2025-06-11-183502` | Itinerary: scotland-in-a-snapshot |
+| `2025/06/screenshot-2025-06-11-184028` | Itinerary: scotland-in-a-snapshot |
+| `2025/06/shrewsbury` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/06/shropshire` | Itinerary: epic-britain-ireland-journey |
+| `2025/06/st-andrews-4` | Itinerary: highland-roads-emerald-shores |
+| `2025/06/st.-pauls-cathedral` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/stonehenge` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey; Itinerary: epic-english-exploration-castles-countryside-legends (+1 more) |
+| `2025/06/stratford-upon-avon` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey (+2 more) |
+| `2025/06/temple-bar` | Itinerary: celtic-capitals-coastal-legends |
+| `2025/06/titanic-belfast` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-capitals-coastal-legends; Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends (+4 more) |
+| `2025/06/tower-of-london` | Package card: epic-britain-ireland-journey; Package banner: epic-britain-ireland-journey; Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes (+3 more) |
+| `2025/06/trinity-college` | Itinerary: highland-roads-emerald-shores |
+| `2025/06/valentia-island-4` | Itinerary: highland-roads-emerald-shores |
+| `2025/06/waterford` | Itinerary: castles-cliffs-celtic-dreams |
+| `2025/06/westminster-abbey` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/windsor-castle-3` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey (+1 more) |
+| `2025/06/windsor-castle-4` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/06/windsor-castle-4-1` | Package card: a-grand-british-journey-royal-castles-timeless-landscapes; Package banner: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes (+1 more) |
+| `2025/07/bath` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/07/cambridge` | Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/cambridge-american-cemetery` | Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/canterbury` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/canterbury-cathedral` | Package card: icons-of-england-royal-residences-historic-splendor; Package banner: icons-of-england-royal-residences-historic-splendor; Itinerary: castles-countryside-timeless-charm (+2 more) |
+| `2025/07/castle-howard` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/kensington-palace-2` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/leeds-castle` | Package card: castles-countryside-timeless-charm; Package banner: castles-countryside-timeless-charm; Itinerary: castles-countryside-timeless-charm (+2 more) |
+| `2025/07/lincoln-cathedral` | Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/london` | Itinerary: icons-of-england-royal-residences-historic-splendor |
+| `2025/07/oxford` | Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/oxford-2` | Package card: epic-english-exploration-castles-countryside-legends; Package banner: epic-english-exploration-castles-countryside-legends; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/oxford-3` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-english-exploration-castles-countryside-legends; Itinerary: icons-of-england-royal-residences-historic-splendor |
+| `2025/07/portsmouth` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/portsmouth-2` | Itinerary: castles-countryside-timeless-charm |
+| `2025/07/river-thames` | Itinerary: icons-of-england-royal-residences-historic-splendor |
+| `2025/07/salisbury` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: castles-countryside-timeless-charm; Itinerary: epic-britain-ireland-grand-adventure (+1 more) |
+| `2025/07/shrewsbury` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/07/shrewsbury-1` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/07/stonehenge` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: castles-countryside-timeless-charm |
+| `2025/07/tintern-abbey` | Itinerary: epic-britain-ireland-grand-adventure |
+| `2025/07/westminster-abbey` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/07/whitby` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/winchester` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: castles-countryside-timeless-charm; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/windsor` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes |
+| `2025/07/york-england` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/yorkshire-dales` | Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/yorkshire-dales-2` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-english-exploration-castles-countryside-legends |
+
+## Images in the project (94)
+
+Source URL = `https://dreamtripsscotland.com/wp-content/uploads/` followed by the file name. Committed copies are in `database/seeders/media/`.
+
+| File | Used for |
+|---|---|
+| `2023/11/logo-3` | Site setting: footer_logo |
+| `2024/10/untitled-design-1-1` | Article: A Complete Guide to Scottish Cuisine: What to Eat on Your Tour |
+| `2025/05/1-2` | Package map: chauffeured-scotlands-iconic-landscapes |
+| `2025/05/5` | Package map: the-best-of-scotland-exploration |
+| `2025/05/7` | Package map: scotlands-essence |
+| `2025/05/8` | Package map: scotlands-majesty-the-orkney-islands |
+| `2025/05/black-cuillin-hills` | Itinerary: scotlands-essence |
+| `2025/05/blackness-castle-1` | Package card: chauffeured-outlander-scotland-adventure; Package banner: chauffeured-outlander-scotland-adventure; Itinerary: chauffeured-outlander-scotland-adventure |
+| `2025/05/blair-castle` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland (+7 more) |
+| `2025/05/calton-hill-edinburgh` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-the-best-of-scotland-exploration (+3 more) |
+| `2025/05/dundee` | Itinerary: chauffeured-scotlands-majestic-islands-highlands; Itinerary: scotlands-majestic-islands-highlands; Itinerary: scotlands-majesty-the-orkney-islands |
+| `2025/05/dunkeld` | Package card: scotlands-heart-highlands; Package banner: scotlands-heart-highlands; Itinerary: chauffeured-highlands-isle-of-skye-adventure (+2 more) |
+| `2025/05/dunnottar-castle-1` | Itinerary: the-best-of-scotland-exploration |
+| `2025/05/edinburgh` | Itinerary: chauffeured-outlander-scotland-adventure; Itinerary: scotland-at-your-leisure; Itinerary: scotlands-heart-highlands (+2 more) |
+| `2025/05/edinburgh-1` | Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-essence; Itinerary: chauffeured-scotlands-majestic-islands-highlands (+3 more) |
+| `2025/05/edinburgh-2-1` | Itinerary: celtic-capitals-coastal-legends; Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends; Itinerary: chauffeured-the-best-of-scotland-exploration (+2 more) |
+| `2025/05/edinburgh-4` | Itinerary: chauffeured-outlander-scotland-adventure |
+| `2025/05/edinburgh-castle` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends (+11 more) |
+| `2025/05/edinburghs-old-town` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-essence (+8 more) |
+| `2025/05/eilean-donan-castle-2` | Package card: celtic-kingdoms-castles-coastlines-hidden-legends; Package banner: celtic-kingdoms-castles-coastlines-hidden-legends; Package card: chauffeured-scotlands-iconic-landscapes (+16 more) |
+| `2025/05/falkland` | Itinerary: chauffeured-outlander-scotland-adventure; Itinerary: outlander-scotland-adventure; Itinerary: scotland-at-your-leisure (+1 more) |
+| `2025/05/glasgow` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: chauffeured-outlander-scotland-adventure (+3 more) |
+| `2025/05/glenfinnan-monument-1` | Package card: chauffeured-scotlands-essence; Package banner: chauffeured-scotlands-essence; Itinerary: castles-cliffs-celtic-dreams (+7 more) |
+| `2025/05/glenfinnan-viaduct` | Package card: chauffeured-the-best-of-scotland-exploration; Package banner: chauffeured-the-best-of-scotland-exploration; Itinerary: chauffeured-highlands-isle-of-skye-adventure (+3 more) |
+| `2025/05/holyrood-palace-1` | Itinerary: scotlands-majestic-islands-highlands |
+| `2025/05/holyroodhouse-palace` | Package card: outlander-scotland-adventure; Package banner: outlander-scotland-adventure; Itinerary: chauffeured-outlander-scotland-adventure (+3 more) |
+| `2025/05/inverness` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: outlander-scotland-adventure; Itinerary: scotlands-iconic-landscapes |
+| `2025/05/isle-of-skye` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-iconic-landscapes (+1 more) |
+| `2025/05/isle-of-skye-1` | Package card: chauffeured-highlands-isle-of-skye-adventure; Package banner: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-iconic-landscapes (+2 more) |
+| `2025/05/lewis` | Package card: scotlands-majestic-islands-highlands; Package banner: scotlands-majestic-islands-highlands |
+| `2025/05/loch-lomond` | Package card: timeless-scotland-castles-lochs-highland-legends; Package banner: timeless-scotland-castles-lochs-highland-legends; Itinerary: castles-cliffs-celtic-dreams (+10 more) |
+| `2025/05/neist-point` | Package card: chauffeured-scotlands-majestic-islands-highlands; Package banner: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-scotlands-majestic-islands-highlands (+2 more) |
+| `2025/05/ring-of-brodgar-1` | Package card: chauffeured-scotland-at-your-leisure; Package banner: chauffeured-scotland-at-your-leisure; Itinerary: scotlands-majesty-the-orkney-islands (+1 more) |
+| `2025/05/royal-mile` | Package card: scotland-at-your-leisure; Package banner: scotland-at-your-leisure; Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends (+6 more) |
+| `2025/05/royal-mile-1` | Itinerary: chauffeured-outlander-scotland-adventure |
+| `2025/05/royal-mile-2` | Package card: scotland-in-a-snapshot; Package banner: scotland-in-a-snapshot; Package card: the-best-of-scotland-exploration (+12 more) |
+| `2025/05/scottish-highlands-2` | Package card: scotlands-essence; Package banner: scotlands-essence; Itinerary: scotlands-iconic-landscapes |
+| `2025/05/the-falls-of-measach` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: scotland-at-your-leisure |
+| `2025/05/the-outlander-scotland_easy-resize.com_-1024x900-1-1` | Package map: chauffeured-outlander-scotland-adventure |
+| `2025/05/trossachs-national-park-2` | Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: chauffeured-the-best-of-scotland-exploration (+2 more) |
+| `2025/05/untitled-design-19` | Package card: scotlands-iconic-landscapes; Package banner: scotlands-iconic-landscapes |
+| `2025/05/untitled-design-22` | Package card: highlands-isle-of-skye-adventure; Package banner: highlands-isle-of-skye-adventure |
+| `2025/06/1` | Package map: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/4` | Package map: highland-roads-emerald-shores |
+| `2025/06/9` | Package map: scotland-explorer |
+| `2025/06/belfast` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/belfast-2` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
+| `2025/06/blarney-castle` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/culloden-battlefield-2` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/culzean-castle` | Itinerary: celtic-capitals-coastal-legends |
+| `2025/06/dublin-castle` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
+| `2025/06/dublin-castle-2` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/edinburgh-castle` | Itinerary: celtic-capitals-coastal-legends; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: highland-roads-emerald-shores |
+| `2025/06/galashiels` | Itinerary: scotland-in-a-snapshot |
+| `2025/06/gap-of-dunloe` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/giants-causeway` | Package card: celtic-capitals-coastal-legends; Package banner: celtic-capitals-coastal-legends; Itinerary: celtic-capitals-coastal-legends (+1 more) |
+| `2025/06/glasgow-2` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: highland-roads-emerald-shores; Itinerary: scotland-explorer (+2 more) |
+| `2025/06/glasgow-3` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: scotland-in-a-snapshot |
+| `2025/06/glencoe-valley` | Package card: scotland-explorer; Package banner: scotland-explorer; Itinerary: castles-cliffs-celtic-dreams (+1 more) |
+| `2025/06/inveraray-castle` | Package card: castles-cliffs-celtic-dreams; Package banner: castles-cliffs-celtic-dreams; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland (+1 more) |
+| `2025/06/kelvingrove` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: highland-roads-emerald-shores; Itinerary: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/limerick` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/limerick-2` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/rannoch-moor` | Itinerary: highland-roads-emerald-shores |
+| `2025/06/ring-of-kerry-2` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/royal-edinburgh-military-tattoo` | Package card: celtic-legends-a-journey-through-scotland-and-ireland; Package banner: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: castles-cliffs-celtic-dreams (+1 more) |
+| `2025/06/scottish-daytripper` | Package map: scotland-in-a-snapshot |
+| `2025/06/st-andrews` | Package card: highland-roads-emerald-shores; Package banner: highland-roads-emerald-shores; Itinerary: castles-cliffs-celtic-dreams (+4 more) |
+| `2025/07/kensington-palace` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2026/03/go-irish-tours-logo-min-1-1-1-2-2-1` | Partner logo: StagIt.ie |
+| `2026/03/go-irish-tours-logo-min-1-1-1-2-3-1` | Partner logo: HenIt.ie |
+| `2026/03/gold-logo-1-2` | Partner logo: Go Euro Golf |
+| `2026/03/layer_1-3` | Partner logo: Go Asian Tours |
+| `2026/03/logo` | Partner logo: Go Iceland Tours |
+| `2026/03/logo-white-webp` | Partner logo: Go Scottish Tours |
+| `2026/05/brendan-tolley` | Testimonial: The Morrison Family |
+| `2026/05/cindy-rigoli` | Testimonial: Patricia H. |
+| `2026/05/cooach` | Home: Coach Tours card |
+| `2026/05/gallery4-1` | Home section: why |
+| `2026/05/jen-san-fillippo` | Testimonial: Sandra & William T. |
+| `2026/05/logo-scotland` | Site setting: logo |
+| `2026/05/scotland-tours-3` | Home section: gallery |
+| `2026/05/small-group-3` | Site setting: default_social; Home section: hero |
+| `2026/06/castle-stalker` | Home section: gallery |
+| `2026/06/gemini_generated_image_knz9urknz9urknz9` | Home: Self Drive card |
+| `2026/06/glencoe-valley` | Home section: gallery |
+| `2026/06/go-italia-transparent-white` | Partner logo: Go Italia Trips |
+| `2026/06/grt-transparent-logo-white` | Partner logo: Go Rail Travel |
+| `2026/06/isle-of-skye` | Home section: gallery |
+| `2026/06/loch-lomond` | Home section: gallery |
+| `2026/06/scotland-3` | Home section: cta |
+| `2026/06/untitled-design-45-6a311c9c4853e` | Home: Chauffeur Driven card |
+| `2026/10/ireland` | Survey tile: Ireland |
+| `2026/10/scotland` | Survey tile: Scotland |
