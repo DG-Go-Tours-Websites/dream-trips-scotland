@@ -5,11 +5,12 @@
     form      form name saved with the enquiry
     extended  also ask time of year, group size and nights (pop-up and package forms)
     modal     bind the form name and package to the pop-up's Alpine state
+    package   the package a package page form is about
     The slot adds extra hidden inputs (the survey answers).
 
     NOTE: sending is not connected yet (build phase 3 adds validation, reCAPTCHA and storage).
 --}}
-@props(['uid', 'form', 'extended' => false, 'modal' => false, 'button' => 'Submit'])
+@props(['uid', 'form', 'extended' => false, 'modal' => false, 'button' => 'Submit', 'package' => null])
 @php
     $id = fn (string $field) => "{$uid}-{$field}";
     $active = old('uid') === $uid;
@@ -22,6 +23,10 @@
     @if ($modal)
         <input type="hidden" name="package_id" :value="packageId">
         <input type="hidden" name="package_name" :value="packageName">
+    @endif
+    @if ($package)
+        <input type="hidden" name="package_id" value="{{ $package->id }}">
+        <input type="hidden" name="package_name" value="{{ $package->title }}">
     @endif
     {{ $slot }}
 

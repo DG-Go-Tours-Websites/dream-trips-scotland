@@ -335,7 +335,8 @@
      "2025/06/dublin.jpg"
     ]
    }
-  ]
+  ],
+  "destination": "scotland-and-ireland"
  },
  {
   "source_id": 86916,
@@ -556,7 +557,8 @@
      "2025/06/dublin-3.jpg"
     ]
    }
-  ]
+  ],
+  "destination": "scotland-and-ireland"
  },
  {
   "source_id": 86387,
@@ -708,7 +710,8 @@
      "2025/06/river-shannon-6.jpg"
     ]
    }
-  ]
+  ],
+  "destination": "scotland-and-ireland"
  },
  {
   "source_id": 86379,
@@ -877,7 +880,8 @@
      "2025/06/limerick-2.jpg"
     ]
    }
-  ]
+  ],
+  "destination": "scotland-and-ireland"
  },
  {
   "source_id": 85304,
@@ -2438,7 +2442,8 @@
      "2025/06/river-shannon-6.jpg"
     ]
    }
-  ]
+  ],
+  "destination": "scotland-and-ireland"
  },
  {
   "source_id": 85191,
@@ -3020,7 +3025,8 @@
      "2025/05/edinburgh-1.jpg"
     ]
    }
-  ]
+  ],
+  "destination": "scotland"
  },
  {
   "source_id": 86396,
@@ -3117,7 +3123,8 @@
     "body": "After breakfast, your tour concludes. Whether you’re heading home or continuing your journey, take Scotland’s stories—and perhaps a final dram—with you.",
     "images": []
    }
-  ]
+  ],
+  "destination": "scotland"
  },
  {
   "source_id": 85256,
@@ -4072,6 +4079,7 @@
      "2025/05/edinburgh.jpg"
     ]
    }
-  ]
+  ],
+  "destination": "scotland"
  }
 ]

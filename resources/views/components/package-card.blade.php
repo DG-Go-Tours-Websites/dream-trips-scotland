@@ -2,14 +2,14 @@
     <x-package-card :package="$package" variant="plain|tinted" />
     "tinted" is the chauffeur style: grey body and a slightly smaller price.
 --}}
-@props(['package', 'variant' => 'plain'])
+@props(['package', 'variant' => 'plain', 'heading' => 'h4'])
 @php $urgency = $package->urgencyText(); @endphp
 <article {{ $attributes->class('flex h-full flex-col shadow-card '.($variant === 'tinted' ? 'bg-card' : 'bg-white')) }}>
-    <x-media :media="$package->cardImage" :alt="$package->title" sizes="(min-width: 1024px) 420px, 90vw" class="h-[200px] w-full object-cover lg:h-[275px]" />
+    <x-media :media="$package->cardImage" :alt="$package->title" sizes="(min-width: 1024px) 450px, 90vw" class="h-[200px] w-full object-cover lg:h-[275px]" />
     <div class="flex grow flex-col p-[25px]">
-        <h4 class="text-[22px] font-semibold leading-[26.4px] text-heading">
+        <{{ $heading }} class="text-[22px] font-semibold leading-[26.4px] text-heading">
             <a href="/package/{{ $package->slug }}" class="hover:text-brand">{{ $package->title }}</a>
-        </h4>
+        </{{ $heading }}>
 
         @if ($package->booked_count || $package->review_count)
             <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-ui text-[10px] leading-[15px] text-[#0874b8] lg:text-xs lg:leading-[18px]">

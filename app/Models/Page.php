@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Page extends Model
 {
+    /** Records that hold wording only, or are served by another route. */
+    public const HIDDEN = ['home', 'shared', 'package-template', 'packages'];
+
     protected $guarded = [];
 
     protected function casts(): array

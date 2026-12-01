@@ -3,9 +3,9 @@
 namespace App\Providers;
 
 use App\Models\Package;
-use App\Models\TourType;
 use App\Support\Site;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -21,16 +21,16 @@ class AppServiceProvider extends ServiceProvider
         // Fail loudly during development on lazy loading (N+1 queries).
         Model::preventLazyLoading(! $this->app->isProduction());
 
-        // The "Coach Tours" menu lists a few featured coach packages.
-        View::composer('components.site.header', function ($view) {
-            $view->with('menuPackages', Package::published()
-                ->whereHas('tourType', fn ($q) => $q->where('slug', 'coach-tours'))
-                ->where('is_featured', true)->orderBy('sort_order')->limit(5)->get(['id', 'title', 'slug']));
-        });
+        // Hosting that terminates HTTPS in front of PHP must still produce https:// links.
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
 
-        View::composer('components.enquiry-form', function ($view) {
-            static $types;
-            $view->with('tourTypes', $types ??= TourType::orderBy('sort_order')->pluck('name'));
+        // The "Coach Tours" menu links to a few packages chosen in config/site.php.
+        View::composer('components.site.header', function ($view) {
+            $slugs = config('site.menu_packages');
+            $view->with('menuPackages', Package::published()->whereIn('slug', $slugs)->get(['id', 'title', 'slug'])
+                ->sortBy(fn (Package $package) => array_search($package->slug, $slugs)));
         });
     }
 }

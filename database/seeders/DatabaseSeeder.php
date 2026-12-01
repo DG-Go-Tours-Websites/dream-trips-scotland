@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             PackageSeeder::class,
             QuizSeeder::class,
             HomeSeeder::class,
+            PageSeeder::class,
+            ContentSeeder::class,
             AdminSeeder::class,
         ]);
     }

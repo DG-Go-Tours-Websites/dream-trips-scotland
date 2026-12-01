@@ -1,40 +1,67 @@
 # Content to confirm before launch
 
-## Check first
+## Check first: could breach advertising rules
 
 | Item | Why |
 |---|---|
-| Legal company name | "Dream Trips Scotland" is used in the SMS consent text. Confirm it is the registered entity. |
-| "Chauffeured Highlands & Isle of Skye Adventure": $2799 reduced to $1149 | A much larger cut than the other chauffeur tours on the home page (about 15%). |
-| Testimonial portraits | File names are `jen-san-fillippo`, `cindy-rigoli`, `brendan-tolley`; shown beside Sandra & William T., Patricia H., The Morrison Family. Confirm the reviews and photos are genuine, matched correctly and used with consent. |
-| AI-generated images | The Self Drive card file is named as Gemini-generated. The gallery calls its photos "moments travelers have experienced": confirm they are real. |
+| Guest reviews on the tour and About pages | The chauffeur, coach and small group pages carry the same three reviews with a few words swapped ("Traveling solo can feel daunting...", "I have done many tours across Europe...", "...the best decision we ever made"), under different names. Confirm each is a genuine review of that tour from that person. Remove any that is not. |
+| Review portraits | Three photos (`jen-san-fillippo`, `cindy-rigoli`, `brendan-tolley`) are reused beside many different names on the home, self-drive, chauffeur and About pages. Confirm the people and their consent, or remove the photos. |
+| Star rating | Package pages say "4.8" from Google; the survey card says "4.9/5 from 456+ verified Google reviews". Confirm the real figure. |
+| AI-generated images | The Self Drive card file is named as Gemini-generated, and other photos may also be generated. The gallery calls its photos "moments travelers have experienced": confirm they are real. |
+| "50% Off for Group Organizers" | Shown on the thank-you page ("booking for 6 or more people"). Confirm the offer and its conditions. |
+| What the price includes | The home and About pages say meals, entrance fees and transfers are included. The Terms say self-drive includes accommodation, breakfasts and car hire. The group pages promise meals and all entry fees. Make them agree. |
+| "Chauffeured Highlands & Isle of Skye Adventure": $2799 reduced to $1149 | A much larger cut than the other chauffeur tours (about 15%). |
 | Offer countdowns | Each end date was set to the seeding day plus the time shown on the old site. Shorter ones expire within a day and then disappear. Confirm real dates. |
 | Prices, itineraries, inclusions | Recovered from archive copies captured between June and 19 November 2026. |
+
+## Legal pages (starter templates, need legal review)
+
+Terms and Conditions and the Privacy Policy were copied from the previous site. Have a lawyer check them. Points found:
+
+| Item | Why |
+|---|---|
+| Currency | Terms say prices are in Pounds Sterling; the site shows US dollars. |
+| Privacy contact | The policy gives `sarah@dreamtripsscotland.com`. Confirm, or change it to the general address. |
+| Google AdSense and DART cookies | The policy describes advertising the new site does not use, and does not describe Google Ads, Tag Manager, reCAPTCHA, Google Maps, YouTube or the CRM. |
+| SMS consent | The policy does not mention text messages, which the consent box asks for. |
+| Address | The old policy gave an address in Kinnegad; Mullingar is used everywhere on the owner's instruction (1 December 2026). Both are in Ireland: confirm what a Scotland brand should show. |
+| Legal company name | "Dream Trips Scotland" is used in the consent text and legal pages. Confirm it is the registered entity. |
 
 ## Claims copied on the owner's confirmation (1 December 2026)
 
 Keep evidence for each; advertising rules require it.
 
 - "Scotland's Top-Rated Tour Experts"
-- "4.9/5 from 456+ verified Google reviews" and "Excellent • 456+ Reviews on Google"
+- "4.9/5 from 456+ verified Google reviews", "Excellent • 456+ Reviews on Google", "Based on 456 reviews"
 - "6200+ Scotland Journeys", "100% Tailor-Made", "214 Destinations"
 - "15+ Years of Scotland Expertise"
-- "5 star Rated", "No hidden fees", "100% free quote"
+- "5 star Rated", "5 Star Rated on Google", "No hidden fees", "100% free quote", "Compare 100s of Packages"
 - "100% transparent, all-inclusive pricing ... Accommodation, meals, entrance fees, and transfers included"
+- "Official Scotland Tour Operator", "Certified Guides", "first aid" training, "24/7 Travel Support", "Guaranteed Departures", "Flexible Cancellation", "Handpicked 4-star accommodations"
 - "People Booked" and "Customer Reviews" counts on package cards
-- Three home page testimonials
-- Eight partner logos
+- All reviews and eight partner logos
+
+## Staff
+
+| Item | Why |
+|---|---|
+| Two different team lists | "Meet The Team" shows 8 people, "Travel Agents" shows 10 others. Confirm both are current. |
+| Short biographies | Travel agent biographies end with "…": the full text was in pop-ups that could not be recovered. Send the full text if you want it shown. |
+| "See More" and social buttons | Left out: the pop-ups were not recovered and the social buttons linked nowhere. |
 
 ## Missing content
 
 | Item | Status |
 |---|---|
-| Text of the 3 home page articles | [CONFIRM: article text] |
-| Tour type for 6 England and Britain packages (grand British journey, castles countryside, two "epic Britain & Ireland", epic English exploration, icons of England) | Not shown on the old tour type pages; left unset |
-| Package destinations | Assigned from place names in each itinerary; check them |
-| 176 images | See IMAGE_CREDITS.md |
+| Tour type for 6 England and Britain packages (grand British journey, castles countryside, two "epic Britain & Ireland", epic English exploration, icons of England) | Not shown on any old tour page; they appear only on `/packages` |
+| Package destinations | Coach tours follow the old lists; the others were assigned from place names. Check them |
+| Small and large group packages | The old pages listed none. The new pages invite a quote instead |
+| Travel guide download | The checklist file was not recovered. "Download Now!" opens the enquiry form |
+| Travel Guides page | Ireland guides and Ireland text left out. Send Scotland replacements if wanted |
+| Testimonial page | The old Google review feed showed reviews of "Go Irish Tours" and was left out. Send Dream Trips Scotland reviews to add |
+| FAQs | Written from the Terms because the old page held filler text. Check the answers |
+| Images | 189 placeholders, see IMAGE_CREDITS.md |
 | Domain | To be provided |
 | Google Tag Manager ID | To be provided (the old site used GTM-5H6JFD5G and Ads tag AW-18122968942) |
 | GoHighLevel token and location ID | To be provided |
 | Live reCAPTCHA keys | To be provided |
-| Terms and Privacy Policy | To be built from the old pages; need legal review |

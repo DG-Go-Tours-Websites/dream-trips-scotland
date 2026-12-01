@@ -6,9 +6,21 @@
  */
 return [
 
+    // true on preview servers: every page asks search engines not to index it.
+    'noindex' => (bool) env('SITE_NOINDEX', false),
+
     'admin_seed' => [
         'email' => env('ADMIN_SEED_EMAIL'),
         'password' => env('ADMIN_SEED_PASSWORD'),
+    ],
+
+    // Packages linked from the "Coach Tours" menu, in this order (unpublished ones are skipped).
+    'menu_packages' => [
+        'scotland-in-a-snapshot',
+        'scotland-explorer',
+        'celtic-capitals-coastal-legends',
+        'castles-cliffs-celtic-dreams',
+        'highland-roads-emerald-shores',
     ],
 
     // Country codes offered next to the phone field (ISO code => [label, dialling code]).

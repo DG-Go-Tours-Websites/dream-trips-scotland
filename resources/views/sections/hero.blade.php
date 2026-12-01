@@ -1,0 +1,86 @@
+{{--
+    The opening of a page, with the survey card. Variants:
+    (default) badge, two-colour heading, text, figures or tick list beside the survey
+    classic   capitals heading with a featured review (group, help and contact pages)
+    banner    centred heading above the survey
+--}}
+@php
+    $variant = $content['variant'] ?? 'default';
+    $banner = $variant === 'banner';
+    $classic = $variant === 'classic';
+@endphp
+<section class="relative isolate flex items-center overflow-hidden bg-[#031927] text-white lg:min-h-[max(50rem,100svh)]">
+    <x-media :media="$images[$content['image'] ?? 0] ?? null" alt="" eager sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div @class([
+        'absolute inset-0 -z-10',
+        'bg-[linear-gradient(106deg,#031927_39%,#031927a1_100%)] opacity-85' => ! $classic && ! $banner,
+        'bg-black/55' => $classic || $banner,
+    ])></div>
+
+    <div @class([
+        'container-site grid w-full items-center gap-6 pb-12 pt-[110px] lg:!px-5 lg:pb-16 lg:pt-[120px]',
+        'lg:grid-cols-2 lg:gap-[50px]' => ! $banner,
+        'justify-items-center' => $banner,
+    ])>
+        <div @class(['min-w-0 text-center', 'lg:text-left' => ! $banner])>
+            @if (! empty($content['badge']))
+                <p class="inline-flex items-center gap-2 rounded-full border border-[#046dae]/10 bg-[#eaeef1] px-4 py-1 font-ui text-[11px] font-medium text-[#0b73ba] lg:text-xs">
+                    <x-icon :name="$content['badge_icon'] ?? 'flag'" class="size-3 text-cta" /> {{ $content['badge'] }}
+                </p>
+            @endif
+
+            @if ($classic || $banner)
+                <h1 class="font-ui text-[28px] font-bold uppercase leading-[1.2] lg:text-[44px]">
+                    {{ $content['heading'] }}
+                    @if (! empty($content['highlight']))
+                        <span class="block text-accent">{{ $content['highlight'] }}</span>
+                    @endif
+                </h1>
+                <p class="mt-4 font-ui text-xl font-bold capitalize lg:text-[28px]">{{ $content['text'] }}</p>
+                @if (! empty($content['review']))
+                    <figure class="mx-auto mt-6 hidden max-w-[480px] rounded-3xl border-2 border-cta bg-black/40 p-5 text-center lg:mx-0 lg:block">
+                        <blockquote class="font-ui text-sm leading-6">
+                            <p class="font-bold">{{ $content['review']['title'] }}</p>
+                            <p class="mt-1">{{ $content['review']['quote'] }}</p>
+                        </blockquote>
+                        <figcaption class="mt-3 flex flex-col items-center gap-1">
+                            <img src="{{ asset('images/google-g.webp') }}" alt="Google review" width="32" height="32">
+                            <x-stars class="text-star" />
+                        </figcaption>
+                    </figure>
+                @endif
+            @else
+                {{-- The home page opening (the one with figures) is letter-spaced; the others are set tighter and bold. --}}
+                @php $spaced = ! empty($content['stats']); @endphp
+                <h1 @class(['mt-5 text-[30px] font-semibold leading-[1.2] lg:text-[56px]', 'tracking-[1.5px] lg:tracking-[2.8px]' => $spaced])>
+                    {{ $content['heading'] }} <span @class(['text-accent', 'font-normal' => $spaced])>{{ $content['highlight'] }}</span>
+                </h1>
+                <div class="mx-auto mt-3 h-0.5 w-[80px] bg-cta lg:mx-0 lg:mt-5"></div>
+                <p class="mt-5 hidden text-lg leading-[27px] lg:block">{{ $content['text'] }}</p>
+                @if (! empty($content['stats']))
+                    <dl class="mt-6 hidden gap-8 lg:flex">
+                        @foreach ($content['stats'] as $stat)
+                            <div class="flex flex-col-reverse">
+                                <dt class="text-xs uppercase leading-[14px]">{{ $stat['label'] }}</dt>
+                                <dd class="font-display text-2xl font-bold leading-[30px] text-mist">{{ $stat['value'] }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                @endif
+                @if (! empty($content['bullets']))
+                    <ul class="mt-6 hidden space-y-3 rounded-lg border border-white/15 bg-white/5 p-5 text-left font-ui text-sm lg:block">
+                        @foreach ($content['bullets'] as $bullet)
+                            <li class="flex items-center gap-3"><x-icon name="check-circle" class="size-4" /> {{ $bullet }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+            @endif
+        </div>
+
+        @if (! empty($quiz) && $quizSteps->isNotEmpty())
+            <div @class(['w-full min-w-0', 'lg:max-w-[577px] lg:justify-self-end' => ! $banner, 'max-w-[640px]' => $banner])>
+                <x-quiz :steps="$quizSteps" :content="$quiz" />
+            </div>
+        @endif
+    </div>
+</section>

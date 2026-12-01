@@ -2,13 +2,14 @@
     Base page. <x-layouts.app :title="…" :description="…" :image="$media" noindex>
     Use the "head" slot for page-specific tags such as image preloads.
 --}}
-@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false])
+@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'overlay' => false])
 @php
     $title = $title ?: site('default_seo_title', site('brand_name'));
     $description = $description ?: site('default_meta_description');
     $image = $image ?: site()->media('default_social_media_id');
     $imageUrl = $image?->url(1200) ? url($image->url(1200)) : null;
     $canonical = url()->current();
+    $noindex = $noindex || config('site.noindex');
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -44,7 +45,7 @@
 </head>
 <body>
     <a href="#main" class="sr-only z-[60] bg-white px-4 py-2 text-ink focus:not-sr-only focus:absolute focus:left-2 focus:top-2">Skip to content</a>
-    <x-site.header />
+    <x-site.header :overlay="$overlay" />
     <main id="main">
         {{ $slot }}
     </main>

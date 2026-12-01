@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Article;
 use App\Models\Page;
 use App\Models\Partner;
 use App\Models\Testimonial;
@@ -166,7 +165,6 @@ class HomeSeeder extends Seeder
 
         $this->testimonials($image);
         $this->partners($image);
-        $this->articles($image);
     }
 
     private function testimonials(callable $image): void
@@ -205,24 +203,6 @@ class HomeSeeder extends Seeder
             Partner::firstOrCreate(['name' => $name], [
                 'media_id' => $image($source, $name, 240, 70),
                 'sort_order' => ++$order,
-            ]);
-        }
-    }
-
-    private function articles(callable $image): void
-    {
-        $rows = [
-            'top-10-must-see-destinations-in-scotland' => ['Top 10 Must-See Destinations in Scotland', '2025/05/isle-of-skye-1'],
-            'a-complete-guide-to-scottish-cuisine' => ['A Complete Guide to Scottish Cuisine: What to Eat on Your Tour', '2024/10/untitled-design-1-1'],
-            'the-best-castles-in-scotland' => ['The Best Castles in Scotland: A Guide to Scotland’s Majestic Fortresses', '2025/05/eilean-donan-castle-2'],
-        ];
-
-        foreach ($rows as $slug => [$title, $source]) {
-            Article::firstOrCreate(['slug' => $slug], [
-                'title' => $title,
-                'body' => '[CONFIRM: article text. The old site had no Scotland text under this title.]',
-                'media_id' => $image($source, $title),
-                'published_on' => '2024-10-22',
             ]);
         }
     }

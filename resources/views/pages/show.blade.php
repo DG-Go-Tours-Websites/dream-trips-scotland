@@ -1,0 +1,25 @@
+{{-- A designed page (sections from the page_sections table) or a text page (pages.body). --}}
+@php
+    $first = $sections->first();
+    $overlay = ($first['type'] ?? null) === 'hero';
+    $hero = $overlay ? ($images[$first['content']['image'] ?? 0] ?? null) : null;
+@endphp
+<x-layouts.app :title="$page->seo_title" :description="$page->meta_description" :image="$page->socialImage" :noindex="$page->noindex" :overlay="$overlay">
+    @if ($hero?->url())
+        <x-slot:head>
+            <link rel="preload" as="image" href="{{ $hero->url(800) }}" imagesrcset="{{ $hero->srcset() }}" imagesizes="100vw" fetchpriority="high">
+        </x-slot:head>
+    @endif
+
+    @if ($page->body)
+        <x-page-banner :title="$page->title" />
+        <div class="container-site py-12 lg:py-20">
+            <x-prose :html="$page->body" class="mx-auto max-w-3xl" />
+        </div>
+    @endif
+
+    {{-- Order follows the section sort order. A section switched off in the admin is skipped. --}}
+    @foreach ($sections as $section)
+        @include("sections.{$section['type']}", ['content' => $section['content']] + $section['data'])
+    @endforeach
+</x-layouts.app>

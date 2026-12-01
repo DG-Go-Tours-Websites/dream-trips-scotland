@@ -40,7 +40,7 @@ class PackageSeeder extends Seeder
                 'slug' => $row['slug'],
                 'title' => $row['title'],
                 'tour_type_id' => $typeSlug ? $types[$typeSlug] : null,
-                'destination_id' => $destinations[$this->destination($row['mentions'])],
+                'destination_id' => $destinations[$row['destination'] ?? $this->destination($row['mentions'])],
                 'days' => $row['days'] ?: null,
                 'nights' => $row['nights_listed'] ?: null,
                 'regular_price' => $row['regular_price'],
@@ -59,7 +59,8 @@ class PackageSeeder extends Seeder
                 'hero_media_id' => $this->image($row['hero_image'], $row['title'], 1920, 800),
                 'map_media_id' => $this->image($row['map_image'], $row['title'].' route map', 724, 1024),
                 'is_featured' => $row['home_position'] !== null,
-                'sort_order' => $row['home_position'] ?? (100 + ($row['listing_position'] ?? 50)),
+                'sort_order' => $row['listing_position'] ?? 100,
+                'home_order' => $row['home_position'] ?? 0,
             ]);
 
             foreach ($row['itinerary'] as $order => $day) {

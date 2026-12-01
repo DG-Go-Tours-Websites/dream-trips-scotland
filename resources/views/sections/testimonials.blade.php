@@ -6,7 +6,7 @@
         </div>
     @endif
     <div class="container-site pb-14 pt-10 lg:pb-[90px] lg:pt-9">
-        <x-section-heading id="testimonials-heading" light :eyebrow="$content['eyebrow']" :heading="$content['heading']" />
+        <x-section-heading id="testimonials-heading" light :eyebrow="$content['eyebrow'] ?? null" :heading="$content['heading']" />
         <p class="mt-5 flex flex-wrap items-center justify-center gap-2 font-tight text-sm font-light">
             <span class="flex text-star" aria-hidden="true">@for ($i = 0; $i < 5; $i++)<x-icon name="star" class="size-4" />@endfor</span>
             {{ $content['rating'] }}

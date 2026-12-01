@@ -20,7 +20,9 @@ Defined once in the `@theme` block of `resources/css/app.css`.
 | `accent` | #F06A63 | Hero highlight |
 | `urgent` | #DC1F34 | Offer countdown |
 | `mist`, `wash`, `pale`, `card` | #C5D4E0, #F9FCFF, #EDF4FA, #F7FAFC | Soft text and backgrounds |
-| `footer`, `deep` | #0B3450, #002540 | Footer, testimonials |
+| `footer`, `deep` | #0B3450, #002540 | Footer, testimonials, package pages |
+| `rating` | #F0700A | Package page rating and saving badge |
+| `trust` | #1C6B37 | Overall review stars |
 
 | Font token | Family | Use |
 |---|---|---|
@@ -31,7 +33,7 @@ Defined once in the `@theme` block of `resources/css/app.css`.
 | `font-label` | Jost | Some eyebrows |
 | `font-figure` | Raleway | Large figures |
 
-Layout: container 1300px max (`.container-site`); the main breakpoint is `lg` (1024px); the full navigation appears at `xl` (1280px).
+Layout: sections are 1390px wide at most, set by the `--container-site` token (used by `.container-site` and `max-w-site`); the top bar and header contents use the same width while their backgrounds span the full screen; the home page tour type cards are the exception and run edge to edge; the main breakpoint is `lg` (1024px); the full navigation appears at `xl` (1280px).
 
 ## Components (`resources/views/components`)
 
@@ -45,9 +47,13 @@ Layout: container 1300px max (`.container-site`); the main breakpoint is `lg` (1
 | `carousel` | Scroll-snap row with dots |
 | `media` | Responsive image or labelled placeholder |
 | `icon` | Inline and file icons |
-| `quiz`, `modal`, `enquiry-form`, `form.field` | Survey and forms |
+| `quiz`, `modal`, `enquiry-form`, `form.field`, `form-card` | Survey and forms |
+| `page-banner` | Title band for pages without a photo opening |
+| `disclosure` | Collapsible item (FAQs, itinerary days) |
+| `prose` | Legal and article text (`.prose-site` styles) |
+| `stars`, `json-ld` | Star rating; structured data |
 
-An FAQ item component will be added with the FAQs page.
+Page section types are the partials in `resources/views/sections`.
 
 ## Re-skin for another brand
 

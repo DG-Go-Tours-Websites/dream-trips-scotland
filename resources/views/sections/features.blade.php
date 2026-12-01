@@ -1,5 +1,5 @@
 <section class="bg-white py-10" aria-label="Why book with us">
-    <div class="mx-auto max-w-[1300px]">
+    <div class="mx-auto max-w-site">
         <x-carousel label="Our promises" track="lg:grid lg:grid-cols-4" dot="w-8">
             @foreach ($content['items'] as $item)
                 <li class="flex w-full flex-col items-center gap-3 px-6 text-center lg:w-auto lg:flex-row lg:items-start lg:gap-[9px] lg:border-r lg:border-[#e5e9ee] lg:px-0 lg:pr-3 lg:text-left lg:last:border-r-0">

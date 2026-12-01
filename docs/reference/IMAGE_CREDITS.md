@@ -17,7 +17,7 @@ The home page testimonial band embeds the YouTube video `VEgYa9z4-s4`, as the pr
 
 ## Missing images (placeholders shown)
 
-176 images are not available yet. To add them, copy `wp-content/uploads` into `storage/app/import/uploads` and run `php artisan media:import`.
+189 images are not available yet. To add them, copy `wp-content/uploads` into `storage/app/import/uploads` and run `php artisan media:import`.
 
 ### On the home page (2)
 
@@ -27,6 +27,24 @@ The home page testimonial band embeds the YouTube video `VEgYa9z4-s4`, as the pr
 | `2026/10/untitled-design-44-6a311a2eb0f38` | Home section: about |
 
 The survey tiles for season, travel style, flights, budget and likelihood use drawn icons because the original icon files were unavailable.
+
+### On other pages (13)
+
+| File (under wp-content/uploads) | Used for |
+|---|---|
+| `2025/02/travel-checklist-things-to-bring_` | Page /travel-guides: guides |
+| `2025/05/small-group` | Page /small-group: included |
+| `2025/06/81329-castle-campbell-large-1-2-1-684305b344622` | Page /thank-you: thank_you |
+| `2026/02/ms` | Testimonial: Mark Stanton |
+| `2026/02/rr` | Testimonial: Rebecca Rankin |
+| `2026/02/samantha` | Testimonial: Samantha Fife |
+| `2026/04/jamie` | Staff photo: Jamie |
+| `2026/04/johnlee` | Staff photo: John Lee |
+| `2026/05/escorted-tours-1` | Page /scotland-and-ireland: ready; Page /about-us: ready |
+| `2026/09/ashton` | Staff photo: Ashton |
+| `2026/09/harry` | Staff photo: Harry |
+| `2026/10/diarmuid` | Staff photo: Diarmuid |
+| `2026/10/emma` | Staff photo: Emma |
 
 ### Package pages (174)
 
@@ -207,14 +225,20 @@ The survey tiles for season, travel style, flights, budget and likelihood use dr
 | `2025/07/yorkshire-dales` | Itinerary: epic-english-exploration-castles-countryside-legends |
 | `2025/07/yorkshire-dales-2` | Itinerary: a-grand-british-journey-royal-castles-timeless-landscapes; Itinerary: epic-english-exploration-castles-countryside-legends |
 
-## Images in the project (94)
+## Images in the project (124)
 
 Source URL = `https://dreamtripsscotland.com/wp-content/uploads/` followed by the file name. Committed copies are in `database/seeders/media/`.
 
 | File | Used for |
 |---|---|
 | `2023/11/logo-3` | Site setting: footer_logo |
+| `2023/12/untitled-design-51` | Page /shared: classic_hero; Page /scotland-and-ireland: hero |
+| `2024/10/untitled-design` | Testimonial: Sarah Montgomery |
+| `2024/10/untitled-design-1` | Testimonial: David Williams |
 | `2024/10/untitled-design-1-1` | Article: A Complete Guide to Scottish Cuisine: What to Eat on Your Tour |
+| `2024/10/untitled-design-2` | Testimonial: Emma Thompson |
+| `2024/10/untitled-design-3` | Testimonial: John Smith |
+| `2024/10/untitled-design-4` | Testimonial: Claire Roberts |
 | `2025/05/1-2` | Package map: chauffeured-scotlands-iconic-landscapes |
 | `2025/05/5` | Package map: the-best-of-scotland-exploration |
 | `2025/05/7` | Package map: scotlands-essence |
@@ -242,6 +266,7 @@ Source URL = `https://dreamtripsscotland.com/wp-content/uploads/` followed by th
 | `2025/05/inverness` | Itinerary: chauffeured-scotlands-iconic-landscapes; Itinerary: outlander-scotland-adventure; Itinerary: scotlands-iconic-landscapes |
 | `2025/05/isle-of-skye` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-iconic-landscapes (+1 more) |
 | `2025/05/isle-of-skye-1` | Package card: chauffeured-highlands-isle-of-skye-adventure; Package banner: chauffeured-highlands-isle-of-skye-adventure; Itinerary: chauffeured-scotlands-iconic-landscapes (+2 more) |
+| `2025/05/large-group` | Page /large-group: included |
 | `2025/05/lewis` | Package card: scotlands-majestic-islands-highlands; Package banner: scotlands-majestic-islands-highlands |
 | `2025/05/loch-lomond` | Package card: timeless-scotland-castles-lochs-highland-legends; Package banner: timeless-scotland-castles-lochs-highland-legends; Itinerary: castles-cliffs-celtic-dreams (+10 more) |
 | `2025/05/neist-point` | Package card: chauffeured-scotlands-majestic-islands-highlands; Package banner: chauffeured-scotlands-majestic-islands-highlands; Itinerary: chauffeured-scotlands-majestic-islands-highlands (+2 more) |
@@ -257,10 +282,12 @@ Source URL = `https://dreamtripsscotland.com/wp-content/uploads/` followed by th
 | `2025/05/untitled-design-22` | Package card: highlands-isle-of-skye-adventure; Package banner: highlands-isle-of-skye-adventure |
 | `2025/06/1` | Package map: celtic-legends-a-journey-through-scotland-and-ireland |
 | `2025/06/4` | Package map: highland-roads-emerald-shores |
+| `2025/06/60896-drumlanrig-castle-and-country-estate-large-6841987ec281e` | Page /meet-the-team: hero |
 | `2025/06/9` | Package map: scotland-explorer |
 | `2025/06/belfast` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
 | `2025/06/belfast-2` | Itinerary: celtic-kingdoms-castles-coastlines-hidden-legends |
 | `2025/06/blarney-castle` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
+| `2025/06/christy-1-6841a88621240` | Staff photo: Christy |
 | `2025/06/culloden-battlefield-2` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
 | `2025/06/culzean-castle` | Itinerary: celtic-capitals-coastal-legends |
 | `2025/06/dublin-castle` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: epic-britain-ireland-grand-adventure; Itinerary: epic-britain-ireland-journey |
@@ -272,37 +299,58 @@ Source URL = `https://dreamtripsscotland.com/wp-content/uploads/` followed by th
 | `2025/06/glasgow-2` | Itinerary: castles-cliffs-celtic-dreams; Itinerary: highland-roads-emerald-shores; Itinerary: scotland-explorer (+2 more) |
 | `2025/06/glasgow-3` | Itinerary: epic-britain-ireland-grand-adventure; Itinerary: scotland-in-a-snapshot |
 | `2025/06/glencoe-valley` | Package card: scotland-explorer; Package banner: scotland-explorer; Itinerary: castles-cliffs-celtic-dreams (+1 more) |
+| `2025/06/hannah-1-6841ac0ec9967` | Staff photo: Hannah |
 | `2025/06/inveraray-castle` | Package card: castles-cliffs-celtic-dreams; Package banner: castles-cliffs-celtic-dreams; Itinerary: celtic-legends-a-journey-through-scotland-and-ireland (+1 more) |
+| `2025/06/jasmine-1-6841a78814b0e` | Staff photo: Jasmine |
 | `2025/06/kelvingrove` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: highland-roads-emerald-shores; Itinerary: timeless-scotland-castles-lochs-highland-legends |
+| `2025/06/kyron-1-6841ad922cc9e` | Staff photo: Kyron |
 | `2025/06/limerick` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
 | `2025/06/limerick-2` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
 | `2025/06/rannoch-moor` | Itinerary: highland-roads-emerald-shores |
+| `2025/06/rectangle-3084-1-68419bf3a4df5` | Staff photo: Jessica Murphy |
+| `2025/06/rectangle-3084-6841a6369c189` | Staff photo: Sophie |
 | `2025/06/ring-of-kerry-2` | Itinerary: celtic-legends-a-journey-through-scotland-and-ireland |
 | `2025/06/royal-edinburgh-military-tattoo` | Package card: celtic-legends-a-journey-through-scotland-and-ireland; Package banner: celtic-legends-a-journey-through-scotland-and-ireland; Itinerary: castles-cliffs-celtic-dreams (+1 more) |
 | `2025/06/scottish-daytripper` | Package map: scotland-in-a-snapshot |
+| `2025/06/screenshot-2025-06-05-220329-6841a3f087d03` | Staff photo: Mark |
+| `2025/06/screenshot-from-2025-01-08-21-44-30-1-6841ad922b66d` | Staff photo: Darragh |
 | `2025/06/st-andrews` | Package card: highland-roads-emerald-shores; Package banner: highland-roads-emerald-shores; Itinerary: castles-cliffs-celtic-dreams (+4 more) |
-| `2025/07/kensington-palace` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-english-exploration-castles-countryside-legends |
+| `2025/07/kensington-palace` | Itinerary: castles-countryside-timeless-charm; Itinerary: epic-english-exploration-castles-countryside-legends; Page /about-us: story |
+| `2026/02/hf-1` | Testimonial: Heather from Seattle |
 | `2026/03/go-irish-tours-logo-min-1-1-1-2-2-1` | Partner logo: StagIt.ie |
 | `2026/03/go-irish-tours-logo-min-1-1-1-2-3-1` | Partner logo: HenIt.ie |
 | `2026/03/gold-logo-1-2` | Partner logo: Go Euro Golf |
 | `2026/03/layer_1-3` | Partner logo: Go Asian Tours |
 | `2026/03/logo` | Partner logo: Go Iceland Tours |
 | `2026/03/logo-white-webp` | Partner logo: Go Scottish Tours |
-| `2026/05/brendan-tolley` | Testimonial: The Morrison Family |
-| `2026/05/cindy-rigoli` | Testimonial: Patricia H. |
+| `2026/04/adam` | Staff photo: Adam |
+| `2026/04/mark` | Staff photo: Mark |
+| `2026/04/olan` | Staff photo: Olan |
+| `2026/04/steph1` | Staff photo: Stephanie |
+| `2026/05/brendan-tolley` | Testimonial: The Morrison Family; Testimonial: James D.; Testimonial: Robert & Emily W. (+1 more) |
+| `2026/05/cindy-rigoli` | Testimonial: Patricia H.; Testimonial: Sarah L.; Testimonial: James T. (+1 more) |
 | `2026/05/cooach` | Home: Coach Tours card |
 | `2026/05/gallery4-1` | Home section: why |
-| `2026/05/jen-san-fillippo` | Testimonial: Sandra & William T. |
+| `2026/05/jen-san-fillippo` | Testimonial: Sandra & William T.; Testimonial: Emily S.; Testimonial: Sarah L., Texas (+1 more) |
 | `2026/05/logo-scotland` | Site setting: logo |
+| `2026/05/scotland-tours-2` | Page /scotland-tour: hero; Page /about-us: hero |
 | `2026/05/scotland-tours-3` | Home section: gallery |
-| `2026/05/small-group-3` | Site setting: default_social; Home section: hero |
+| `2026/05/small-group` | Page /self-drive: split |
+| `2026/05/small-group-3` | Site setting: default_social; Home section: hero; Page /testimonial: ready (+1 more) |
 | `2026/06/castle-stalker` | Home section: gallery |
+| `2026/06/coach-tour` | Page /coach-tours: split |
+| `2026/06/discover-scotland-the-stress-free-way` | Page /about-us: welcome |
+| `2026/06/enjoy-chauffeur-tours-with-round-the-clock-support` | Page /private-escorted: split |
 | `2026/06/gemini_generated_image_knz9urknz9urknz9` | Home: Self Drive card |
 | `2026/06/glencoe-valley` | Home section: gallery |
 | `2026/06/go-italia-transparent-white` | Partner logo: Go Italia Trips |
 | `2026/06/grt-transparent-logo-white` | Partner logo: Go Rail Travel |
+| `2026/06/hero-image-1-1` | Page /coach-tours: hero |
+| `2026/06/hero-image-2-1` | Page /self-drive: hero |
+| `2026/06/hero-image-6` | Page /private-escorted: hero |
 | `2026/06/isle-of-skye` | Home section: gallery |
 | `2026/06/loch-lomond` | Home section: gallery |
+| `2026/06/ready-to-start_` | Page /self-drive: ready; Page /private-escorted: ready; Page /coach-tours: ready (+1 more) |
 | `2026/06/scotland-3` | Home section: cta |
 | `2026/06/untitled-design-45-6a311c9c4853e` | Home: Chauffeur Driven card |
 | `2026/10/ireland` | Survey tile: Ireland |

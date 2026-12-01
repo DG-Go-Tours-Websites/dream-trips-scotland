@@ -8,7 +8,7 @@
     @foreach ($tourTypes->filter(fn ($t) => $t->packages->isNotEmpty())->values() as $i => $type)
         @php $tinted = $type->slug === 'private-escorted'; @endphp
         <div @class(['py-10 lg:pb-16 lg:pt-[90px]', 'bg-white' => $tinted, 'bg-wash' => ! $tinted])>
-            <div class="mx-auto max-w-[1300px]">
+            <div class="mx-auto max-w-site">
                 <div class="flex flex-col items-center gap-4 px-[15px] text-center lg:flex-row lg:justify-between lg:px-2.5 lg:text-left">
                     <div>
                         <h3 class="text-[28px] font-bold leading-[30px] tracking-[1.4px] text-ink lg:text-4xl lg:leading-[45px] lg:tracking-[1.8px]">

@@ -52,6 +52,15 @@ class HomePageTest extends TestCase
             ->assertSessionHas('enquiry_unavailable');
     }
 
+    public function test_preview_servers_ask_search_engines_not_to_index(): void
+    {
+        $this->get('/')->assertHeaderMissing('X-Robots-Tag')->assertDontSee('name="robots"', false);
+
+        config(['site.noindex' => true]);
+
+        $this->get('/')->assertHeader('X-Robots-Tag', 'noindex, nofollow')->assertSee('content="noindex, nofollow"', false);
+    }
+
     public function test_a_featured_package_is_listed_and_its_countdown_hides_after_expiry(): void
     {
         Page::first()->sections()->create([

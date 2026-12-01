@@ -51,6 +51,11 @@ class Package extends Model
         return $this->belongsTo(Media::class, 'map_media_id');
     }
 
+    public function socialImage(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'social_media_id');
+    }
+
     public function images(): HasMany
     {
         return $this->hasMany(PackageImage::class)->orderBy('sort_order');
