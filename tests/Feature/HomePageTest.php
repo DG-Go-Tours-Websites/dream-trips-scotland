@@ -45,13 +45,6 @@ class HomePageTest extends TestCase
         $this->assertStringNotContainsString('checked', substr($html, strpos($html, 'name="consent"'), 80));
     }
 
-    public function test_enquiries_are_not_silently_accepted_before_sending_is_connected(): void
-    {
-        $this->from('/')->post('/enquiry', ['uid' => 'quiz'])
-            ->assertRedirect('/')
-            ->assertSessionHas('enquiry_unavailable');
-    }
-
     public function test_preview_servers_ask_search_engines_not_to_index(): void
     {
         $this->get('/')->assertHeaderMissing('X-Robots-Tag')->assertDontSee('name="robots"', false);

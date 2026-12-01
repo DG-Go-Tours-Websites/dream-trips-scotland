@@ -2,6 +2,7 @@
 
 @source '../**/*.blade.php';
 @source '../js/**/*.js';
+@source not '../views/admin'; /* the staff area has its own stylesheet */
 
 /* ---------------------------------------------------------------------------
  * Self-hosted fonts (latin subset only). See docs/reference/DESIGN_SYSTEM.md.
@@ -224,6 +225,12 @@
     .prose-site a {
         color: var(--color-brand-dark);
         text-decoration: underline;
+    }
+
+    /* The browser skips drawing page sections far below the screen until they are needed. */
+    #main > section:nth-of-type(n + 4) {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 700px;
     }
 
     .marquee-box {

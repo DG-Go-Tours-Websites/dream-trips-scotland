@@ -55,6 +55,10 @@ Layout: sections are 1390px wide at most, set by the `--container-site` token (u
 
 Page section types are the partials in `resources/views/sections`.
 
+Also: `cookie-banner` and `tracking-head` (cookie choices; Tag Manager with Consent Mode) and `package-schema` (structured data).
+
+The admin has its own stylesheet (`resources/css/admin.css`) and components (`resources/views/admin/components`, used as `<x-admin::…>`).
+
 ## Re-skin for another brand
 
 1. Change the colour and font tokens (and the `@font-face` rules and font packages).

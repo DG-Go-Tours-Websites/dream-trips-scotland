@@ -112,6 +112,25 @@ class PublicPagesTest extends TestCase
         $this->get('/package/glen-coach')->assertNotFound();
     }
 
+    public function test_structured_data_describes_the_company_package_and_trail(): void
+    {
+        $package = $this->package('Glen Coach', attributes: ['price' => 999]);
+        $package->itineraryDays()->create(['title' => 'Day 1 Arrival']);
+        $package->faqs()->create(['question' => 'Why?', 'answer' => 'Because </script>']);
+
+        preg_match_all('~<script type="application/ld\+json">(.*?)</script>~s', $this->get('/package/glen-coach')->getContent(), $matches);
+        $blocks = array_map(fn ($json) => json_decode($json, true, flags: JSON_THROW_ON_ERROR), $matches[1]);
+
+        $this->assertEqualsCanonicalizing(['TravelAgency', 'BreadcrumbList', 'TouristTrip', 'FAQPage'], array_column($blocks, '@type'));
+        foreach ($blocks as $block) {
+            $this->assertSame('https://schema.org', $block['@context']);
+        }
+        $byType = array_column($blocks, null, '@type');
+        $this->assertSame(999, $byType['TouristTrip']['offers']['price']);
+        $this->assertSame(['Home', 'Tour Packages', 'Glen Coach'], array_column($byType['BreadcrumbList']['itemListElement'], 'name'));
+        $this->assertSame('Because </script>', $byType['FAQPage']['mainEntity'][0]['acceptedAnswer']['text']);
+    }
+
     public function test_sitemap_lists_only_public_indexable_addresses(): void
     {
         Page::create(['slug' => 'home', 'title' => 'Home']);

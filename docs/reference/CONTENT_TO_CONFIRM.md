@@ -24,6 +24,8 @@ Terms and Conditions and the Privacy Policy were copied from the previous site. 
 | Privacy contact | The policy gives `sarah@dreamtripsscotland.com`. Confirm, or change it to the general address. |
 | Google AdSense and DART cookies | The policy describes advertising the new site does not use, and does not describe Google Ads, Tag Manager, reCAPTCHA, Google Maps, YouTube or the CRM. |
 | SMS consent | The policy does not mention text messages, which the consent box asks for. |
+| Cookies and stored data | The policy does not describe the site's cookies (30-day visit source, cookie choice) or the IP address stored with each enquiry. |
+| How long enquiries are kept | Nothing is deleted automatically. Decide a retention period. |
 | Address | The old policy gave an address in Kinnegad; Mullingar is used everywhere on the owner's instruction (1 December 2026). Both are in Ireland: confirm what a Scotland brand should show. |
 | Legal company name | "Dream Trips Scotland" is used in the consent text and legal pages. Confirm it is the registered entity. |
 
@@ -65,3 +67,6 @@ Keep evidence for each; advertising rules require it.
 | Google Tag Manager ID | To be provided (the old site used GTM-5H6JFD5G and Ads tag AW-18122968942) |
 | GoHighLevel token and location ID | To be provided |
 | Live reCAPTCHA keys | To be provided |
+| Mail service (SMTP) | To be provided, so enquiry emails are delivered |
+| Button colour | The red buttons miss the accessibility contrast standard (3.9:1). Approve `#D23C34` to fix |
+| Cookie default | Analytics and advertising are off until the visitor accepts. Confirm this suits your advertising for US and Canadian visitors |

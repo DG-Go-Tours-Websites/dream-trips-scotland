@@ -1,5 +1,6 @@
 <x-layouts.app :title="$article->seo_title ?: $article->title" :description="$article->meta_description ?: $article->excerpt"
-               :image="$article->image" :noindex="$article->noindex">
+               :image="$article->image" :noindex="$article->noindex"
+               :breadcrumbs="['Travel Guides' => url('travel-guides'), $article->title => url($article->slug)]">
     <x-page-banner :title="$article->title">
         @if ($article->published_on)
             <p class="mt-4 text-base"><time datetime="{{ $article->published_on->toDateString() }}">{{ $article->published_on->format('F j, Y') }}</time></p>

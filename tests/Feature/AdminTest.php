@@ -1,0 +1,325 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Admin\ContentTypes;
+use App\Models\AdminUser;
+use App\Models\Article;
+use App\Models\Enquiry;
+use App\Models\Media;
+use App\Models\Package;
+use App\Models\Page;
+use App\Models\QuizStep;
+use App\Models\Setting;
+use App\Models\Testimonial;
+use App\Models\TourType;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class AdminTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private AdminUser $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutVite();
+        $this->admin = AdminUser::create(['name' => 'Staff', 'email' => 'staff@example.com', 'password' => 'correct-horse-battery']);
+    }
+
+    public function test_every_admin_address_requires_signing_in(): void
+    {
+        $checked = 0;
+        foreach (Route::getRoutes() as $route) {
+            $name = (string) $route->getName();
+            if (! str_starts_with($name, 'admin.') || str_starts_with($name, 'admin.login')) {
+                continue;
+            }
+            $address = '/'.preg_replace(['/\{type\}/', '/\{[a-z]+\}/'], ['faqs', '1'], $route->uri());
+            $method = $route->methods()[0];
+
+            $response = $this->call($method, $address, ['_token' => csrf_token()]);
+
+            // Route model binding may answer 404 for a record that does not exist: also a refusal.
+            $this->assertContains($response->status(), [302, 404], "{$method} {$address}");
+            if ($response->status() === 302) {
+                $response->assertRedirect(route('admin.login'));
+            }
+            $checked++;
+        }
+
+        $this->assertGreaterThan(50, $checked);
+        $this->get('/admin')->assertRedirect(route('admin.login'));
+        $this->get('/admin/login')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    public function test_signing_in_and_out(): void
+    {
+        $this->post('/admin/login', ['email' => 'staff@example.com', 'password' => 'wrong'])->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        $this->post('/admin/login', ['email' => 'staff@example.com', 'password' => 'correct-horse-battery'])->assertRedirect('/admin');
+        $this->assertAuthenticatedAs($this->admin);
+        $this->assertNotNull($this->admin->fresh()->last_login_at);
+
+        $this->post('/admin/logout')->assertRedirect(route('admin.login'));
+        $this->assertGuest();
+    }
+
+    public function test_repeated_wrong_passwords_are_blocked_even_for_the_right_one(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/admin/login', ['email' => 'staff@example.com', 'password' => 'wrong']);
+        }
+
+        $this->post('/admin/login', ['email' => 'staff@example.com', 'password' => 'correct-horse-battery'])->assertSessionHasErrors('email');
+        $this->assertGuest();
+    }
+
+    public function test_every_screen_opens(): void
+    {
+        $this->actingAs($this->admin);
+        $enquiry = $this->enquiry();
+        $package = Package::create(['title' => 'Tour', 'slug' => 'tour']);
+        $package->itineraryDays()->create(['title' => 'Day 1']);
+        $media = Media::create(['alt' => 'Photo', 'width' => 10, 'height' => 10, 'is_placeholder' => true, 'source' => 'a/b']);
+        $page = Page::create(['slug' => 'home', 'title' => 'Home']);
+        $page->sections()->create(['key' => 'features', 'data' => ['items' => [['icon' => 'phone', 'title' => 'A', 'text' => 'B']], 'image' => $media->id, 'shared' => 'home.features']]);
+        QuizStep::create(['key' => 'season', 'question' => 'When?'])->options()->create(['label' => 'Summer', 'value' => 'Summer']);
+
+        $addresses = ['/admin', '/admin/enquiries', "/admin/enquiries/{$enquiry->id}", '/admin/packages', '/admin/packages/create',
+            "/admin/packages/{$package->id}/edit", '/admin/pages', "/admin/pages/{$page->id}/edit", '/admin/survey', '/admin/media',
+            "/admin/media/{$media->id}/edit", '/admin/media/picker', '/admin/settings', '/admin/users', '/admin/users/create', "/admin/users/{$this->admin->id}/edit"];
+
+        foreach (ContentTypes::all() as $type => $config) {
+            $addresses[] = "/admin/content/{$type}";
+            $addresses[] = "/admin/content/{$type}/create";
+        }
+
+        foreach ($addresses as $address) {
+            $this->get($address)->assertOk();
+        }
+    }
+
+    public function test_the_inbox_filters_updates_exports_and_deletes_enquiries(): void
+    {
+        $this->actingAs($this->admin);
+        $ada = $this->enquiry(['first_name' => 'Ada', 'source' => 'google']);
+        $this->enquiry(['first_name' => '=cmd', 'email' => 'other@example.com', 'status' => 'won']);
+
+        $this->get('/admin/enquiries?status=new&source=google&q=ada')->assertSee('Ada')->assertDontSee('other@example.com');
+
+        $this->patch("/admin/enquiries/{$ada->id}", ['status' => 'quoted'])->assertSessionHasNoErrors();
+        $this->post("/admin/enquiries/{$ada->id}/notes", ['body' => 'Rang them'])->assertSessionHasNoErrors();
+        $this->assertSame('quoted', $ada->fresh()->status);
+        $this->assertSame($this->admin->id, $ada->notes()->sole()->admin_user_id);
+
+        $csv = $this->get('/admin/enquiries/export')->assertOk()->streamedContent();
+        $this->assertStringContainsString("'=cmd", $csv);        // not run as a formula
+        $this->assertStringContainsString("'+12125550147", $csv);
+        $this->assertStringContainsString('Exact consent wording', $csv);
+        $this->assertStringContainsString('Rang them', $csv);
+
+        $this->delete("/admin/enquiries/{$ada->id}")->assertRedirect(route('admin.enquiries.index'));
+        $this->assertModelMissing($ada);
+        $this->assertDatabaseCount('enquiry_notes', 0);
+    }
+
+    public function test_a_package_can_be_added_edited_and_duplicated(): void
+    {
+        $this->actingAs($this->admin);
+        $media = Media::create(['alt' => 'Old', 'width' => 10, 'height' => 10]);
+        $form = [
+            'title' => 'Glen Tour', 'slug' => '', 'currency' => 'usd', 'review_noun' => 'Reviews', 'price' => 999,
+            'description' => '<p onclick="x()">Hello <script>bad()</script><a href="javascript:alert(1)">link</a></p>',
+            'highlights' => "One\n\n Two ", 'is_published' => '1', 'is_featured' => '0', 'noindex' => '0',
+            'gallery' => [['media_id' => $media->id, 'alt' => 'A glen']],
+            'itinerary' => [['title' => 'Day 1', 'body' => 'Go', 'media_ids' => [$media->id]]],
+            'faqs' => [['question' => 'Why?', 'answer' => 'Because']],
+            'form_complete' => '1',
+        ];
+
+        $this->post('/admin/packages', $form)->assertSessionHasNoErrors();
+        $package = Package::sole();
+        $this->assertSame('glen-tour', $package->slug);
+        $this->assertSame('USD', $package->currency);
+        $this->assertSame(['One', 'Two'], $package->highlights);
+        $this->assertSame('<p>Hello link</p>', $package->description);
+        $this->assertSame('A glen', $media->fresh()->alt);
+        $this->assertSame([$media->id], $package->itineraryDays()->sole()->media_ids);
+        $this->get('/package/glen-tour')->assertSee('Day 1')->assertSee('Because');
+
+        $this->put("/admin/packages/{$package->id}", ['price' => 1099, 'itinerary' => [], 'gallery' => [['media_id' => $media->id, 'alt' => '']]] + $form)
+            ->assertSessionHasErrors('gallery.0.alt');
+        $this->put("/admin/packages/{$package->id}", ['price' => 1099, 'itinerary' => []] + $form)->assertSessionHasNoErrors();
+        $this->assertSame(1099, $package->fresh()->price);
+        $this->assertSame(0, $package->itineraryDays()->count());
+
+        $this->post("/admin/packages/{$package->id}/duplicate")->assertRedirect();
+        $copy = Package::where('slug', 'glen-tour-copy')->sole();
+        $this->assertFalse($copy->is_published);
+        $this->assertSame(1, $copy->faqs()->count());
+
+        $this->patch("/admin/packages/{$copy->id}/toggle", ['field' => 'is_published']);
+        $this->assertTrue($copy->fresh()->is_published);
+
+        $this->delete("/admin/packages/{$copy->id}");
+        $this->assertModelMissing($copy);
+    }
+
+    public function test_content_lists_can_be_edited_and_reordered(): void
+    {
+        $this->actingAs($this->admin);
+
+        $this->post('/admin/content/testimonials', ['context' => 'home', 'name' => 'First', 'quote' => 'Good', 'rating' => 5, 'is_active' => 1])->assertSessionHasNoErrors();
+        $this->post('/admin/content/testimonials', ['context' => 'home', 'name' => 'Second', 'quote' => 'Great', 'rating' => 4, 'is_active' => 1])->assertSessionHasNoErrors();
+        [$first, $second] = Testimonial::orderBy('sort_order')->get()->all();
+
+        $this->patch("/admin/content/testimonials/{$second->id}/move", ['direction' => 'up']);
+        $this->assertSame(['Second', 'First'], Testimonial::orderBy('sort_order')->pluck('name')->all());
+
+        $this->put("/admin/content/testimonials/{$first->id}", ['context' => 'nowhere', 'name' => 'First', 'quote' => 'Good', 'rating' => 5])->assertSessionHasErrors('context');
+        $this->delete("/admin/content/testimonials/{$first->id}");
+        $this->assertModelMissing($first);
+
+        // An article cannot take the address of a page.
+        Page::create(['slug' => 'about-us', 'title' => 'About']);
+        $this->post('/admin/content/articles', ['title' => 'About us', 'slug' => 'about-us'])->assertSessionHasErrors('slug');
+        $this->post('/admin/content/articles', ['title' => 'Our Lochs', 'body' => '<h2>Loch</h2><script>x</script>', 'is_published' => 1])->assertSessionHasNoErrors();
+        $this->assertSame('<h2>Loch</h2>', Article::sole()->body);
+
+        // A tour type keeps its address once created.
+        $this->post('/admin/content/tour-types', ['name' => 'Rail', 'packages_heading' => 'Rail'])->assertSessionHasNoErrors();
+        $type = TourType::sole();
+        $this->put("/admin/content/tour-types/{$type->id}", ['name' => 'Rail Tours', 'slug' => 'changed', 'packages_heading' => 'Rail'])->assertSessionHasNoErrors();
+        $this->assertSame('rail', $type->fresh()->slug);
+
+        $this->get('/admin/content/nonsense')->assertNotFound();
+    }
+
+    public function test_page_wording_can_be_changed_without_changing_a_sections_structure(): void
+    {
+        $this->actingAs($this->admin);
+        $page = Page::create(['slug' => 'about-us', 'title' => 'About']);
+        $section = $page->sections()->create(['key' => 'story', 'data' => [
+            'type' => 'split', 'heading' => 'Old', 'image' => 5, 'paragraphs' => ['One', 'Two'], 'image_side' => 'left',
+        ]]);
+
+        $this->put("/admin/pages/{$page->id}", [
+            'title' => 'About', 'seo_title' => 'New search title', 'noindex' => '0', 'form_complete' => '1',
+            'sections' => [$section->id => ['is_active' => '1', 'sort_order' => 3, 'data' => [
+                'type' => 'hacked', 'heading' => 'New <b>heading</b>', 'image' => '', 'extra' => 'ignored',
+                'paragraphs' => [1001 => 'Two', 0 => 'One changed', 1002 => 'Three'],
+            ]]],
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('New search title', $page->fresh()->seo_title);
+        $this->assertSame(3, $section->fresh()->sort_order);
+        $this->assertSame([
+            'type' => 'split', 'heading' => 'New heading', 'image' => null,
+            'paragraphs' => ['Two', 'One changed', 'Three'], 'image_side' => 'left',
+        ], $section->fresh()->data);
+    }
+
+    public function test_the_survey_can_be_edited(): void
+    {
+        $this->actingAs($this->admin);
+
+        $this->post('/admin/survey/steps', ['new' => ['question' => 'How many dogs?', 'type' => 'tiles']])->assertSessionHasNoErrors();
+        $step = QuizStep::sole();
+        $this->assertFalse($step->is_active);
+
+        $this->post("/admin/survey/steps/{$step->id}/options", ["new{$step->id}" => ['label' => 'One', 'icon' => 'flag']])->assertSessionHasNoErrors();
+        $option = $step->options()->sole();
+        $this->put("/admin/survey/options/{$option->id}", ["option{$option->id}" => ['label' => 'Just one', 'icon' => '', 'is_active' => 1]]);
+        $this->put("/admin/survey/steps/{$step->id}", ["step{$step->id}" => ['question' => 'Dogs?', 'type' => 'select', 'is_active' => 1]]);
+
+        $this->assertSame(['Just one', 'One'], [$option->fresh()->label, $option->fresh()->value]);
+        $this->assertSame(['how_many_dogs', 'Dogs?', true], [$step->fresh()->key, $step->fresh()->question, $step->fresh()->is_active]);
+
+        $this->delete("/admin/survey/steps/{$step->id}");
+        $this->assertDatabaseCount('quiz_options', 0);
+    }
+
+    public function test_images_are_checked_resized_and_kept_while_used(): void
+    {
+        Storage::fake('public');
+        $this->actingAs($this->admin);
+
+        $this->post('/admin/media', ['files' => [UploadedFile::fake()->create('shell.php', 5, 'application/x-php')]])->assertSessionHasErrors('files.0');
+        $this->post('/admin/media', ['files' => [UploadedFile::fake()->create('fake.jpg', 5, 'text/plain')]])->assertSessionHasErrors('files.0');
+
+        $this->postJson('/admin/media', ['files' => [UploadedFile::fake()->image('Loch Ness.jpg', 1000, 600)]])
+            ->assertOk()->assertJsonPath('items.0.alt', 'Loch Ness');
+        $media = Media::sole();
+        $this->assertSame([480, 640, 800, 1000], $media->variants);
+        Storage::disk('public')->assertExists("{$media->directory}/480.webp");
+
+        $package = Package::create(['title' => 'Tour', 'slug' => 'tour', 'card_media_id' => $media->id]);
+        $this->delete("/admin/media/{$media->id}")->assertSessionHas('error');
+        $this->assertModelExists($media);
+
+        $package->delete();
+        $this->delete("/admin/media/{$media->id}")->assertRedirect(route('admin.media.index'));
+        $this->assertModelMissing($media);
+        Storage::disk('public')->assertMissing("{$media->directory}/480.webp");
+    }
+
+    public function test_settings_are_validated_and_the_recaptcha_secret_is_encrypted(): void
+    {
+        $this->actingAs($this->admin);
+        $form = [
+            'brand_name' => 'Brand', 'legal_name' => 'Legal Ltd', 'phone' => '+1 800 555 0100', 'email' => 'a@example.com',
+            'default_seo_title' => 'Title', 'default_meta_description' => 'Description',
+        ];
+
+        $this->put('/admin/settings', ['gtm_id' => '<script>', 'notification_emails' => 'a@example.com, nope'] + $form)
+            ->assertSessionHasErrors(['gtm_id', 'notification_emails']);
+        $this->put('/admin/settings', ['recaptcha_site_key' => str_repeat('s', 40)] + $form)->assertSessionHasErrors('recaptcha_secret');
+
+        $this->put('/admin/settings', ['gtm_id' => 'GTM-ABC1234', 'recaptcha_site_key' => str_repeat('s', 40), 'recaptcha_secret' => str_repeat('k', 40)] + $form)
+            ->assertSessionHasNoErrors();
+
+        $stored = Setting::find('recaptcha_secret_key')->value;
+        $this->assertNotSame(str_repeat('k', 40), $stored);
+        $this->assertSame(str_repeat('k', 40), Crypt::decryptString($stored));
+        $this->app->forgetScopedInstances();
+        $this->get('/admin/settings')->assertDontSee(str_repeat('k', 40))->assertDontSee($stored);
+    }
+
+    public function test_user_accounts_are_protected(): void
+    {
+        $this->actingAs($this->admin);
+
+        $this->delete("/admin/users/{$this->admin->id}")->assertSessionHas('error');
+        $this->post('/admin/users', ['name' => 'New', 'email' => 'new@example.com', 'password' => 'short', 'password_confirmation' => 'short'])
+            ->assertSessionHasErrors('password');
+        $this->post('/admin/users', ['name' => 'New', 'email' => 'new@example.com', 'password' => 'a-long-password-1', 'password_confirmation' => 'a-long-password-1'])
+            ->assertSessionHasNoErrors();
+        $other = AdminUser::where('email', 'new@example.com')->sole();
+        $this->assertTrue(Hash::check('a-long-password-1', $other->password));
+
+        // Editing without a password keeps the old one.
+        $this->put("/admin/users/{$other->id}", ['name' => 'Renamed', 'email' => 'new@example.com'])->assertSessionHasNoErrors();
+        $this->assertTrue(Hash::check('a-long-password-1', $other->fresh()->password));
+
+        $this->delete("/admin/users/{$other->id}")->assertSessionHas('status');
+        $this->assertModelMissing($other);
+    }
+
+    private function enquiry(array $values = []): Enquiry
+    {
+        return Enquiry::create($values + [
+            'form_name' => 'Contact page', 'first_name' => 'Sam', 'last_name' => 'Lee', 'email' => 'sam@example.com',
+            'phone' => '+12125550147', 'phone_country' => 'US', 'consent' => true, 'consent_text' => 'Exact consent wording',
+            'consent_version' => '1', 'consented_at' => now(),
+        ]);
+    }
+}

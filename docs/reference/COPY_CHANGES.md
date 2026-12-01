@@ -41,7 +41,8 @@ Also left out:
 - 404 page text.
 - Survey: "Back", "Next", "Step N of N", "Where should we send your quote?"
 - Forms: field labels from the project brief, including "Would you like a second quote from a partner?"; the new consent sentence replaces the old checkboxes.
-- Temporary notice while sending is not connected: "Online enquiries are not connected yet, so nothing was sent..."
+- Form messages (errors, robot check, rate limit, expired page, "Sending…") and the thank-you greeting.
+- Cookie banner text, with the old site's heading and buttons, and a "Cookie settings" footer link.
 - Accessibility: "Skip to content" and hidden labels such as "Get Quote for [package]".
 
 ## Layout differences

@@ -1,8 +1,8 @@
 {{--
-    Base page. <x-layouts.app :title="…" :description="…" :image="$media" noindex>
+    Base page. <x-layouts.app :title="…" :description="…" :image="$media" :breadcrumbs="['Page' => url]" noindex overlay>
     Use the "head" slot for page-specific tags such as image preloads.
 --}}
-@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'overlay' => false])
+@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'overlay' => false, 'breadcrumbs' => []])
 @php
     $title = $title ?: site('default_seo_title', site('brand_name'));
     $description = $description ?: site('default_meta_description');
@@ -10,6 +10,20 @@
     $imageUrl = $image?->url(1200) ? url($image->url(1200)) : null;
     $canonical = url()->current();
     $noindex = $noindex || config('site.noindex');
+    $favicon = site()->media('favicon_media_id')?->url(480);
+    $logo = site()->media('logo_media_id')?->url();
+    $organisation = array_filter([
+        '@type' => 'TravelAgency',
+        '@id' => url('/').'#organisation',
+        'name' => site('brand_name'),
+        'url' => url('/'),
+        'logo' => $logo ? url($logo) : null,
+        'image' => $imageUrl,
+        'telephone' => site('phone'),
+        'email' => site('email'),
+        'address' => site('address') ? ['@type' => 'PostalAddress', 'streetAddress' => site('address')] : null,
+        'sameAs' => array_values(array_filter(array_map(fn ($key) => site($key), ['facebook_url', 'instagram_url', 'pinterest_url', 'youtube_url']))) ?: null,
+    ]);
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -34,14 +48,20 @@
     @endif
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">
-    <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
+    <link rel="icon" href="{{ $favicon ?: asset('favicon.png') }}" type="{{ $favicon ? 'image/webp' : 'image/png' }}">
     <meta name="theme-color" content="#012c49">
     <script>document.documentElement.classList.add('js')</script>
+    <x-tracking-head />
     @foreach (['@fontsource/marcellus/files/marcellus-latin-400-normal.woff2', '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2'] as $font)
         <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/'.$font) }}">
     @endforeach
     {{ $head ?? '' }}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <x-json-ld :data="$organisation" />
+    @if ($breadcrumbs)
+        @php $trail = ['Home' => url('/')] + $breadcrumbs; @endphp
+        <x-json-ld :data="['@type' => 'BreadcrumbList', 'itemListElement' => collect($trail)->keys()->map(fn ($name, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => $trail[$name]])->all()]" />
+    @endif
 </head>
 <body>
     <a href="#main" class="sr-only z-[60] bg-white px-4 py-2 text-ink focus:not-sr-only focus:absolute focus:left-2 focus:top-2">Skip to content</a>
@@ -51,5 +71,6 @@
     </main>
     <x-site.footer />
     <x-modal />
+    <x-cookie-banner />
 </body>
 </html>

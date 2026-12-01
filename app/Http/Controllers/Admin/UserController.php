@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\AdminUser;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
+
+class UserController extends Controller
+{
+    public function index(): View
+    {
+        return view('admin.users.index', ['users' => AdminUser::orderBy('name')->get()]);
+    }
+
+    public function create(): View
+    {
+        return view('admin.users.form', ['user' => new AdminUser]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        AdminUser::create($this->validated($request, new AdminUser));
+
+        return redirect()->route('admin.users.index')->with('status', 'User added. Give them their password privately.');
+    }
+
+    public function edit(AdminUser $user): View
+    {
+        return view('admin.users.form', compact('user'));
+    }
+
+    public function update(Request $request, AdminUser $user): RedirectResponse
+    {
+        $user->update(array_filter($this->validated($request, $user)));
+
+        return redirect()->route('admin.users.index')->with('status', 'User saved.');
+    }
+
+    public function destroy(Request $request, AdminUser $user): RedirectResponse
+    {
+        if ($user->is($request->user())) {
+            return back()->with('error', 'You cannot delete your own account.');
+        }
+
+        // Locked, so two people cannot delete each other and leave no account at all.
+        $deleted = DB::transaction(function () use ($user) {
+            if (AdminUser::lockForUpdate()->count() <= 1) {
+                return false;
+            }
+
+            return (bool) $user->delete();
+        });
+
+        return $deleted
+            ? redirect()->route('admin.users.index')->with('status', 'User deleted.')
+            : back()->with('error', 'The last account cannot be deleted.');
+    }
+
+    private function validated(Request $request, AdminUser $user): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:190', Rule::unique('admin_users', 'email')->ignore($user->id)],
+            // Required for a new account; blank keeps the current one when editing.
+            'password' => [$user->exists ? 'nullable' : 'required', 'confirmed', Password::min(12)],
+        ]);
+    }
+}

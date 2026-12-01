@@ -17,8 +17,14 @@ export default ({ autoplay = 0 } = {}) => ({
             frame = requestAnimationFrame(() => (this.page = this.current()));
         }, { passive: true });
 
-        // Recalculate when the layout changes (rotation, resize).
-        new ResizeObserver(() => this.measure()).observe(track);
+        // Measuring forces the browser to lay the page out, so wait until the row is nearly in view.
+        // After that, recalculate whenever its size changes (rotation, resize).
+        const near = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            near.disconnect();
+            new ResizeObserver(() => this.measure()).observe(track);
+        }, { rootMargin: '400px' });
+        near.observe(this.$el);
 
         if (autoplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             new IntersectionObserver(([entry]) => (this.visible = entry.isIntersecting)).observe(this.$el);

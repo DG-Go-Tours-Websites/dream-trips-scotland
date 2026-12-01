@@ -17,15 +17,29 @@ use RuntimeException;
  */
 class MediaLibrary
 {
-    private const WIDTHS = [480, 800, 1200, 1920];
+    private const WIDTHS = [480, 640, 800, 1200, 1920];
 
-    private const QUALITY = 78;
+    private const QUALITY = 72;
 
     /** @var array<string, array<string, string>> file index per directory */
     private array $indexes = [];
 
-    /** Create (or update) a Media record from an image file. */
-    public function ingest(string $path, string $alt = '', ?string $source = null, ?Media $media = null): Media
+    /** What the admin needs to show an image. */
+    public static function summary(Media $media): array
+    {
+        return [
+            'id' => $media->id,
+            'url' => $media->url(480),
+            'alt' => $media->alt,
+            'label' => $media->source ?: basename((string) $media->directory),
+        ];
+    }
+
+    /**
+     * Create (or update) a Media record from an image file. $name titles the folder when the
+     * file has a temporary name, as uploads do.
+     */
+    public function ingest(string $path, string $alt = '', ?string $source = null, ?Media $media = null, ?string $name = null): Media
     {
         $image = $this->read($path);
         $width = imagesx($image);
@@ -33,7 +47,8 @@ class MediaLibrary
         $max = min($width, max(self::WIDTHS));
 
         $variants = collect(self::WIDTHS)->filter(fn ($w) => $w < $max)->push($max)->values()->all();
-        $directory = 'media/'.Str::slug(pathinfo($source ?? $path, PATHINFO_FILENAME)).'-'.substr(md5_file($path), 0, 10);
+        $slug = Str::limit(Str::slug(pathinfo($source ?? $name ?? $path, PATHINFO_FILENAME)), 60, '') ?: 'image';
+        $directory = 'media/'.$slug.'-'.substr(md5_file($path), 0, 10);
         $disk = Storage::disk('public');
         $disk->makeDirectory($directory);
 
@@ -140,7 +155,7 @@ class MediaLibrary
         imagepalettetotruecolor($image);
 
         // Rotate photos that carry an EXIF orientation flag.
-        if (function_exists('exif_read_data') && preg_match('/\.jpe?g$/i', $path)) {
+        if (function_exists('exif_read_data') && (getimagesize($path)[2] ?? null) === IMAGETYPE_JPEG) {
             $angle = [3 => 180, 6 => -90, 8 => 90][@exif_read_data($path)['Orientation'] ?? 0] ?? 0;
             $image = $angle ? imagerotate($image, $angle, 0) : $image;
         }

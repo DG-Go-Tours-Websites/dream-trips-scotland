@@ -1,0 +1,183 @@
+/* The staff area. Deliberately plain, and separate so the public stylesheet stays small. */
+@import 'tailwindcss' source(none);
+
+@source '../views/admin';
+@source '../js/admin';
+
+@theme {
+    --color-navy: #012c49;
+    --color-brand: #046cac;
+    --color-brand-dark: #01406e;
+    --color-danger: #b91c1c;
+}
+
+@layer base {
+    body {
+        background: #f3f5f7;
+        color: #14212c;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 15px;
+    }
+    :focus-visible {
+        outline: 3px solid #ffb000;
+        outline-offset: 2px;
+    }
+    button:not(:disabled), summary {
+        cursor: pointer;
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .btn {
+        display: inline-flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 1px solid #c3ced8;
+        border-radius: 6px;
+        background: #fff;
+        padding: 6px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .btn:hover {
+        background: #eef2f6;
+    }
+    .btn-primary {
+        border-color: var(--color-brand);
+        background: var(--color-brand);
+        color: #fff;
+    }
+    .btn-primary:hover {
+        background: var(--color-brand-dark);
+    }
+    .btn-danger {
+        border-color: #f0b4b4;
+        color: var(--color-danger);
+    }
+    .btn-small {
+        min-height: 30px;
+        padding: 3px 9px;
+        font-size: 13px;
+    }
+    .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+    .input {
+        width: 100%;
+        min-height: 40px;
+        border: 1px solid #c3ced8;
+        border-radius: 6px;
+        background: #fff;
+        padding: 7px 10px;
+    }
+    .input[aria-invalid='true'] {
+        border-color: var(--color-danger);
+    }
+    .label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .card {
+        border: 1px solid #dde4ea;
+        border-radius: 10px;
+        background: #fff;
+        padding: 18px;
+    }
+    .card-title {
+        margin-bottom: 14px;
+        font-size: 17px;
+        font-weight: 700;
+    }
+    .table-wrap {
+        position: relative; /* keeps screen-reader text inside the scroll area */
+        overflow-x: auto;
+    }
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14px;
+    }
+    .table th {
+        border-bottom: 2px solid #dde4ea;
+        padding: 8px 10px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #5a6b7a;
+    }
+    .table td {
+        border-bottom: 1px solid #eef2f5;
+        padding: 9px 10px;
+        vertical-align: middle;
+    }
+    .badge {
+        display: inline-block;
+        border-radius: 99px;
+        background: #e7edf2;
+        padding: 2px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .badge-green {
+        background: #dcf2e3;
+        color: #14602f;
+    }
+    .badge-amber {
+        background: #fdefd2;
+        color: #7a4d00;
+    }
+    .badge-red {
+        background: #fbe0e0;
+        color: #8c1414;
+    }
+    .badge-blue {
+        background: #dbecfa;
+        color: #0a4d80;
+    }
+
+    /* Rich text editing area. */
+    .editor {
+        min-height: 180px;
+        max-height: 520px;
+        overflow-y: auto;
+        line-height: 1.6;
+    }
+    .editor > * + * {
+        margin-top: 0.8em;
+    }
+    .editor h2 {
+        font-size: 20px;
+        font-weight: 700;
+    }
+    .editor h3 {
+        font-size: 17px;
+        font-weight: 700;
+    }
+    .editor h4 {
+        font-weight: 700;
+    }
+    .editor ul {
+        list-style: disc;
+        padding-left: 1.5em;
+    }
+    .editor ol {
+        list-style: decimal;
+        padding-left: 1.5em;
+    }
+    .editor a {
+        color: var(--color-brand);
+        text-decoration: underline;
+    }
+}

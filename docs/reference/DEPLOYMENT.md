@@ -2,7 +2,7 @@
 
 Preview server: https://hushed-slategray-stork-91.hostingersite.com (hidden from search engines). First published 1 December 2026.
 
-The hosting account holds other websites. Only touch this site's folders.
+The hosting account holds other websites. Only touch this site's folders. Never commit passwords, keys or `.env`.
 
 ## Layout on the server
 
@@ -11,11 +11,23 @@ The hosting account holds other websites. Only touch this site's folders.
 | `apps/dream-trips-scotland/` | The application, `.env`, uploaded images. Not web accessible. |
 | `domains/<domain>/public_html/` | `index.php`, `.htaccess`, built assets, icons and a `storage` link |
 
-Server PHP: `/opt/alt/php83/usr/bin/php` (keep the site on PHP 8.3 in hPanel). Node is not available, so assets are built on your PC. Packages are locked to run on PHP 8.2 or newer (`config.platform` in `composer.json`).
+Server PHP: `/opt/alt/php83/usr/bin/php` (keep the site on PHP 8.3 in hPanel), written `php83` below. Node is not available, so assets are built on your PC. Packages are locked to run on PHP 8.2 or newer (`config.platform` in `composer.json`).
+
+## Signing in without typing the password
+
+In hPanel **Advanced > SSH Access**, add a public key (for example the contents of `~/.ssh/dts_deploy.pub`), then tell SSH to use it by adding to `~/.ssh/config`:
+
+```
+Host YOUR_SERVER_IP
+    Port 65002
+    IdentityFile ~/.ssh/dts_deploy
+```
+
+Without a key, SSH asks for the password twice per publish.
 
 ## Publish an update
 
-From Git Bash in the project folder. SSH details are in hPanel under **Advanced > SSH Access**. The password is asked for twice.
+From Git Bash in the project folder:
 
 ```bash
 DEPLOY_HOST=USER@SERVER_IP DEPLOY_PORT=65002 DEPLOY_DOMAIN=hushed-slategray-stork-91.hostingersite.com \
@@ -24,17 +36,15 @@ DEPLOY_HOST=USER@SERVER_IP DEPLOY_PORT=65002 DEPLOY_DOMAIN=hushed-slategray-stor
 
 The script builds the assets, uploads the project (never `.env`, `vendor` or `node_modules`), installs PHP packages, runs new migrations, publishes the web files and rebuilds the caches. It uploads your working files, including uncommitted changes.
 
-It does not change existing database content. It also does not delete files from the application folder that you have removed locally; delete those by hand if needed.
+It does not change existing database content, and it does not delete files from the application folder that you removed locally; delete those by hand if needed.
 
-### One-time reset for the page build
+## Rebuilding the preview database
 
-The preview database was filled when only the home page existed. Publishing the full site adds the new pages only after the database is rebuilt, which **erases everything in it** (at present only starting content). After publishing, run over SSH:
+Only for a site with no real content: this **erases the whole database**, including enquiries, admin accounts and admin edits.
 
 ```bash
-cd ~/apps/dream-trips-scotland && /opt/alt/php83/usr/bin/php artisan migrate:fresh --seed --force
+cd ~/apps/dream-trips-scotland && php83 artisan migrate:fresh --seed --force
 ```
-
-Never do this once staff have edited content or enquiries are being saved.
 
 ## First-time setup on a new site
 
@@ -52,28 +62,56 @@ Never do this once staff have edited content or enquiries are being saved.
    | `LOG_STACK` / `LOG_LEVEL` | `daily` / `warning` |
 
 3. Run the publish command with `--seed` added at the end.
+4. Create an admin account (asks for a password of 12 characters or more):
+
+   ```bash
+   cd ~/apps/dream-trips-scotland && php83 artisan admin:create you@example.com
+   ```
+
+   The same command resets a forgotten password.
 
 The script stops if `public_html` already holds a different site. Hostinger's placeholder page is moved to `storage/app/`.
 
 ## After changing `.env`
 
 ```bash
-cd ~/apps/dream-trips-scotland && /opt/alt/php83/usr/bin/php artisan config:cache
+cd ~/apps/dream-trips-scotland && php83 artisan config:cache
 ```
 
 Changing `SITE_NOINDEX` also needs a fresh publish, which rewrites `.htaccess`.
 
+## Email
+
+Set the SMTP values in `.env` (see [FORMS_AND_TRACKING.md](FORMS_AND_TRACKING.md#email)), then `config:cache` and send a test enquiry. Until then emails only go to the log.
+
+## Queue (retries for email and GoHighLevel)
+
+With `QUEUE_CONNECTION=sync` no setup is needed, but failures are not retried. For retries:
+
+1. Set `QUEUE_CONNECTION=database` in `.env`, then `config:cache`.
+2. In hPanel **Advanced > Cron Jobs** add a job for every minute (replace `USER`):
+
+   ```
+   /opt/alt/php83/usr/bin/php /home/USER/apps/dream-trips-scotland/artisan queue:work --stop-when-empty --max-time=55
+   ```
+
+3. Send a test enquiry and check it arrives within a minute or two.
+
+Do not switch to `database` without the cron job: nothing would be sent.
+
+## GoHighLevel
+
+See [GHL_INTEGRATION.md](GHL_INTEGRATION.md).
+
 ## Missing images
 
-Upload the old site's uploads folder to `storage/app/import/uploads` inside the application folder, then run `/opt/alt/php83/usr/bin/php artisan media:import`.
-
-## Queue and scheduler
-
-Not needed yet: `QUEUE_CONNECTION=sync` and there are no scheduled tasks. When enquiry sending is built, switch to the database queue and add an hPanel cron job (steps to be added then).
+Upload the old site's uploads folder to `storage/app/import/uploads` inside the application folder, then run `php83 artisan media:import`.
 
 ## Before going live
 
-- Working forms, live reCAPTCHA keys and a real mail service.
-- Clear [CONTENT_TO_CONFIRM.md](CONTENT_TO_CONFIRM.md).
-- Set `APP_URL` to the real domain and `SITE_NOINDEX=false`, then publish.
-- The checks in SEO_CHECKLIST.md (to be written).
+- [ ] Live reCAPTCHA keys (Site settings), a mail service, notification addresses.
+- [ ] Google Tag Manager ID and a tested conversion.
+- [ ] Clear [CONTENT_TO_CONFIRM.md](CONTENT_TO_CONFIRM.md); legal review.
+- [ ] `APP_URL` set to the real domain and `SITE_NOINDEX=false`, then publish.
+- [ ] The checks in [SEO_CHECKLIST.md](SEO_CHECKLIST.md).
+- [ ] Database and `storage/app/public` backups switched on in hPanel.

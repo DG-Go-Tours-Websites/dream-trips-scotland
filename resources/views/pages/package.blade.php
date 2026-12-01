@@ -13,7 +13,9 @@
     // Several recovered descriptions open the same way, so the title keeps each one distinct.
     $description = $package->meta_description ?: \Illuminate\Support\Str::limit($package->title.': '.$package->summary, 157);
 @endphp
-<x-layouts.app :title="$title" :description="$description" :image="$package->socialImage ?? $hero" :noindex="$package->noindex">
+<x-layouts.app :title="$title" :description="$description" :image="$package->socialImage ?? $hero" :noindex="$package->noindex"
+               :breadcrumbs="['Tour Packages' => route('packages.index'), $package->title => route('packages.show', $package)]">
+    <x-package-schema :package="$package" :image="$hero" :description="$description" />
     @if ($hero?->url())
         <x-slot:head>
             <link rel="preload" as="image" href="{{ $hero->url(800) }}" imagesrcset="{{ $hero->srcset() }}" imagesizes="100vw" fetchpriority="high">

@@ -4,7 +4,8 @@
     $overlay = ($first['type'] ?? null) === 'hero';
     $hero = $overlay ? ($images[$first['content']['image'] ?? 0] ?? null) : null;
 @endphp
-<x-layouts.app :title="$page->seo_title" :description="$page->meta_description" :image="$page->socialImage" :noindex="$page->noindex" :overlay="$overlay">
+<x-layouts.app :title="$page->seo_title" :description="$page->meta_description" :image="$page->socialImage" :noindex="$page->noindex" :overlay="$overlay"
+               :breadcrumbs="$page->slug === 'home' ? [] : [$page->title => url($page->slug)]">
     @if ($hero?->url())
         <x-slot:head>
             <link rel="preload" as="image" href="{{ $hero->url(800) }}" imagesrcset="{{ $hero->srcset() }}" imagesizes="100vw" fetchpriority="high">

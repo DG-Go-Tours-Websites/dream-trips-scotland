@@ -46,7 +46,9 @@ npm install
 npm run build
 ```
 
-To create the first admin account (used once the admin area is built), set `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PASSWORD` in `.env` before seeding, or run `php artisan db:seed --class=AdminSeeder` afterwards.
+To create the first admin account, set `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PASSWORD` in `.env` before seeding, or run `php artisan admin:create you@example.com` afterwards. Sign in at http://127.0.0.1:8000/admin.
+
+After pulling changes into an existing copy run `composer install`, `npm install`, `php artisan migrate` and `npm run build`.
 
 ## 4. View the site
 
@@ -97,8 +99,8 @@ Set `APP_URL=http://dreamtrips.test` in `.env`, run `php artisan config:clear`, 
 | Service | Local setting |
 |---|---|
 | Mail | `MAIL_MAILER=log`: messages go to `storage/logs/laravel.log`. For a mail inbox use Mailpit: `MAIL_MAILER=smtp`, host `127.0.0.1`, port `1025`. |
-| reCAPTCHA | `.env.example` holds Google's published test keys. The widget is added when form sending is built (phase 3). |
-| Queue | `QUEUE_CONNECTION=sync`: jobs run immediately. Production uses a real worker (to be covered in DEPLOYMENT.md). |
+| reCAPTCHA | `.env.example` holds Google's published test keys, which pass every submission. The check needs an internet connection. |
+| Queue | `QUEUE_CONNECTION=sync`: no worker needed. For retries see DEPLOYMENT.md. |
 
 ## 6. Missing images
 
@@ -121,3 +123,4 @@ php artisan media:import --list   # shows what is still missing
 | Unstyled page | Run `npm run build`, or keep `npm run dev` running. Delete `public/hot` if the dev server is stopped. |
 | "An Application Control policy has blocked this file" | Windows Smart App Control is blocking a native Node file. The project already uses Rollup's WebAssembly build; run `npm install` again so the override applies. |
 | Seeding runs out of memory | Raise `memory_limit` in `php.ini` to `512M`. |
+| Forms say they are unavailable or reject the robot check | Check the reCAPTCHA keys, the internet connection and `storage/logs/laravel.log`. If PHP reports a certificate error, set `curl.cainfo` in `php.ini` to XAMPP's `curl-ca-bundle.crt`. |

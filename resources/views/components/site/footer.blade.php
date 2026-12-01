@@ -2,6 +2,8 @@
     $quickLinks = ['Self Drive' => '/self-drive', 'Small Groups' => '/small-group', 'Large Groups' => '/large-group', 'Coach Tours' => '/coach-tours', 'Chauffeur Driven' => '/private-escorted', 'Get Quotes' => '/get-quote'];
     $support = ['About Us' => '/about-us', 'Travel Guides' => '/travel-guides', 'Contact Us' => '/contact-us', 'Terms and Conditions' => '/terms-and-conditions', 'Privacy Policy' => '/privacy-policy', 'FAQs' => '/faqs'];
     $columns = ['Quick Links' => $quickLinks, 'Support' => $support];
+    // Shown only for the profiles saved in the site settings.
+    $social = array_filter(['Facebook' => site('facebook_url'), 'Instagram' => site('instagram_url'), 'Pinterest' => site('pinterest_url'), 'YouTube' => site('youtube_url')]);
 @endphp
 <footer class="bg-footer text-white">
     <div class="container-site grid gap-10 pb-12 pt-20 md:grid-cols-[1fr_auto_auto] lg:grid-cols-[640px_1fr_1fr] lg:gap-5 lg:pt-[110px]">
@@ -21,6 +23,13 @@
                     <dd class="mt-1 text-lg font-medium">{{ site('address') }}</dd>
                 </div>
             </dl>
+            @if ($social)
+                <ul class="mt-5 flex flex-wrap gap-x-5 font-ui">
+                    @foreach ($social as $label => $url)
+                        <li><a href="{{ $url }}" class="inline-block min-h-7 underline" rel="noopener" target="_blank">{{ $label }}</a></li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
         @foreach ($columns as $heading => $links)
             <nav aria-label="{{ $heading }}">
@@ -34,6 +43,9 @@
         @endforeach
     </div>
     <div class="border-t border-white/10">
-        <p class="container-site py-5 text-center font-serif text-sm">{{ site('footer_text') }}</p>
+        <p class="container-site flex flex-wrap items-center justify-center gap-x-6 py-5 text-center font-serif text-sm">
+            <span>{{ site('footer_text') }}</span>
+            <button type="button" class="js-only min-h-7 underline" x-data @click="$dispatch('open-cookie-settings')">Cookie settings</button>
+        </p>
     </div>
 </footer>

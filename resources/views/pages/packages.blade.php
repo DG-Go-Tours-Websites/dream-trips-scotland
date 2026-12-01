@@ -1,4 +1,5 @@
-<x-layouts.app :title="$page?->seo_title" :description="$page?->meta_description" :image="$page?->socialImage" :noindex="$page?->noindex ?? false">
+<x-layouts.app :title="$page?->seo_title" :description="$page?->meta_description" :image="$page?->socialImage" :noindex="$page?->noindex ?? false"
+               :breadcrumbs="['Tour Packages' => route('packages.index')]">
     <x-page-banner :title="$intro['heading'] ?? 'Tour Packages'" :text="$intro['text'] ?? null" />
 
     <section class="bg-[#f2f2f2] py-10 lg:py-14" aria-label="Packages">

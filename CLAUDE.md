@@ -9,14 +9,14 @@ Rebuild of dreamtripsscotland.com (the owner's own site) as a Google Ads landing
 | Phase | State |
 |---|---|
 | 1 Foundation, database, content recovery | Done |
-| 2 Public pages and design | Done (all pages, package list and details, 404, sitemap, robots) |
-| 3 Quiz and forms | Survey and form interface built; **sending is not connected** (`POST /enquiry` stores nothing and tells the visitor to call or email) |
-| 4 Admin | Not started (table `admin_users` and seeder exist) |
-| 5 Tracking, cookie banner, GoHighLevel | Not started |
-| 6 SEO, performance, required tests, Lighthouse | Not started |
-| 7 Remaining docs | Not started |
+| 2 Public pages and design | Done |
+| 3 Quiz and forms | Done (reCAPTCHA, consent evidence, email) |
+| 4 Admin | Done |
+| 5 Tracking, cookie banner, GoHighLevel | Done; GoHighLevel never run against a real account |
+| 6 SEO, performance, tests, Lighthouse | Done (mobile performance 91+ locally; see SEO_CHECKLIST.md) |
+| 7 Docs | Done |
 
-Enquiries are not saved yet, so the site is **not ready to take traffic.** The preview server still shows the home page only.
+**Not ready for ads** until the items in CONTENT_TO_CONFIRM.md are cleared and live keys, mail, Tag Manager and images are in place.
 
 ## Stack
 
@@ -24,7 +24,7 @@ Laravel 12, Blade, Tailwind 4 + Vite, Alpine.js (with the focus plugin), MariaDB
 
 ## Run
 
-See [docs/reference/LOCAL_XAMPP.md](docs/reference/LOCAL_XAMPP.md). Daily use: `php artisan serve` plus `npm run dev`. Tests: `php artisan test`. Format: `./vendor/bin/pint`.
+See [docs/reference/LOCAL_XAMPP.md](docs/reference/LOCAL_XAMPP.md) (staff: [ADMIN_GUIDE.md](docs/reference/ADMIN_GUIDE.md)). Daily use: `php artisan serve` plus `npm run dev`. Tests: `php artisan test`. Format: `./vendor/bin/pint`.
 
 ## Preview server
 
@@ -37,9 +37,12 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | `app/Models` | Eloquent models |
 | `app/Services/MediaLibrary.php` | Image to responsive WebP; placeholders |
 | `app/Services/PageSections.php` | Prepares a page's sections and the records they need |
-| `app/Http/Controllers` | `Page` (pages, articles, redirects), `Package` (list and detail), `Sitemap` |
-| `app/Support` | `Site` settings (`site('phone')`), `Consent` wording |
-| `app/Console/Commands/ImportMedia.php` | `php artisan media:import` |
+| `app/Http/Controllers` | `Page` (pages, articles, redirects), `Package`, `Sitemap`, `Enquiry`; `Admin/` for the staff area |
+| `app/Services/EnquiryService.php`, `Recaptcha.php`, `Ghl/` | Saving enquiries, robot check, GoHighLevel |
+| `app/Jobs`, `app/Console/Commands` | Email and CRM jobs; `admin:create`, `ghl:setup`, `ghl:test`, `media:import` |
+| `app/Admin` | `ContentTypes` (simple admin lists), `SectionData`, `Ordering` |
+| `routes/admin.php`, `resources/views/admin`, `resources/js/admin` | The admin (own CSS and JS) |
+| `app/Support` | `Site` settings (`site('phone')`), `Consent`, `Attribution`, `CookieChoice`, `PhoneNumber`, `HtmlSanitizer`, `Icons` |
 | `database/seeders` | Starting content; `pages/` (one definition per page), `data/packages.json` (30 packages), `data/content/` (article and legal text), `media/` (source images) |
 | `resources/views/components` | Reusable Blade components |
 | `resources/views/sections` | One partial per page section type |
@@ -61,13 +64,14 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 ## Business rules
 
 - **Consent:** exact wording lives in `App\Support\Consent`. `[Company Name]` is the `legal_name` setting. Change `VERSION` when the text changes. Unticked and required on every form.
-- **One form:** every enquiry form uses `<x-enquiry-form>`. Phase 3 must add server validation, reCAPTCHA v2 (fail closed), honeypot check, E.164 phones and consent evidence there and in one controller.
-- **Survey:** steps and options come from `quiz_steps` / `quiz_options`. Answers post as `quiz[key]`. Without JavaScript only the contact form shows.
+- **One form:** every enquiry form uses `<x-enquiry-form>`, `StoreEnquiryRequest` and `EnquiryService`. Never add a way to submit without consent and a passed reCAPTCHA, and keep it failing closed.
+- **Survey:** steps and options come from `quiz_steps` / `quiz_options`. Answers post as `quiz[key]`. Step keys and option values never change once created. Without JavaScript only the contact form shows (which then asks the visitor to call, as reCAPTCHA needs it).
+- **Admin HTML** is cleaned by `HtmlSanitizer` before saving; anything printed with `{!! !!}` must have gone through it.
 - **Countdowns:** derived from `packages.offer_ends_at`; they disappear after that date. Never hard-code urgency wording.
 - **Scotland content only:** the old site's Ireland-brand text and other companies' reviews were left out on the owner's instruction (see COPY_CHANGES.md). Do not copy them back.
 - **FAQs** are answered from the Terms; keep them in step.
 - **Claims** (ratings, counts, testimonials): copied on the owner's confirmation. Never add or alter figures. Unknowns are written `[CONFIRM: ...]` and listed in [CONTENT_TO_CONFIRM.md](docs/reference/CONTENT_TO_CONFIRM.md).
-- **GoHighLevel:** must stay off while `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty. `phpunit.xml` forces both blank.
+- **GoHighLevel:** must stay off while `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty. `phpunit.xml` forces both blank. Field names live only in `GhlFields`. Tags are added separately, never sent with the upsert.
 
 ## Conventions
 
@@ -81,4 +85,6 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 - `composer.json` pins `config.platform.php` to 8.2 because the server runs older PHP than the development PC.
 - Seeders never overwrite existing records. `migrate:fresh --seed` resets everything and restarts countdowns.
 - A database seeded before 1 December 2026's page build needs `migrate:fresh --seed` (new listing order and article addresses). Ask before doing this on a server.
+- `/{slug}` excludes `admin`; admin routes are registered after the web routes (`bootstrap/app.php`).
+- Page sections after the third use `content-visibility`, so full-page headless screenshots show them blank unless scrolled.
 - 189 images are placeholders. Do not fetch them by scripting the old live site: it blocked automated requests. Ask the owner for `wp-content/uploads`.

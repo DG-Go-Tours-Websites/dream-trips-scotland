@@ -14,6 +14,18 @@ return [
     |
     */
 
+    // Fallback keys; keys saved in the admin settings take priority. See App\Services\Recaptcha.
+    'recaptcha' => [
+        'site_key' => env('RECAPTCHA_SITE_KEY'),
+        'secret_key' => env('RECAPTCHA_SECRET_KEY'),
+    ],
+
+    // GoHighLevel stays off while either value is empty. Both live only in .env.
+    'ghl' => [
+        'token' => env('GHL_API_TOKEN'),
+        'location_id' => env('GHL_LOCATION_ID'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
