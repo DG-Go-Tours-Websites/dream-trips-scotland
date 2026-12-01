@@ -32,6 +32,17 @@ Run with Lighthouse 12.8.2 on the development PC, through a small proxy that add
 | Contact | 95 | 97 | 100 | 100 |
 | About | 95 | 96 | 100 | 100 |
 
+### On the Hostinger preview (same day, after publishing)
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Home | 95 | 96 | 100 | 69 |
+| Self Drive | 100 | 96 | 100 | 69 |
+| Package (Scotland Explorer) | 98 | 97 | 100 | 69 |
+| Contact | 97 | 97 | 100 | 69 |
+
+The SEO score is low only because the preview is deliberately blocked from indexing.
+
 ## Open choices (design versus score)
 
 - **Button colour contrast.** White on the red buttons (`#E64A42`) is 3.9:1; the accessibility standard asks 4.5:1. `#D23C34` passes. Change the `cta` token in `resources/css/app.css`. Kept as the old site until approved.
