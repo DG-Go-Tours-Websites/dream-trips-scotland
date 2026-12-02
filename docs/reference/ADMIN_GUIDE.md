@@ -8,7 +8,14 @@ Use your email and password. After five wrong tries you must wait a minute. Ask 
 
 ## Dashboard
 
-Shows enquiries this week, new ones nobody has actioned, the latest ten, and a **Needs attention** list (for example missing email or tracking settings).
+Choose **7, 30 or 90 days** at the top right (30 is the default). Everything except "New, not yet actioned" and the banner is for that period.
+
+- **Needs your attention** banner: new enquiries that have waited more than 24 hours. It links to the inbox.
+- **Four numbers:** enquiries in the period (and how many are still new), new ones nobody has actioned, enquiries from Google Ads (a Google click id or a paid medium on either visit), and Won, with percentages.
+- **Enquiries per day** chart and the **Pipeline** (New, Contacted, Quoted, Won, Lost). Click a pipeline row to open those enquiries.
+- **Where they came from**, **Campaigns** (utm_campaign), **Forms** and **Popular journeys** (enquiries naming a package): the top five of each.
+- **Recent enquiries**: the latest ten.
+- **Site health**: a checklist (reCAPTCHA keys, GoHighLevel, phone, Tag Manager, notification email, email sending, images, [CONFIRM] placeholders). Anything that needs doing has a **Fix** link to the right tab.
 
 ## Enquiries
 
@@ -27,6 +34,7 @@ Times are shown in UTC.
 - **Add package**, or **Duplicate** an existing one and change it. A copy starts hidden.
 - **Published** controls whether visitors can see it. **Home page** controls whether it appears on the home page.
 - The **arrows** change the order within a tour type.
+- Each package page ends with **You Might Also Like**: up to six other published packages of the same tour type (a package with no tour type shows none). Its heading is in Pages > Package page wording > Related.
 - **Prices:** whole dollars. "Earlier price" is crossed out; only enter a price you really charged.
 - **Countdown line:** choose a style and an end date and time. It disappears by itself after that time.
 - **Lists** (highlights, overnights, included, not included, card ticks): one item per line.
@@ -37,10 +45,13 @@ Times are shown in UTC.
 Pick a page, open a section, change the wording or images and **Save page**.
 
 - **Show this section** hides it without deleting anything. **Position** changes the order.
+- **Hide on phones** (on sections that have it, such as the Self Drive page's three-item strip next to the hero) hides the section below 640px wide only.
 - In lists (bullets, steps, tiles) use **Add entry**, the arrows and **Remove**.
 - A blue note means the block is **shared** by several pages: edit it where the note links.
 - **Shared blocks** holds the "how to book" steps, review strip and similar. **Home** holds the survey card wording. **Package page wording** applies to every package.
 - **Terms** and **Privacy Policy** are plain text with formatting buttons. `{company}`, `{phone}`, `{email}` and `{address}` fill themselves in from Site settings. Have a lawyer check changes.
+
+**Header menus:** the Coach Tours and About Us drop-downs are the **Menu** block on the **Shared blocks** page. Each card has a title, address, short text and photo; the coach menu also lists packages: the address (the part after `/package/`) and the wording to show. A blank wording shows the package title, and unknown or unpublished packages are skipped.
 
 The editor cannot add a new section or a new page; ask a developer.
 
@@ -48,7 +59,7 @@ The editor cannot add a new section or a new page; ask a developer.
 
 The questions in the box at the top of pages.
 
-- Edit a question, choose tiles or a drop-down list, untick **Show** to hide it, or move it with the arrows.
+- Edit a question, choose tiles or a drop-down list (both move to the next question as soon as an answer is chosen), untick **Show** to hide it, or move it with the arrows.
 - Open **Options** to add, rename, reorder, hide or delete answers, and pick an icon or your own image.
 - A new question stays hidden until you add options and tick **Show**.
 - If GoHighLevel is connected, ask a developer to run `php artisan ghl:setup` after adding a question.
@@ -79,9 +90,26 @@ Each has a list: **Add**, **Edit**, arrows to reorder, **Delete**.
 | Send new enquiries to | One or more email addresses |
 | Search title, description, sharing image | Used where a page has none of its own |
 | Google Tag Manager ID | Measurement and advertising tags load only when set |
-| reCAPTCHA keys | The "I'm not a robot" check. Enter both. The secret cannot be read back |
 
-GoHighLevel is switched on by a developer in the server's `.env` file; this page shows whether it is on and counts failures.
+## GHL Integration
+
+The **GHL Integration** tab connects every form to GoHighLevel.
+
+- Enter the **Location ID** and the **API token** (a Private Integration token), tick **Send enquiries to GoHighLevel** and Save. The token is stored encrypted; only its last four characters are shown. Leave it blank to keep it, or tick **Remove the saved token** (then clear the Location ID too).
+- Leaving both empty uses the values in the server's `.env` file.
+- Untick the switch to pause sending without losing the credentials. Enquiries are always saved here first, so nothing is lost; open one and press **Send now** to send it later.
+- **Test connection** checks the token, the Location ID and that the custom fields exist. It creates nothing and sends no contact.
+- **Create missing custom fields** adds the fields enquiries use. Safe to repeat. Do not rename them in GoHighLevel.
+- The tab also counts enquiries sent, waiting and failed.
+
+## reCAPTCHA
+
+The **reCAPTCHA** tab holds the "I'm not a robot" check for every form (quiz, quotes, questions, contact).
+
+- **Site key** and **Secret key** come from a reCAPTCHA v2 "I'm not a robot" checkbox pair at google.com/recaptcha/admin. Enter both. The secret is stored encrypted and only its last four characters are shown. Leave it blank to keep it, or tick **Remove the saved secret** (then clear the site key too).
+- Leaving both keys empty uses the keys in the server's `.env` file.
+- **Use reCAPTCHA on my forms** is on by default. Untick it only while testing: forms then accept any visitor, and the dashboard warns until it is back on. Never leave it off on the live site.
+- **Test secret key** asks Google whether the secret is recognised. It creates no enquiry.
 
 ## Admin users
 

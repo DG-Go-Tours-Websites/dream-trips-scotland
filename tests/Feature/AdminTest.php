@@ -15,7 +15,6 @@ use App\Models\Testimonial;
 use App\Models\TourType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -272,7 +271,7 @@ class AdminTest extends TestCase
         Storage::disk('public')->assertMissing("{$media->directory}/480.webp");
     }
 
-    public function test_settings_are_validated_and_the_recaptcha_secret_is_encrypted(): void
+    public function test_settings_are_validated(): void
     {
         $this->actingAs($this->admin);
         $form = [
@@ -282,16 +281,8 @@ class AdminTest extends TestCase
 
         $this->put('/admin/settings', ['gtm_id' => '<script>', 'notification_emails' => 'a@example.com, nope'] + $form)
             ->assertSessionHasErrors(['gtm_id', 'notification_emails']);
-        $this->put('/admin/settings', ['recaptcha_site_key' => str_repeat('s', 40)] + $form)->assertSessionHasErrors('recaptcha_secret');
-
-        $this->put('/admin/settings', ['gtm_id' => 'GTM-ABC1234', 'recaptcha_site_key' => str_repeat('s', 40), 'recaptcha_secret' => str_repeat('k', 40)] + $form)
-            ->assertSessionHasNoErrors();
-
-        $stored = Setting::find('recaptcha_secret_key')->value;
-        $this->assertNotSame(str_repeat('k', 40), $stored);
-        $this->assertSame(str_repeat('k', 40), Crypt::decryptString($stored));
-        $this->app->forgetScopedInstances();
-        $this->get('/admin/settings')->assertDontSee(str_repeat('k', 40))->assertDontSee($stored);
+        $this->put('/admin/settings', ['gtm_id' => 'GTM-ABC1234'] + $form)->assertSessionHasNoErrors();
+        $this->assertSame('GTM-ABC1234', Setting::find('gtm_id')->value);
     }
 
     public function test_user_accounts_are_protected(): void

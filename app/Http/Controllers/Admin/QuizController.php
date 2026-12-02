@@ -16,7 +16,7 @@ use Illuminate\Validation\Rule;
 /** The survey editor. A step's key and an option's value never change: they are stored with enquiries. */
 class QuizController extends Controller
 {
-    private const TYPES = ['tiles' => 'Tiles (moves on when picked)', 'select' => 'Drop-down list (with a Next button)'];
+    private const TYPES = ['tiles' => 'Tiles (moves on when picked)', 'select' => 'Drop-down list (moves on when an option is chosen)'];
 
     public function index(): View
     {

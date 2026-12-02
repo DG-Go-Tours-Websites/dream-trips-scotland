@@ -99,7 +99,7 @@ With `QUEUE_CONNECTION=sync` no setup is needed, but failures are not retried. F
 
 Do not switch to `database` without the cron job: nothing would be sent.
 
-## GoHighLevel
+## GoHighLevel (GHL Integration tab)
 
 See [GHL_INTEGRATION.md](GHL_INTEGRATION.md).
 
@@ -109,7 +109,7 @@ Upload the old site's uploads folder to `storage/app/import/uploads` inside the 
 
 ## Before going live
 
-- [ ] Live reCAPTCHA keys (Site settings), a mail service, notification addresses.
+- [ ] Live reCAPTCHA keys (reCAPTCHA tab), with "Use reCAPTCHA on my forms" ticked, a mail service, notification addresses.
 - [ ] Google Tag Manager ID and a tested conversion.
 - [ ] Clear [CONTENT_TO_CONFIRM.md](CONTENT_TO_CONFIRM.md); legal review.
 - [ ] `APP_URL` set to the real domain and `SITE_NOINDEX=false`, then publish.

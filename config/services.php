@@ -20,7 +20,7 @@ return [
         'secret_key' => env('RECAPTCHA_SECRET_KEY'),
     ],
 
-    // GoHighLevel stays off while either value is empty. Both live only in .env.
+    // Fallback values; credentials saved in the admin GHL Integration tab take priority. See GhlClient.
     'ghl' => [
         'token' => env('GHL_API_TOKEN'),
         'location_id' => env('GHL_LOCATION_ID'),

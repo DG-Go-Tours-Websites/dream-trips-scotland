@@ -76,7 +76,7 @@ class EnquiryController extends Controller
     public function sync(Enquiry $enquiry, GhlClient $ghl): RedirectResponse
     {
         if (! $ghl->enabled()) {
-            return back()->with('error', 'GoHighLevel is off: no token and location id are set.');
+            return back()->with('error', 'GoHighLevel is off or paused (GHL Integration tab).');
         }
 
         $enquiry->forceFill(['ghl_status' => 'pending', 'ghl_error' => null])->save();

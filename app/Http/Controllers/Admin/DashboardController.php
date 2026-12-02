@@ -2,38 +2,62 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Admin\DashboardStats;
 use App\Http\Controllers\Controller;
 use App\Models\Enquiry;
 use App\Models\Media;
+use App\Models\Setting;
 use App\Services\Ghl\GhlClient;
 use App\Services\Recaptcha;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function __invoke(Recaptcha $recaptcha, GhlClient $ghl): View
+    public function __invoke(Request $request, Recaptcha $recaptcha, GhlClient $ghl): View
     {
-        $failed = Enquiry::where('ghl_status', 'failed')->count();
-        $missing = Media::where('is_placeholder', true)->count();
-
-        // Things staff should act on, shown only while they apply.
-        $warnings = array_values(array_filter([
-            $recaptcha->usesTestKeys() ? 'reCAPTCHA is using Google\'s test keys, which let every robot through. Add real keys in Site settings before launch.' : null,
-            ! $recaptcha->siteKey() ? 'reCAPTCHA keys are missing, so enquiry forms are switched off.' : null,
-            ! site('notification_emails') ? 'No notification email addresses are set, so nobody is told about new enquiries.' : null,
-            in_array(config('mail.default'), ['log', 'array'], true) ? 'Email is not being sent: this server only writes messages to its log. Set up a mail service in .env.' : null,
-            ! $ghl->enabled() ? 'GoHighLevel is off: no token and location id are set.' : null,
-            $failed ? "{$failed} enquiry(ies) did not reach GoHighLevel. Open them to retry." : null,
-            ! site('gtm_id') ? 'No Google Tag Manager container is set, so visits and conversions are not being measured.' : null,
-            $missing ? "{$missing} images are still placeholders (see Images)." : null,
-        ]));
+        $stats = new DashboardStats($request->integer('days', 30));
 
         return view('admin.dashboard', [
-            'week' => Enquiry::where('created_at', '>=', now()->startOfWeek())->count(),
-            'new' => Enquiry::where('status', 'new')->count(),
-            'total' => Enquiry::count(),
+            'stats' => $stats,
             'recent' => Enquiry::latest()->latest('id')->limit(10)->get(),
-            'warnings' => $warnings,
+            'health' => $this->health($recaptcha, $ghl),
         ]);
+    }
+
+    /**
+     * The site health checklist: [ok, title, what to do, where to fix it].
+     *
+     * @return array<int, array{bool, string, string, string}>
+     */
+    private function health(Recaptcha $recaptcha, GhlClient $ghl): array
+    {
+        $failed = Enquiry::where('ghl_status', 'failed')->count();
+        $placeholders = Media::where('is_placeholder', true)->count();
+        $confirm = Setting::where('value', 'like', '%[CONFIRM%')->count();
+        $recaptchaFix = route('admin.recaptcha.edit');
+        $ghlFix = route('admin.ghl.edit');
+        $settingsFix = route('admin.settings.edit');
+
+        $recaptchaProblem = match (true) {
+            ! $recaptcha->enabled() => 'reCAPTCHA is switched off, so forms accept robots. Switch it on before launch.',
+            $recaptcha->usesTestKeys() => 'reCAPTCHA is using Google\'s test keys, which let every robot through. Add your own keys.',
+            ! $recaptcha->siteKey() => 'reCAPTCHA keys are missing, so enquiry forms are switched off.',
+            default => null,
+        };
+
+        return [
+            [! $recaptchaProblem, 'Real reCAPTCHA keys', (string) $recaptchaProblem, $recaptchaFix],
+            [$ghl->enabled(), 'GoHighLevel connected', $ghl->configured()
+                ? 'GoHighLevel is paused: enquiries are not being sent to your CRM.'
+                : 'GoHighLevel is off: enquiries are not being sent to your CRM (no token and location id are set).', $ghlFix],
+            [! $failed, 'Enquiries reach GoHighLevel', "{$failed} enquiry(ies) did not reach GoHighLevel. Open them to retry.", route('admin.enquiries.index')],
+            [filled(site('phone')) && ! str_contains((string) site('phone'), '[CONFIRM'), 'Phone number set', 'The phone number is missing or still a placeholder.', $settingsFix],
+            [filled(site('gtm_id')), 'Google Tag Manager ID set', 'Visits and conversion events (enquiry_submit, enquiry_thank_you) are not being measured.', $settingsFix],
+            [filled(site('notification_emails')), 'Notification email set', 'Nobody is emailed when an enquiry arrives.', $settingsFix],
+            [! in_array(config('mail.default'), ['log', 'array'], true), 'Email is being sent', 'This server only writes messages to its log. Set up a mail service in .env.', $settingsFix],
+            [! $placeholders, 'All images in place', "{$placeholders} images are still placeholders.", route('admin.media.index')],
+            [! $confirm, 'No [CONFIRM] placeholders in settings', "{$confirm} setting(s) still hold a placeholder.", $settingsFix],
+        ];
     }
 }

@@ -1,6 +1,6 @@
 # GoHighLevel integration
 
-Every saved enquiry is sent to one GoHighLevel sub-account (API v2, `services.leadconnectorhq.com`, version `2021-07-28`). It is **off** while `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty.
+Every saved enquiry is sent to one GoHighLevel sub-account (API v2, `services.leadconnectorhq.com`, version `2021-07-28`). It is **off** while the token or Location ID is empty, and can be paused with a switch. Enter them in the admin **GHL Integration** tab (the token is stored encrypted and cannot be read back) or in `.env` (`GHL_API_TOKEN`, `GHL_LOCATION_ID`); values saved in the admin win.
 
 > Built against HighLevel's published contact API documentation and tested with faked responses. It has **not** been run against a real sub-account. Run `ghl:test` when you add the token.
 
@@ -18,13 +18,13 @@ Every saved enquiry is sent to one GoHighLevel sub-account (API v2, `services.le
    | `locations/customFields.write` | `ghl:setup` creates missing fields |
 
    The contact scopes are stated on HighLevel's API pages. The three `locations` scopes could not be read from its scope list page: if a command reports 401 or 403, check them there.
-3. Copy the token into `.env` (never into the code or the admin), with the sub-account's Location ID:
+3. Open the admin **GHL Integration** tab, enter the Location ID and the token, tick **Send enquiries to GoHighLevel** and Save. Use **Test connection** (checks the token, the Location ID and that the custom fields exist; creates nothing) and **Create missing custom fields**. Or, instead of the tab, put them in `.env` (never in the code):
 
    ```
    GHL_API_TOKEN=...
    GHL_LOCATION_ID=...
    ```
-4. Run:
+4. The same two checks exist as commands:
 
    ```bash
    php artisan config:cache     # on a server

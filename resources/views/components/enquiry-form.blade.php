@@ -18,10 +18,13 @@
     $invalid = fn (string $field) => $active && $errors->has($field)
         ? new \Illuminate\Support\HtmlString('aria-invalid="true" aria-describedby="'.e($id($field)).'-error"')
         : '';
-    $siteKey = app(\App\Services\Recaptcha::class)->siteKey();
+    $recaptcha = app(\App\Services\Recaptcha::class);
+    $robotCheck = $recaptcha->enabled();
+    $siteKey = $recaptcha->siteKey();
+    $available = ! $robotCheck || $siteKey; // with the check switched off in the admin, no key is needed
 @endphp
 <form method="post" action="{{ route('enquiry.store') }}" id="{{ $uid }}-form" {{ $attributes->class('scroll-mt-24 text-left') }}
-      x-data="enquiryForm({{ Js::from($siteKey) }})" @focusin="captcha()" @submit="submit($event)">
+      x-data="enquiryForm({{ Js::from($robotCheck ? $siteKey : null) }}, {{ Js::from($robotCheck) }})" @focusin="captcha()" @submit="submit($event)">
     @csrf
     <input type="hidden" name="uid" value="{{ $uid }}">
     <input type="hidden" name="form_name" value="{{ $form }}" @if ($modal) :value="form" @endif>
@@ -126,7 +129,9 @@
     @endif
 
     <div class="mt-4">
-        @if ($siteKey)
+        @if (! $robotCheck)
+            <div x-ref="captcha"></div>
+        @elseif ($siteKey)
             <div x-ref="captcha" class="min-h-[78px]"></div>
             <noscript><p class="font-ui text-sm text-urgent">This form needs JavaScript for the “I’m not a robot” check. Please call {{ site('phone') }} or email {{ site('email') }}.</p></noscript>
         @else
@@ -141,7 +146,7 @@
         @endif
     </div>
 
-    <x-button type="submit" class="mt-4 w-full disabled:cursor-wait disabled:opacity-70" :disabled="! $siteKey" x-bind:disabled="sending || {{ $siteKey ? 'false' : 'true' }}">
+    <x-button type="submit" class="mt-4 w-full disabled:cursor-wait disabled:opacity-70" :disabled="! $available" x-bind:disabled="sending || {{ $available ? 'false' : 'true' }}">
         <span x-show="! sending">{{ $button }}</span>
         <span x-show="sending" x-cloak>Sending…</span>
     </x-button>

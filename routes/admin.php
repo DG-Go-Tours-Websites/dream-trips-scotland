@@ -9,10 +9,12 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\GhlController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
+use App\Http\Controllers\Admin\RecaptchaController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
@@ -73,6 +75,19 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         Route::get('{media}/edit', 'edit')->name('edit');
         Route::put('{media}', 'update')->name('update');
         Route::delete('{media}', 'destroy')->name('destroy');
+    });
+
+    Route::controller(GhlController::class)->prefix('gohighlevel')->name('ghl.')->group(function () {
+        Route::get('/', 'edit')->name('edit');
+        Route::put('/', 'update')->name('update');
+        Route::post('test', 'test')->name('test');
+        Route::post('fields', 'setup')->name('setup');
+    });
+
+    Route::controller(RecaptchaController::class)->prefix('recaptcha')->name('recaptcha.')->group(function () {
+        Route::get('/', 'edit')->name('edit');
+        Route::put('/', 'update')->name('update');
+        Route::post('check', 'check')->name('check');
     });
 
     Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');

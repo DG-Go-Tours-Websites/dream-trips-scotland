@@ -22,7 +22,7 @@ function loadRecaptcha() {
     return google;
 }
 
-export default (siteKey) => ({
+export default (siteKey, required = true) => ({
     widget: null,
     rendering: false,
     sending: false,
@@ -61,7 +61,7 @@ export default (siteKey) => ({
     },
 
     submit(event) {
-        if (this.widget === null || !window.grecaptcha.getResponse(this.widget)) {
+        if (required && (this.widget === null || !window.grecaptcha.getResponse(this.widget))) {
             event.preventDefault();
             this.captchaError = this.widget === null
                 ? 'Please wait for the “I’m not a robot” box to appear, then tick it.'

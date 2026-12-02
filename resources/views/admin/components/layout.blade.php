@@ -15,6 +15,8 @@
     array_push($nav,
         ['Images', route('admin.media.index'), request()->routeIs('admin.media.*')],
         ['Site settings', route('admin.settings.edit'), request()->routeIs('admin.settings.*')],
+        ['reCAPTCHA', route('admin.recaptcha.edit'), request()->routeIs('admin.recaptcha.*')],
+        ['GHL Integration', route('admin.ghl.edit'), request()->routeIs('admin.ghl.*')],
         ['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')],
     );
 @endphp

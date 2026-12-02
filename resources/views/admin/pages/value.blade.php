@@ -4,7 +4,7 @@
 --}}
 @php
     $label = \Illuminate\Support\Str::headline($key);
-    $labels = ['text_mobile' => 'Text on phones', 'highlight' => 'Highlighted part of the heading', 'badge_icon' => 'Badge icon', 'video_id' => 'YouTube video id', 'ask' => 'Question button', 'more' => '"More" button'];
+    $labels = ['text_mobile' => 'Text on phones', 'hide_on_mobile' => 'Hide on phones', 'highlight' => 'Highlighted part of the heading', 'badge_icon' => 'Badge icon', 'video_id' => 'YouTube video id', 'ask' => 'Question button', 'more' => '"More" button'];
     $label = $labels[$key] ?? $label;
     $dot = trim(str_replace(['[', ']'], ['.', ''], $name), '.');
     $id = 's-'.str_replace('.', '-', $dot);
