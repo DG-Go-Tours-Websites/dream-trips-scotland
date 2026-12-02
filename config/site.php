@@ -14,15 +14,6 @@ return [
         'password' => env('ADMIN_SEED_PASSWORD'),
     ],
 
-    // Packages linked from the "Coach Tours" menu, in this order (unpublished ones are skipped).
-    'menu_packages' => [
-        'scotland-in-a-snapshot',
-        'scotland-explorer',
-        'celtic-capitals-coastal-legends',
-        'castles-cliffs-celtic-dreams',
-        'highland-roads-emerald-shores',
-    ],
-
     // Country codes offered next to the phone field (ISO code => [label, dialling code]).
     'country_codes' => [
         'US' => ['United States +1', '+1'],

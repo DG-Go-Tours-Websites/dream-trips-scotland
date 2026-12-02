@@ -51,6 +51,85 @@ class PublicPagesTest extends TestCase
         $this->get('/self-drive')->assertOk()->assertSee('Own heading')->assertSee('Shared text')->assertDontSee('Shared heading');
     }
 
+    public function test_a_section_can_be_switched_off_or_hidden_on_phones(): void
+    {
+        $page = Page::create(['slug' => 'self-drive', 'title' => 'Self Drive']);
+        $cta = fn (string $heading) => ['type' => 'custom-cta', 'eyebrow' => 'Eyebrow', 'heading' => $heading, 'text' => 'Text', 'trust' => [], 'button' => 'Ask'];
+        $page->sections()->create(['key' => 'a', 'sort_order' => 1, 'data' => $cta('Always shown')]);
+        $page->sections()->create(['key' => 'b', 'sort_order' => 2, 'data' => $cta('Off section'), 'is_active' => false]);
+        $page->sections()->create(['key' => 'c', 'sort_order' => 3, 'data' => ['hide_on_mobile' => true] + $cta('Not on phones')]);
+
+        $html = $this->get('/self-drive')->assertOk()->assertSee('Always shown')->assertDontSee('Off section')->assertSee('Not on phones')->getContent();
+
+        // Only the flagged section is wrapped so that it disappears below 640px.
+        $this->assertSame(1, substr_count($html, '<div class="hidden sm:block">'));
+        $this->assertGreaterThan(strpos($html, '<div class="hidden sm:block">'), strpos($html, 'Not on phones'));
+        $this->assertLessThan(strpos($html, '<div class="hidden sm:block">'), strpos($html, 'Always shown'));
+    }
+
+    public function test_the_booking_steps_are_numbered_cards_in_a_swipeable_row_on_every_page(): void
+    {
+        $steps = ['eyebrow' => 'Easy Steps', 'heading' => 'Three steps', 'text' => 'Text', 'button' => 'Go', 'items' => [
+            ['icon' => 'step-quote', 'title' => 'Step one', 'text' => 'One'],
+            ['icon' => 'step-itinerary', 'title' => 'Step two', 'text' => 'Two'],
+            ['icon' => 'step-travel', 'title' => 'Step three', 'text' => 'Three'],
+        ]];
+        Page::create(['slug' => 'shared', 'title' => 'Shared'])->sections()->create(['key' => 'steps', 'data' => $steps]);
+        foreach (['self-drive', 'private-escorted', 'about-us'] as $slug) {
+            Page::create(['slug' => $slug, 'title' => $slug])->sections()->create(['key' => 'steps', 'data' => ['shared' => 'shared.steps']]);
+        }
+
+        foreach (['self-drive', 'private-escorted', 'about-us'] as $slug) {
+            $html = $this->get("/{$slug}")->assertOk()->assertSee('Step three')->assertSee('aria-label="How to book"', false)->getContent();
+            // Each card is 25px short of the row's width on phones, so the next one peeks in; the number is in the corner.
+            $this->assertSame(3, substr_count($html, 'w-[calc(100%-35px)]'));
+            $this->assertStringContainsString('rounded-br-full', $html);
+        }
+    }
+
+    public function test_a_text_page_with_a_photo_opening_shows_its_text_after_it_and_one_without_keeps_the_plain_band(): void
+    {
+        Page::create(['slug' => 'terms-and-conditions', 'title' => 'Terms and Conditions', 'body' => '<h2>1. Explanation of Terms</h2>'])
+            ->sections()->create(['key' => 'hero', 'sort_order' => 1, 'data' => ['badge' => 'Before You Book', 'heading' => 'Terms and', 'highlight' => 'Conditions', 'text' => 'Please read.', 'panel' => 'none']]);
+        Page::create(['slug' => 'privacy-policy', 'title' => 'Privacy Policy', 'body' => '<h2>1. What we collect</h2>']);
+
+        $terms = $this->get('/terms-and-conditions')->assertOk()->assertSee('Before You Book')->assertSee('Explanation of Terms')->assertDontSee('pattern-lattice')->getContent();
+        $this->assertSame(1, substr_count($terms, '<h1'));
+        $this->assertLessThan(strpos($terms, 'Explanation of Terms'), strpos($terms, 'Before You Book'));
+
+        // No photo opening: the plain title band and the text, as before.
+        $this->get('/privacy-policy')->assertOk()->assertSee('pattern-lattice')->assertSee('What we collect');
+    }
+
+    public function test_a_package_page_suggests_other_packages_of_the_same_category_only(): void
+    {
+        $drive = TourType::create(['name' => 'Self Drive', 'slug' => 'self-drive', 'is_active' => true, 'packages_heading' => 'Self Drive']);
+        $coach = TourType::create(['name' => 'Coach Tours', 'slug' => 'coach-tours', 'is_active' => true, 'packages_heading' => 'Coach Tours']);
+        $make = fn (string $title, ?TourType $type, bool $published = true) => Package::create([
+            'title' => $title, 'slug' => str($title)->slug()->toString(), 'tour_type_id' => $type?->id, 'is_published' => $published, 'price' => 999,
+        ]);
+        $current = $make('Highland Drive', $drive);
+        $make('Island Drive', $drive);
+        $make('Coast Drive', $drive);
+        $make('Secret Drive', $drive, published: false);
+        $make('Castle Coach', $coach);
+        $loner = $make('Lone Package', null);
+
+        $this->get('/package/highland-drive')->assertOk()
+            ->assertSee('You Might Also Like')
+            ->assertSee('Island Drive')->assertSee('Coast Drive')
+            ->assertDontSee('Castle Coach')->assertDontSee('Secret Drive')
+            ->assertSee('View all Self Drive packages');
+
+        // The package itself is not suggested: its title appears in the heading and breadcrumbs only.
+        $html = $this->get('/package/highland-drive')->getContent();
+        $block = substr($html, strpos($html, 'id="related-heading"'));
+        $this->assertStringNotContainsString('/package/highland-drive', substr($block, 0, strpos($block, '</section>')));
+
+        // No category: no section at all.
+        $this->get('/package/lone-package')->assertOk()->assertDontSee('You Might Also Like');
+    }
+
     public function test_pages_that_only_hold_wording_are_not_public(): void
     {
         Page::create(['slug' => 'shared', 'title' => 'Shared']);
@@ -110,6 +189,59 @@ class PublicPagesTest extends TestCase
         $package->update(['is_published' => false]);
 
         $this->get('/package/glen-coach')->assertNotFound();
+    }
+
+    public function test_the_mega_menus_come_from_the_shared_menu_block(): void
+    {
+        $this->package('Glen Coach');
+        $this->package('Hidden Coach', attributes: ['is_published' => false]);
+        Page::create(['slug' => 'home', 'title' => 'Home']);
+        Page::create(['slug' => 'shared', 'title' => 'Shared'])->sections()->create(['key' => 'menu', 'data' => [
+            'coach' => [
+                'heading' => 'More tours',
+                'items' => [['title' => 'Highland Tours', 'url' => '/highland', 'image' => null, 'text' => 'Lochs and glens']],
+                'packages' => [['slug' => 'glen-coach', 'label' => 'Glen Coach Special'], ['slug' => 'hidden-coach', 'label' => 'x'], ['slug' => 'no-such-package', 'label' => 'y']],
+            ],
+            'about' => ['items' => [['title' => 'Our Story', 'url' => '/story', 'image' => null, 'text' => 'Who we are']]],
+        ]]);
+
+        $this->get('/')
+            ->assertSee('Highland Tours')->assertSee('Lochs and glens')->assertSee('/highland', false)
+            ->assertSee('Our Story')->assertSee('More tours')
+            ->assertSee('/package/glen-coach', false)->assertSee('Glen Coach Special')
+            ->assertDontSee('hidden-coach')->assertDontSee('no-such-package');
+        $this->get('/shared')->assertNotFound();
+    }
+
+    public function test_the_phone_menu_has_the_buttons_the_main_links_and_a_coach_tours_dropdown_of_two_pages(): void
+    {
+        Page::create(['slug' => 'home', 'title' => 'Home']);
+        Page::create(['slug' => 'shared', 'title' => 'Shared'])->sections()->create(['key' => 'menu', 'data' => [
+            'coach' => ['heading' => 'More', 'items' => [
+                ['title' => 'Scotland Tours', 'url' => '/scotland-tour', 'image' => null, 'text' => ''],
+                ['title' => 'Scotland and Ireland Tours', 'url' => '/scotland-and-ireland', 'image' => null, 'text' => ''],
+            ]],
+            'about' => ['items' => [['title' => 'Our Story', 'url' => '/story', 'image' => null, 'text' => '']]],
+        ]]);
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $panel = substr($html, strpos($html, 'id="mobile-menu"'));
+        $panel = substr($panel, 0, strpos($panel, '</header>'));
+
+        foreach (['Free Quote', 'Call Us', 'Home', 'Self Drive', 'Chauffeur Driven', 'Coach Tours', 'About Us', 'View all Coach Tours', 'FAQs', 'Contact Us'] as $text) {
+            $this->assertStringContainsString($text, $panel, $text);
+        }
+        // The two coach pages, Scotland and Ireland first.
+        $this->assertLessThan(strpos($panel, 'Scotland Tours'), strpos($panel, 'Scotland and Ireland Tours'));
+        // Contact details are the company's own, from the settings.
+        $this->assertStringContainsString('tel:', $panel);
+    }
+
+    public function test_the_header_still_works_when_the_menu_block_is_missing(): void
+    {
+        Page::create(['slug' => 'home', 'title' => 'Home']);
+
+        $this->get('/')->assertOk()->assertSee('Coach Tours')->assertSee('About Us');
     }
 
     public function test_structured_data_describes_the_company_package_and_trail(): void

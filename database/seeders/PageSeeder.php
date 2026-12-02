@@ -37,7 +37,10 @@ class PageSeeder extends Seeder
 
         $order = 0;
         foreach ($sections as $key => $content) {
-            $page->sections()->firstOrCreate(['key' => $key], ['data' => $content, 'sort_order' => ++$order]);
+            // "hidden" in a definition creates the section switched off (it can be switched on in the admin).
+            $active = ! ($content['hidden'] ?? false);
+            unset($content['hidden']);
+            $page->sections()->firstOrCreate(['key' => $key], ['data' => $content, 'sort_order' => ++$order, 'is_active' => $active]);
         }
     }
 }

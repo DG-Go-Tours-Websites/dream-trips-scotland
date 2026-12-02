@@ -9,7 +9,7 @@
         .match ($variant) {
             'cta-dark' => 'bg-cta-dark text-white hover:bg-cta',
             'outline' => 'border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white',
-            default => 'bg-cta text-white hover:bg-cta-dark',
+            default => 'bg-cta text-white hover:bg-cta-hover',
         };
 @endphp
 @if ($href)

@@ -1,23 +1,20 @@
-{{-- Numbered "how to book" steps. --}}
+{{-- "How to book" steps as numbered cards: a swipeable row on phones (the next card peeks in 25px), three columns from 768px. --}}
 <section class="bg-pale py-14 lg:py-[90px]" aria-labelledby="steps-heading">
     <div class="container-site text-center">
         <x-section-heading id="steps-heading" :eyebrow="$content['eyebrow'] ?? null" :heading="$content['heading']" :text="$content['text']" class="[&>p]:max-w-[560px]" />
-        <ol class="mt-10 grid gap-8 md:grid-cols-3 lg:mt-14">
-            @foreach ($content['items'] as $item)
-                <li class="relative flex flex-col items-center px-4">
-                    <span class="flex size-[90px] items-center justify-center rounded-full bg-brand-deep text-white">
-                        <x-icon :name="$item['icon']" class="size-10" />
-                    </span>
-                    @unless ($loop->last)
-                        <span class="absolute right-0 top-8 hidden translate-x-1/2 text-cta md:block"><x-icon name="arrow-right" class="size-8" /></span>
-                    @endunless
-                    <h3 class="mt-5 text-[22px] font-bold leading-7 text-heading">{{ $item['title'] }}</h3>
-                    <p class="mt-3 max-w-[300px] text-lg leading-[27px]">{{ $item['text'] }}</p>
-                </li>
-            @endforeach
-        </ol>
+        <x-carousel class="mt-10 lg:mt-14" label="How to book" track="gap-2.5 md:grid md:grid-cols-3 md:gap-5 lg:gap-[30px]">
+                @foreach ($content['items'] as $item)
+                    {{-- Same card at every width; on phones the row scrolls and the next card shows 25px at the right edge. --}}
+                    <li class="pattern-lattice relative flex min-h-[360px] w-[calc(100%-35px)] flex-col items-center overflow-hidden bg-brand-deep px-8 pb-10 pt-[100px] text-center text-white sm:w-[calc((100%-10px)/2)] md:w-auto">
+                        <span class="absolute left-0 top-0 flex size-[100px] items-start justify-start rounded-br-full bg-white pl-8 pt-3.5 font-ui text-5xl font-bold leading-[1.1] text-brand-deep">{{ $loop->iteration }}</span>
+                        <x-icon :name="$item['icon']" stroke-width="0.9" class="size-[66px]" />
+                        <h3 class="mt-6 font-ui text-[22px] font-bold leading-7 tracking-[1px]">{{ $item['title'] }}</h3>
+                        <p class="mt-4 text-lg font-light leading-[27px] text-white/90">{{ $item['text'] }}</p>
+                    </li>
+                @endforeach
+        </x-carousel>
         <p class="mt-10">
-            <x-enquiry-link :form="$content['button']" class="inline-flex min-h-[50px] items-center bg-cta px-8 text-lg font-medium text-white hover:bg-cta-dark">{{ $content['button'] }}</x-enquiry-link>
+            <x-enquiry-link :form="$content['button']" class="inline-flex min-h-[50px] items-center bg-cta px-8 text-lg font-medium text-white hover:bg-cta-hover">{{ $content['button'] }}</x-enquiry-link>
         </p>
     </div>
 </section>

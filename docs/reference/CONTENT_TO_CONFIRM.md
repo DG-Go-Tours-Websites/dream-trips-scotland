@@ -62,7 +62,7 @@ Keep evidence for each; advertising rules require it.
 | Travel Guides page | Ireland guides and Ireland text left out. Send Scotland replacements if wanted |
 | Testimonial page | The old Google review feed showed reviews of "Go Irish Tours" and was left out. Send Dream Trips Scotland reviews to add |
 | FAQs | Written from the Terms because the old page held filler text. Check the answers |
-| Images | 189 placeholders, see IMAGE_CREDITS.md |
+| Images | 1 placeholder (`2025/02/travel-checklist-things-to-bring_`, the Travel Guides page), see IMAGE_CREDITS.md |
 | Domain | To be provided |
 | Google Tag Manager ID | To be provided (the old site used GTM-5H6JFD5G and Ads tag AW-18122968942) |
 | GoHighLevel token and location ID | To be provided |

@@ -8,7 +8,7 @@
         </div>
         <x-carousel class="min-w-0" label="Reviews" track="gap-5">
             @foreach ($testimonials as $review)
-                <li class="w-[85%] p-2 font-ui sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]">
+                <li class="w-[calc(100%-53px)] p-2 font-ui sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]">
                     <div class="flex items-center justify-between gap-3">
                         <x-stars :rating="$review->rating" class="text-cta-dark" />
                         <p class="text-xs font-semibold">{{ $review->date_label }}</p>

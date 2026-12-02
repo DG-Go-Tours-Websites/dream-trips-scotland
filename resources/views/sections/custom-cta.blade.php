@@ -8,7 +8,7 @@
             @endforeach
         </ul>
         <p class="mt-8">
-            <x-enquiry-link :form="$content['button']" class="inline-flex min-h-[50px] items-center bg-cta px-10 text-lg font-medium text-white hover:bg-cta-dark">{{ $content['button'] }}</x-enquiry-link>
+            <x-enquiry-link :form="$content['button']" class="inline-flex min-h-[50px] items-center bg-cta px-10 text-lg font-medium text-white hover:bg-cta-hover">{{ $content['button'] }}</x-enquiry-link>
         </p>
     </div>
 </section>

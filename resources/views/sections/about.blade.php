@@ -1,4 +1,4 @@
-<section class="bg-wash py-11 lg:py-[100px]" aria-labelledby="about-heading">
+<section class="hidden bg-wash py-11 sm:block lg:py-[100px]" aria-labelledby="about-heading">
     <div class="container-site grid items-center gap-14 lg:grid-cols-[616px_1fr] lg:gap-[50px]">
         <div class="relative min-w-0">
             <x-media :media="$images[$content['image']] ?? null" sizes="(min-width: 1024px) 616px, 100vw" class="h-[200px] w-full object-cover sm:h-[360px] lg:h-[622px]" />
@@ -13,13 +13,12 @@
             <h2 id="about-heading" class="text-4xl font-bold leading-[1.1] tracking-[1.8px] text-heading lg:text-5xl lg:tracking-[2.4px]">{{ $content['heading'] }}</h2>
             <p class="mt-6 hidden text-lg font-medium tracking-[-0.18px] text-brand lg:block">{{ $content['quote'] }}</p>
             <p class="mt-6 hidden text-lg leading-[27px] lg:block">{{ $content['text'] }}</p>
-            <p class="mt-6 text-lg leading-[27px] lg:hidden">{{ $content['text_mobile'] }}</p>
             <ul class="mt-6 space-y-2 text-sm lg:mt-8 lg:space-y-3.5 lg:text-[17px]">
                 @foreach ($content['points'] as $point)
                     <li class="flex items-center gap-2"><x-icon name="check" class="size-3.5 stroke-[3.5] text-brand" /> <span class="min-w-0">{{ $point }}</span></li>
                 @endforeach
             </ul>
-            <x-enquiry-link form="Instant quote" class="mt-6 inline-flex min-h-[49px] items-center bg-cta px-10 text-lg font-medium leading-none text-white hover:bg-cta-dark">{{ $content['button'] }}</x-enquiry-link>
+            <x-enquiry-link form="Instant quote" class="mt-6 inline-flex min-h-[49px] items-center bg-cta px-10 text-lg font-medium leading-none text-white hover:bg-cta-hover">{{ $content['button'] }}</x-enquiry-link>
         </div>
     </div>
 </section>

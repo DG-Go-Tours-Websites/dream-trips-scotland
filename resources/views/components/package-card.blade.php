@@ -46,7 +46,7 @@
 
         <div class="mt-auto pt-5 lg:pt-6">
             <div class="flex flex-col gap-5 border-[#d1d1d1] lg:flex-row lg:justify-between lg:border-t lg:pt-5">
-                <x-enquiry-link form="Package quote" :package="$package" class="inline-flex min-h-[50px] items-center justify-center bg-cta px-8 font-ui text-xl font-medium uppercase text-white hover:bg-cta-dark lg:min-h-10 lg:min-w-[190px] lg:text-base">
+                <x-enquiry-link form="Package quote" :package="$package" class="inline-flex min-h-[50px] items-center justify-center bg-cta px-8 font-ui text-xl font-medium uppercase text-white hover:bg-cta-hover lg:min-h-10 lg:min-w-[190px] lg:text-base">
                     Get Quote<span class="sr-only"> for {{ $package->title }}</span>
                 </x-enquiry-link>
                 <a href="/package/{{ $package->slug }}" class="inline-flex min-h-[50px] items-center justify-center gap-1.5 border border-brand-dark px-7 font-ui text-xl font-medium uppercase text-brand-dark hover:bg-brand-dark hover:text-white lg:min-h-10 lg:text-sm">

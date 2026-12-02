@@ -9,7 +9,7 @@
                     <div class="flex grow flex-col items-start p-6">
                         <h3 class="text-[22px] font-bold leading-7 text-heading">{{ $item['title'] }}</h3>
                         <p class="mt-3 grow text-base leading-6">{{ $item['text'] }}</p>
-                        <x-enquiry-link :form="'Travel guide: '.$item['title']" class="mt-5 inline-flex min-h-11 items-center bg-cta px-6 text-base font-medium text-white hover:bg-cta-dark">{{ $item['button'] }}</x-enquiry-link>
+                        <x-enquiry-link :form="'Travel guide: '.$item['title']" class="mt-5 inline-flex min-h-11 items-center bg-cta px-6 text-base font-medium text-white hover:bg-cta-hover">{{ $item['button'] }}</x-enquiry-link>
                     </div>
                 </li>
             @endforeach

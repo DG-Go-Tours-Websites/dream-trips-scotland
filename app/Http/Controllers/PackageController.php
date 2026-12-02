@@ -10,6 +10,7 @@ use App\Models\TourType;
 use App\Services\PageSections;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class PackageController extends Controller
 {
@@ -44,6 +45,29 @@ class PackageController extends Controller
         ]);
     }
 
+    /**
+     * Other published packages of the same category (tour type), starting with the ones listed after this one
+     * so that neighbouring packages do not all show the same row. At most six.
+     */
+    private function related(Package $package): Collection
+    {
+        if (! $package->tour_type_id) {
+            return collect();
+        }
+
+        $siblings = Package::published()
+            ->where('tour_type_id', $package->tour_type_id)
+            ->whereKeyNot($package->id)
+            ->orderBy('sort_order')->orderBy('id')
+            ->with('cardImage')->get();
+
+        $after = Package::published()->where('tour_type_id', $package->tour_type_id)
+            ->orderBy('sort_order')->orderBy('id')->pluck('id')->search($package->id);
+
+        // Packages listed after this one first, then the ones before it.
+        return $siblings->slice($after === false ? 0 : $after)->concat($siblings->slice(0, $after === false ? 0 : $after))->take(6)->values();
+    }
+
     public function show(Package $package): View
     {
         abort_unless($package->is_published, 404);
@@ -57,6 +81,7 @@ class PackageController extends Controller
 
         return view('pages.package', [
             'package' => $package,
+            'related' => $this->related($package),
             'wording' => $wording,
             'reviews' => $sections->firstWhere('type', 'customer-reviews'),
             'dayImages' => Media::findMany($package->itineraryDays->pluck('media_ids')->flatten()->filter())->keyBy('id'),

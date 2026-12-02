@@ -14,7 +14,7 @@
             @endif
             <x-prose :html="$article->body ?? ''" />
             <p class="mt-10 text-center">
-                <x-enquiry-link form="Article quote" class="inline-flex min-h-[50px] items-center bg-cta px-10 text-lg font-medium text-white hover:bg-cta-dark">Get Free Quote</x-enquiry-link>
+                <x-enquiry-link form="Article quote" class="inline-flex min-h-[50px] items-center bg-cta px-10 text-lg font-medium text-white hover:bg-cta-hover">Get Free Quote</x-enquiry-link>
             </p>
         </div>
     </article>

@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Media;
 use App\Models\Package;
+use App\Services\PageSections;
 use App\Support\Site;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -43,11 +45,22 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
-        // The "Coach Tours" menu links to a few packages chosen in config/site.php.
+        // The two mega menus come from the "menu" block on the Shared blocks page (edited in the admin).
         View::composer('components.site.header', function ($view) {
-            $slugs = config('site.menu_packages');
-            $view->with('menuPackages', Package::published()->whereIn('slug', $slugs)->get(['id', 'title', 'slug'])
-                ->sortBy(fn (Package $package) => array_search($package->slug, $slugs)));
+            $menu = app(PageSections::class)->content('shared.menu') ?? [];
+            $listed = collect($menu['coach']['packages'] ?? []);
+            $slugs = $listed->pluck('slug')->filter()->all();
+            $packages = Package::published()->whereIn('slug', $slugs)->get(['title', 'slug'])->keyBy('slug');
+            $images = collect($menu)->dot()->filter(fn ($value, $key) => str_ends_with($key, '.image') && $value)->values();
+
+            $view->with([
+                'menu' => $menu,
+                'menuImages' => Media::findMany($images)->keyBy('id'),
+                // Unknown or unpublished packages are skipped; a blank label shows the package title.
+                'menuPackages' => $listed->filter(fn ($entry) => $packages->has($entry['slug'] ?? ''))
+                    ->map(fn ($entry) => ['slug' => $entry['slug'], 'label' => filled($entry['label'] ?? null) ? $entry['label'] : $packages[$entry['slug']]->title])
+                    ->values(),
+            ]);
         });
     }
 }

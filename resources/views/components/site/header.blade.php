@@ -3,20 +3,17 @@
 @php
     $logo = site()->media('logo_media_id');
     $links = [['Home', '/'], ['Self Drive', '/self-drive'], ['Chauffeur Driven', '/private-escorted']];
-    $coach = [
-        ['Scotland Tours', '/scotland-tour', 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
-        ['Scotland and Ireland Tours', '/scotland-and-ireland', 'Discover the timeless allure of Scotland and Ireland with curated tours through historic cities, legendary castles, and breathtaking landscapes — crafted for comfort, culture, and lasting memories.'],
-    ];
-    $about = [
-        ['Meet The Team', '/meet-the-team', 'Are you ready to treat yourself to the vacation you truly deserve? We’re here to answer any questions or queries you may have.'],
-        ['Testimonial', '/testimonial', 'Hear from travellers who’ve experienced the magic of our tours and discovered why exploring with us is the journey of a lifetime.'],
-        ['Terms and Conditions', '/terms-and-conditions', 'Read our Terms and Conditions to understand the guidelines, policies, and important information for booking and travelling with us.'],
-    ];
+    // The mega menus ($menu, $menuImages, $menuPackages) are set by a view composer in AppServiceProvider.
+    $dropdowns = [['coach', 'Coach Tours', '/coach-tours'], ['about', 'About Us', '/about-us']];
     $navLink = 'flex min-h-[50px] items-center gap-1 px-[25px] font-ui text-[17px] text-white hover:text-mist';
+    // The phone menu: Coach Tours opens two photo cards (Scotland and Ireland first); more links sit below the main list.
+    $coachCards = collect($menu['coach']['items'] ?? [])->sortBy(fn ($item) => $item['url'] === '/scotland-and-ireland' ? 0 : 1)->values();
+    $moreLinks = [['FAQs', '/faqs'], ['Contact Us', '/contact-us']];
+    $mobileRow = 'flex min-h-[52px] flex-1 items-center font-ui text-[17px] font-semibold text-navy';
 @endphp
 <header x-data="siteHeader" @keydown.escape.window="close()">
     {{-- Top bar --}}
-    <div class="bg-navy text-white">
+    <div class="hidden bg-navy text-white lg:block">
         <div class="mx-auto flex min-h-[44px] max-w-site items-center justify-between gap-3 px-4 py-1.5 lg:min-h-[70px] lg:px-2.5">
             <ul class="flex flex-wrap items-center gap-x-6 font-ui text-sm">
                 <li><a href="{{ site()->telHref() }}" class="flex min-h-8 items-center gap-2"><x-icon name="phone" class="size-3.5 text-cta" />{{ site('phone') }}</a></li>
@@ -27,6 +24,7 @@
     </div>
 
     <div class="relative z-40">
+        {{-- Full width, so the mega menus (positioned against this bar) can span the screen. --}}
         <div @class(['inset-x-0 z-40', 'absolute' => $overlay, 'relative bg-navy' => ! $overlay])
              :class="stuck ? '!fixed top-0 !bg-navy shadow-lg' : ''">
             <div class="mx-auto flex max-w-site items-center justify-between px-[15px] py-2.5 lg:px-2.5">
@@ -36,56 +34,148 @@
                 </a>
 
                 <button type="button" class="js-only flex size-11 items-center justify-center border border-brand-bright text-white xl:hidden"
-                        @click="menu = !menu" :aria-expanded="menu" aria-controls="site-menu">
+                        @click="menu = !menu" :aria-expanded="menu" aria-controls="mobile-menu">
                     <x-icon name="menu" class="size-7" x-show="!menu" />
                     <x-icon name="close" class="size-7" x-show="menu" x-cloak />
                     <span class="sr-only">Menu</span>
                 </button>
 
+                {{-- On wide screens the links are as tall as the bar, so the pointer never leaves them on its way to a mega menu. --}}
                 <nav id="site-menu" aria-label="Main"
-                     class="max-xl:absolute max-xl:inset-x-0 max-xl:top-full max-xl:max-h-[70vh] max-xl:overflow-y-auto max-xl:bg-navy max-xl:shadow-xl max-xl:[html:not(.js)_&]:static [.js_&]:max-xl:hidden"
-                     :class="menu && '!block'">
-                    <ul class="flex flex-col xl:flex-row xl:items-center" @click.outside="dropdown = null">
+                     class="max-xl:absolute max-xl:inset-x-0 max-xl:top-full max-xl:max-h-[70vh] max-xl:overflow-y-auto max-xl:bg-navy max-xl:shadow-xl max-xl:[html:not(.js)_&]:static [.js_&]:max-xl:!hidden xl:self-stretch">
+                    <ul class="flex flex-col xl:h-full xl:flex-row xl:items-stretch" @click.outside="dropdown = null">
                         @foreach ($links as [$label, $url])
-                            <li><a href="{{ $url }}" class="{{ $navLink }}" @if (request()->is(ltrim($url, '/') ?: '/')) aria-current="page" @endif>{{ $label }}</a></li>
+                            <li class="xl:flex xl:items-center"><a href="{{ $url }}" class="{{ $navLink }}" @if (request()->is(ltrim($url, '/') ?: '/')) aria-current="page" @endif>{{ $label }}</a></li>
                         @endforeach
 
-                        @foreach (['coach' => ['Coach Tours', '/coach-tours'], 'about' => ['About Us', '/about-us']] as $key => [$label, $url])
-                            <li class="group xl:relative">
+                        @foreach ($dropdowns as [$key, $label, $url])
+                            @php $items = $menu[$key]['items'] ?? []; @endphp
+                            <li class="group xl:flex xl:items-center">
                                 <div class="flex items-center">
                                     <a href="{{ $url }}" class="{{ $navLink }} !pr-1">{{ $label }}</a>
-                                    <button type="button" class="js-only flex size-11 items-center justify-center text-white xl:size-8 xl:mr-3 xl:group-last:mr-0"
+                                    <button type="button" class="js-only flex size-11 items-center justify-center text-white xl:mr-3 xl:size-8 xl:group-last:mr-0"
                                             @click="toggle('{{ $key }}')" :aria-expanded="dropdown === '{{ $key }}'" aria-label="{{ $label }} menu">
                                         <x-icon name="chevron-down" class="size-4" />
                                     </button>
                                 </div>
-                                <div class="hidden bg-white text-ink shadow-2xl xl:absolute xl:right-0 xl:top-full xl:group-hover:block xl:group-focus-within:block {{ $key === 'coach' ? 'xl:w-[720px]' : 'xl:w-[360px]' }}"
-                                     :class="dropdown === '{{ $key }}' && '!block'">
-                                    <div class="{{ $key === 'coach' ? 'xl:grid xl:grid-cols-2' : '' }}">
-                                        <ul class="p-3">
-                                            @foreach ($key === 'coach' ? $coach : $about as [$title, $link, $text])
-                                                <li><a href="{{ $link }}" class="block p-3 hover:bg-pale">
-                                                    <span class="block font-display text-lg font-bold text-heading">{{ $title }}</span>
-                                                    <span class="mt-1 hidden text-sm leading-5 text-muted xl:block">{{ $text }}</span>
-                                                </a></li>
+
+                                @if ($items)
+                                    <div class="hidden bg-brand text-white shadow-2xl xl:absolute xl:inset-x-0 xl:top-[calc(100%-10px)] xl:group-hover:block xl:group-focus-within:block"
+                                         :class="dropdown === '{{ $key }}' && '!block'">
+                                        {{-- Phones and tablets: a plain list of links. --}}
+                                        <ul class="bg-navy pb-2 xl:hidden">
+                                            @foreach ($items as $item)
+                                                <li><a href="{{ $item['url'] }}" class="flex min-h-11 items-center px-[25px] pl-10 font-ui text-base text-white">{{ $item['title'] }}</a></li>
                                             @endforeach
                                         </ul>
-                                        @if ($key === 'coach' && $menuPackages->isNotEmpty())
-                                            <div class="hidden bg-pale p-6 xl:block">
-                                                <p class="font-display text-lg font-bold leading-6 text-heading">Explore More of Scotland with Our Exclusive Tours!</p>
-                                                <ul class="mt-3 space-y-2">
-                                                    @foreach ($menuPackages as $package)
-                                                        <li><a href="/package/{{ $package->slug }}" class="text-sm text-brand-dark hover:underline">{{ $package->title }}</a></li>
-                                                    @endforeach
-                                                </ul>
-                                            </div>
-                                        @endif
+
+                                        {{-- Wide screens: photo cards, plus the package list on the coach menu. Sizes follow the old site:
+                                             titles 20px, text 14px (coach) or 16px (about), list 18px, heading 25px. --}}
+                                        <div class="mx-auto hidden w-[min(1390px,calc(100%-120px))] xl:flex">
+                                            @foreach ($items as $item)
+                                                <a href="{{ $item['url'] }}" class="flex w-1/3 flex-col gap-[15px] px-[15px] pb-[25px] pt-[15px] hover:bg-[#127bbb] focus-visible:bg-[#127bbb]">
+                                                    <x-media :media="$menuImages[$item['image'] ?? 0] ?? null" alt="" sizes="470px"
+                                                             @class(['h-[195px] w-full object-cover', 'object-right' => ($item['focus'] ?? '') === 'right']) />
+                                                    <span class="font-ui text-xl font-semibold leading-[1.2]">{{ $item['title'] }}</span>
+                                                    <span @class(['font-ui font-normal leading-[1.3]', 'text-sm' => $key === 'coach', 'text-base' => $key !== 'coach'])>{{ $item['text'] }}</span>
+                                                </a>
+                                            @endforeach
+
+                                            @if ($key === 'coach' && $menuPackages->isNotEmpty())
+                                                <div class="w-1/3 pb-5 pl-[30px] pr-[15px] pt-[15px]">
+                                                    <p class="font-ui text-[25px] font-semibold leading-[1.2]">{{ $menu['coach']['heading'] ?? '' }}</p>
+                                                    <ul class="mt-[15px]">
+                                                        @foreach ($menuPackages as $package)
+                                                            <li><a href="/package/{{ $package['slug'] }}" class="flex items-center gap-2.5 py-[5px] font-ui text-lg leading-[1.2] hover:text-[#f0c7c5]">
+                                                                <x-icon name="flag-outline" class="size-5" /> {{ $package['label'] }}
+                                                            </a></li>
+                                                        @endforeach
+                                                    </ul>
+                                                </div>
+                                            @endif
+                                        </div>
                                     </div>
-                                </div>
+                                @endif
                             </li>
                         @endforeach
                     </ul>
                 </nav>
+
+                {{-- Phone and tablet menu (JavaScript on): white sheet, two buttons, the main links, more links, contact details. --}}
+                <div id="mobile-menu" class="js-only absolute inset-x-0 top-full z-50 max-h-[calc(100svh-90px)] overflow-y-auto bg-white text-navy shadow-xl xl:hidden"
+                     x-show="menu" x-cloak @click="if ($event.target.closest('a[data-enquiry]')) close()">
+                    <div class="grid grid-cols-2 gap-3 px-4 pb-3 pt-4">
+                        <x-enquiry-link form="Mobile menu" class="flex min-h-12 items-center justify-center bg-cta px-4 font-ui text-sm font-bold uppercase tracking-[1px] text-white hover:bg-cta-hover">Free Quote</x-enquiry-link>
+                        <a href="{{ site()->telHref() }}" class="flex min-h-12 items-center justify-center gap-2 border-2 border-brand px-4 font-ui text-sm font-bold uppercase tracking-[1px] text-brand-dark hover:bg-brand-dark hover:text-white">
+                            <x-icon name="phone" class="size-4" /> Call Us
+                        </a>
+                    </div>
+
+                    <ul class="px-4">
+                        @foreach ($links as [$label, $url])
+                            <li class="border-b border-[#e6edf2]">
+                                <a href="{{ $url }}" class="{{ $mobileRow }}" @if (request()->is(ltrim($url, '/') ?: '/')) aria-current="page" @endif>{{ $label }}</a>
+                            </li>
+                        @endforeach
+
+                        @foreach ($dropdowns as [$key, $label, $url])
+                            @php $items = $menu[$key]['items'] ?? []; @endphp
+                            <li class="border-b border-[#e6edf2]">
+                                <div class="flex items-center">
+                                    <a href="{{ $url }}" class="{{ $mobileRow }}">{{ $label }}</a>
+                                    @if ($items)
+                                        <button type="button" class="flex size-11 shrink-0 items-center justify-center" @click="toggle('{{ $key }}')"
+                                                :aria-expanded="dropdown === '{{ $key }}'" aria-label="{{ $label }} menu">
+                                            <span class="flex size-8 items-center justify-center rounded-full bg-[#e8f3fb] text-brand-dark">
+                                                <x-icon name="chevron-down" class="size-4 transition-transform" ::class="dropdown === '{{ $key }}' && 'rotate-180'" />
+                                            </span>
+                                        </button>
+                                    @endif
+                                </div>
+
+                                @if ($key === 'coach' && $coachCards->isNotEmpty())
+                                    <div class="pb-4" x-show="dropdown === 'coach'" x-cloak>
+                                        <ul class="grid grid-cols-2 gap-3">
+                                            @foreach ($coachCards as $item)
+                                                <li>
+                                                    <a href="{{ $item['url'] }}" class="relative isolate flex h-[120px] items-end overflow-hidden rounded-md p-2.5 font-ui text-base font-bold leading-[1.15] text-white">
+                                                        <x-media :media="$menuImages[$item['image'] ?? 0] ?? null" alt="" sizes="180px" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+                                                        <span class="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></span>
+                                                        {{ $item['title'] }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                        <a href="{{ $url }}" class="mt-3 inline-flex min-h-11 items-center gap-1.5 font-ui text-sm font-bold uppercase tracking-[0.5px] text-brand-dark">
+                                            View all Coach Tours <x-icon name="arrow-right" class="size-4" />
+                                        </a>
+                                    </div>
+                                @elseif ($items)
+                                    <ul class="pb-3" x-show="dropdown === '{{ $key }}'" x-cloak>
+                                        @foreach ($items as $item)
+                                            <li><a href="{{ $item['url'] }}" class="flex min-h-11 items-center pl-3 font-ui text-base text-navy">{{ $item['title'] }}</a></li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+
+                    <ul class="grid grid-cols-2 gap-x-6 px-4 pb-4 pt-2">
+                        @foreach ($moreLinks as [$label, $url])
+                            <li class="border-b border-[#e6edf2]">
+                                <a href="{{ $url }}" class="flex min-h-12 items-center justify-between gap-2 font-ui text-[15px] font-semibold text-navy">
+                                    {{ $label }} <x-icon name="arrow-right" class="size-4 shrink-0 text-brand" />
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+
+                    <div class="space-y-1 bg-[#eaf5fd] px-4 py-4 font-ui text-[15px] text-navy">
+                        <a href="{{ site()->telHref() }}" class="flex min-h-11 items-center gap-3 font-medium"><x-icon name="phone" class="size-4 shrink-0 text-brand" /> {{ site('phone') }}</a>
+                        <a href="mailto:{{ site('email') }}" class="flex min-h-11 items-center gap-3 break-all font-medium"><x-icon name="mail" class="size-4 shrink-0 text-brand" /> {{ site('email') }}</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

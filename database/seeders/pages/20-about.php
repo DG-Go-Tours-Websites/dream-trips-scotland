@@ -85,7 +85,16 @@ return fn (Closure $image): array => [
         'seo_title' => 'Travel Agents | Dream Trips Scotland',
         'meta_description' => 'Our travel agents help you build a Scotland vacation from scratch. Read about them and request a free quote.',
         'sections' => [
-            'hero' => ['shared' => 'shared.classic_hero'],
+            'hero' => [
+                'badge' => 'Meet The Team',
+                'badge_icon' => 'users',
+                'heading' => 'Meet Our',
+                'highlight' => 'Scotland Travel Agents',
+                'text' => 'Our travel agents help you build your dream Scottish getaway from scratch, and know our Scotland tours inside and out.',
+                'bullets' => ['A dedicated travel guide who knows our Scotland tours inside and out', 'Help building your Scottish getaway from scratch', 'Answers to any questions you may have'],
+                'image' => $image('2023/12/untitled-design-51', 'Highland glen under a cloudy sky', 1920, 900),
+                'panel' => 'quiz',
+            ],
             'team' => ['members_of' => 'travel-agents', 'layout' => 'rows', 'heading' => 'Travel', 'highlight' => 'Agents', 'text' => 'Always near you'],
             'reviews' => ['type' => 'customer-reviews', 'context' => 'agents', 'label' => 'What travellers say about our agents'],
             'contact_cta' => [

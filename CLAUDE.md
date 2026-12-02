@@ -40,7 +40,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | `app/Http/Controllers` | `Page` (pages, articles, redirects), `Package`, `Sitemap`, `Enquiry`; `Admin/` for the staff area |
 | `app/Services/EnquiryService.php`, `Recaptcha.php`, `Ghl/` | Saving enquiries, robot check, GoHighLevel |
 | `app/Jobs`, `app/Console/Commands` | Email and CRM jobs; `admin:create`, `ghl:setup`, `ghl:test`, `media:import` |
-| `app/Admin` | `ContentTypes` (simple admin lists), `SectionData`, `Ordering` |
+| `app/Admin` | `ContentTypes` (simple admin lists), `SectionData`, `Ordering`, `DashboardStats` (dashboard numbers) |
 | `routes/admin.php`, `resources/views/admin`, `resources/js/admin` | The admin (own CSS and JS) |
 | `app/Support` | `Site` settings (`site('phone')`), `Consent`, `Attribution`, `CookieChoice`, `PhoneNumber`, `HtmlSanitizer`, `Icons` |
 | `database/seeders` | Starting content; `pages/` (one definition per page), `data/packages.json` (30 packages), `data/content/` (article and legal text), `media/` (source images) |
@@ -57,6 +57,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 
 - `pages` + `page_sections`. A section's type is its key unless data has `type`; it renders `resources/views/sections/{type}.blade.php`.
 - Data `{"shared": "home.payments"}` reuses another page's section; other keys override it. Common blocks live on the `shared` page.
+- The header's two mega menus are the `menu` section of the `shared` page (no view; `AppServiceProvider` feeds the header).
 - `package-template` holds wording used by every package page. `shared`, `package-template` and `packages` are not served as pages (`Page::HIDDEN`).
 - Legal pages use `pages.body`; `{company}`, `{phone}`, `{email}`, `{address}` come from settings.
 - `/{slug}` serves a page, then an article, then a redirect, then 404. New fixed routes go above it.
@@ -64,14 +65,14 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 ## Business rules
 
 - **Consent:** exact wording lives in `App\Support\Consent`. `[Company Name]` is the `legal_name` setting. Change `VERSION` when the text changes. Unticked and required on every form.
-- **One form:** every enquiry form uses `<x-enquiry-form>`, `StoreEnquiryRequest` and `EnquiryService`. Never add a way to submit without consent and a passed reCAPTCHA, and keep it failing closed.
-- **Survey:** steps and options come from `quiz_steps` / `quiz_options`. Answers post as `quiz[key]`. Step keys and option values never change once created. Without JavaScript only the contact form shows (which then asks the visitor to call, as reCAPTCHA needs it).
+- **One form:** every enquiry form uses `<x-enquiry-form>`, `StoreEnquiryRequest` and `EnquiryService`. Never add a way to submit without consent and a passed reCAPTCHA, and keep it failing closed. The only exception is the owner's "Use reCAPTCHA on my forms" switch (admin reCAPTCHA tab, setting `recaptcha_enabled`, on by default, for testing); `Recaptcha::enabled()` is the only place that honours it, and the dashboard warns while it is off. Keys live in that tab (`RecaptchaController`), not in Site settings.
+- **Survey:** steps and options come from `quiz_steps` / `quiz_options`. Answers post as `quiz[key]`. Step keys and option values never change once created. Without JavaScript only the contact form shows (which then asks the visitor to call, as reCAPTCHA needs it). Option icons are images from `database/seeders/media/2026/12/quiz` (the `QuizSeeder` also fills them into an existing survey that has none). The two drop-down questions have no Next button and move on when an option is chosen.
 - **Admin HTML** is cleaned by `HtmlSanitizer` before saving; anything printed with `{!! !!}` must have gone through it.
 - **Countdowns:** derived from `packages.offer_ends_at`; they disappear after that date. Never hard-code urgency wording.
 - **Scotland content only:** the old site's Ireland-brand text and other companies' reviews were left out on the owner's instruction (see COPY_CHANGES.md). Do not copy them back.
 - **FAQs** are answered from the Terms; keep them in step.
 - **Claims** (ratings, counts, testimonials): copied on the owner's confirmation. Never add or alter figures. Unknowns are written `[CONFIRM: ...]` and listed in [CONTENT_TO_CONFIRM.md](docs/reference/CONTENT_TO_CONFIRM.md).
-- **GoHighLevel:** must stay off while `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty. `phpunit.xml` forces both blank. Field names live only in `GhlFields`. Tags are added separately, never sent with the upsert.
+- **GoHighLevel:** must stay off while the token or location id is empty (saved in the admin GHL Integration tab, token encrypted, `GhlController`; else `GHL_API_TOKEN` / `GHL_LOCATION_ID` in `.env`), and while staff pause it (`ghl_enabled` = 0). `GhlClient::enabled()` is the only check. `phpunit.xml` forces both blank. Field names live only in `GhlFields`. Tags are added separately, never sent with the upsert.
 
 ## Conventions
 
@@ -87,4 +88,4 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 - A database seeded before 1 December 2026's page build needs `migrate:fresh --seed` (new listing order and article addresses). Ask before doing this on a server.
 - `/{slug}` excludes `admin`; admin routes are registered after the web routes (`bootstrap/app.php`).
 - Page sections after the third use `content-visibility`, so full-page headless screenshots show them blank unless scrolled.
-- 189 images are placeholders. Do not fetch them by scripting the old live site: it blocked automated requests. Ask the owner for `wp-content/uploads`.
+- 1 image is still a placeholder (`2025/02/travel-checklist-things-to-bring_`, see IMAGE_CREDITS.md); all Day by Day tour photos are in place ([PACKAGE_DAY_IMAGES.md](docs/reference/PACKAGE_DAY_IMAGES.md)). Images found only in `storage/app/import/uploads` are also kept as compact WebP in `database/seeders/media` so deploys and fresh installs get them. Do not fetch them by scripting the old live site: it blocked automated requests. Ask the owner for `wp-content/uploads`.

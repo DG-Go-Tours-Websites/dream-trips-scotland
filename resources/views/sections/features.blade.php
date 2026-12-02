@@ -1,4 +1,4 @@
-<section class="bg-white py-10" aria-label="Why book with us">
+<section class="hidden bg-white py-10 sm:block" aria-label="Why book with us">
     <div class="mx-auto max-w-site">
         <x-carousel label="Our promises" track="lg:grid lg:grid-cols-4" dot="w-8">
             @foreach ($content['items'] as $item)

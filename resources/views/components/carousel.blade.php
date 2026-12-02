@@ -5,7 +5,7 @@
 @props(['label', 'track' => 'gap-5', 'autoplay' => 0, 'light' => false, 'dot' => 'w-6 lg:w-[82px]'])
 <div {{ $attributes }} x-data="carousel({ autoplay: {{ (int) $autoplay }} })"
      @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false"
-     @touchstart.passive="paused = true">
+     @touchstart.passive="paused = true" @touchend.passive="setTimeout(() => paused = false, 4000)">
     <ul class="track {{ $track }}" x-ref="track" aria-label="{{ $label }}" tabindex="0">
         {{ $slot }}
     </ul>

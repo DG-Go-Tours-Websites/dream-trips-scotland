@@ -10,10 +10,11 @@
         <p class="mt-5 max-w-[700px] text-center font-tight text-lg leading-[27px] max-lg:mx-auto lg:px-2.5 lg:text-left">{{ $content['text'] }}</p>
 
         <div class="mt-8 grid gap-5 lg:mt-12 lg:grid-cols-[625px_1fr]">
-            <x-media :media="$images[$content['image']] ?? null" sizes="(min-width: 1024px) 625px, 100vw" class="h-[300px] w-full object-cover sm:h-[420px] lg:h-[627px]" />
-            <ul class="grid gap-5 sm:grid-cols-2">
+            <x-media :media="$images[$content['image']] ?? null" sizes="(min-width: 1024px) 625px, 100vw" class="hidden h-[300px] w-full object-cover sm:block sm:h-[420px] lg:h-[627px]" />
+            {{-- A swipeable row on phones (the next box peeks in from the right); two columns from sm up. --}}
+            <x-carousel class="min-w-0" light label="Why choose us" track="gap-2.5 sm:grid sm:grid-cols-2 sm:gap-5">
                 @foreach ($content['items'] as $item)
-                    <li class="border border-brand/10 bg-brand-card p-5 text-center">
+                    <li class="w-[calc(100%-35px)] border border-brand/10 bg-brand-card p-5 text-center sm:w-auto">
                         <span class="mx-auto flex size-[70px] items-center justify-center rounded-full bg-brand-bright">
                             <x-icon :name="$item['icon']" class="size-9" />
                         </span>
@@ -21,7 +22,7 @@
                         <p class="mt-5 font-tight text-base font-light leading-6 text-white/80">{{ $item['text'] }}</p>
                     </li>
                 @endforeach
-            </ul>
+            </x-carousel>
         </div>
     </div>
 </section>

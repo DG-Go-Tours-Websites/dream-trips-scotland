@@ -17,7 +17,7 @@
                 <p class="mt-4 text-lg leading-[27px]">{{ $paragraph }}</p>
             @endforeach
             <p class="mt-8">
-                <x-enquiry-link :form="$content['heading']" class="inline-flex min-h-[50px] items-center bg-cta px-8 text-lg font-medium text-white hover:bg-cta-dark">{{ $content['button'] }}</x-enquiry-link>
+                <x-enquiry-link :form="$content['heading']" class="inline-flex min-h-[50px] items-center bg-cta px-8 text-lg font-medium text-white hover:bg-cta-hover">{{ $content['button'] }}</x-enquiry-link>
             </p>
         </div>
     </div>

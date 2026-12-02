@@ -56,13 +56,24 @@ return function (Closure $image): array {
             'seo_title' => 'Testimonials | Dream Trips Scotland',
             'meta_description' => 'Read what travellers say about their Scotland vacations with Dream Trips Scotland.',
             'sections' => [
-                'hero' => $hero,
+                'hero' => [
+                    'badge' => 'Traveller Reviews',
+                    'badge_icon' => 'star',
+                    'heading' => 'What Our Travellers',
+                    'highlight' => 'Say About Scotland',
+                    'text' => 'Read what travellers say about their Scotland vacations with Dream Trips Scotland.',
+                    'bullets' => ['Reviews from travellers who toured Scotland with us', 'Self-drive, chauffeur-driven and coach tours', 'Request a free quote for your own trip'],
+                    'image' => $image('2023/12/untitled-design-51', 'Highland glen under a cloudy sky', 1920, 900),
+                    'panel' => 'quiz',
+                ],
+                // The two review carousels and the four-item strip after "Ready to Start?" are switched off here (they can be switched on in the admin).
                 'highlights' => ['shared' => 'shared.highlights'],
-                'stories' => $stories,
-                'reviews' => ['shared' => 'shared.customer_reviews', 'heading' => 'Our Testimonials'],
+                'stories' => ['hidden' => true] + $stories,
+                // The same reviews as the home page's "What Our Guests Say".
+                'reviews' => ['shared' => 'shared.customer_reviews', 'heading' => 'Our Testimonials', 'context' => 'home', 'per_view' => 2, 'autoplay' => 5000],
                 'ready' => ['heading' => 'Ready to Start?', 'button' => 'Get Free Quote', 'image' => $image('2026/05/small-group-3', '', 1920, 1080)],
-                'assurances' => $assurances,
-                'stories_again' => ['shared' => 'shared.stories'],
+                'assurances' => ['hidden' => true] + $assurances,
+                'stories_again' => ['hidden' => true, 'shared' => 'shared.stories'],
             ],
         ],
 

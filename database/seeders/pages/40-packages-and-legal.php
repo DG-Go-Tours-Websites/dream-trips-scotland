@@ -40,6 +40,7 @@ return function (Closure $image): array {
                 ],
                 'details' => ['itinerary' => 'Detailed Itinerary', 'highlights' => 'Tour Highlights', 'overnights' => 'Overnights', 'map' => 'Map', 'faqs' => 'Questions'],
                 'enquire' => ['heading' => 'Enquire Now!', 'text' => 'Check availability and start your booking...', 'ask' => 'Ask Us A Question'],
+                'related' => ['heading' => 'You Might Also Like', 'text' => ''],
                 'reviews' => ['shared' => 'shared.customer_reviews'],
             ],
         ],
@@ -48,6 +49,17 @@ return function (Closure $image): array {
             'title' => 'Terms and Conditions',
             'seo_title' => 'Terms and Conditions | Dream Trips Scotland',
             'meta_description' => 'The terms and conditions for booking and travelling with Dream Trips Scotland.',
+            'sections' => [
+                'hero' => [
+                    'badge' => 'Before You Book',
+                    'badge_icon' => 'check',
+                    'heading' => 'Terms and',
+                    'highlight' => 'Conditions',
+                    'text' => 'Please read these terms before you book a Scotland vacation with Dream Trips Scotland.',
+                    'image' => $image('2023/12/untitled-design-51', 'Highland glen under a cloudy sky', 1920, 900),
+                    'panel' => 'quiz',
+                ],
+            ],
             'body' => $legal('terms-and-conditions'),
         ],
 

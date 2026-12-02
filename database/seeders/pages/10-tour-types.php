@@ -61,12 +61,13 @@ return function (Closure $image): array {
                     'Every bend in the road reveals a new side of Scotland — jagged peaks, mirror-still lochs, and stretches of open road that feel entirely your own. We handle every detail of your journey, so you can simply drive, breathe, and take it all in.',
                     ['Curated insights from locals who know Scotland\'s hidden gems', 'Fully planned routes with no logistics to worry about', 'Complete freedom to explore at your own pace'],
                     $image('2026/06/hero-image-2-1', 'Open road through the Scottish Highlands', 1920, 1000)),
-                'highlights' => ['shared' => 'shared.highlights', 'items' => [
+                'highlights' => ['hide_on_mobile' => true, 'shared' => 'shared.highlights', 'items' => [
                     ['icon' => 'shield', 'title' => 'Safety First', 'text' => 'Your safety is our top priority. We ensure that all our tours adhere to the highest safety standards.'],
                     ['icon' => 'flag', 'title' => 'Dedicated Travel Support', 'text' => 'Enjoy peace of mind with expert assistance before and during your self-drive adventure.'],
                     ['icon' => 'users', 'title' => 'Best Deals', 'text' => 'Our packages are pocket friendly and fun filled. We ensure that you enjoy every moment.'],
                 ]],
                 'split' => [
+                    'hide_on_mobile' => true,
                     'eyebrow' => 'Discover Scotland by Road',
                     'heading' => 'Self-Drive Vacations with Round-The-Clock Back Up',
                     'quote' => '“At Dream Trips Scotland, we make sure it stays with you forever.”',
@@ -94,8 +95,9 @@ return function (Closure $image): array {
                     'Leave the maps and schedules behind. Relax in a premium vehicle while a seasoned chauffeur guides you to Scotland’s most breathtaking corners — at your own pace, on your own terms.',
                     ['Expert chauffeurs with insider local knowledge', 'Stress-free travel with every detail handled for you', 'Memorable moments made for travelers who value comfort'],
                     $image('2026/06/hero-image-6', 'Chauffeur driven car in the Scottish Highlands', 1920, 1000)),
-                'highlights' => ['shared' => 'shared.highlights'],
+                'highlights' => ['hide_on_mobile' => true, 'shared' => 'shared.highlights'],
                 'split' => [
+                    'hide_on_mobile' => true,
                     'eyebrow' => 'Expertly Guided Scotland',
                     'heading' => 'Enjoy Chauffeur Tours with Round-the-Clock Support',
                     'quote' => '“Our chauffeur-driven tours take you through Scotland’s most iconic historic sites, including castles, ancient cathedrals, and sacred landmarks”',
@@ -123,8 +125,9 @@ return function (Closure $image): array {
                     'Sit back and watch Scotland unfold through panoramic windows — heather-clad glens, shimmering lochs, and dramatic coastlines around every bend. We take care of the driving and the planning, so all that’s left for you to do is relax and soak in the views.',
                     ['Friendly driver-guides who share Scotland\'s stories and hidden gems', 'Comfortable, carefully planned routes with no stress or logistics', 'Memorable journeys shared with a like-minded group of travelers'],
                     $image('2026/06/hero-image-1-1', 'Tour coach on a Scottish road', 1920, 1000)),
-                'highlights' => ['shared' => 'shared.highlights'],
+                'highlights' => ['hide_on_mobile' => true, 'shared' => 'shared.highlights'],
                 'split' => [
+                    'hide_on_mobile' => true,
                     'eyebrow' => 'Scenic Coach Tours of Scotland',
                     'heading' => 'Explore Scotland with Premium Coach Tours',
                     'quote' => '“Whether you’re travelling with friends, family, or colleagues, our expertly guided coach tours ensure comfort, convenience, and a truly immersive Scottish adventure.”',
@@ -151,7 +154,7 @@ return function (Closure $image): array {
                     'Experience the best of Scotland’s breathtaking landscapes and hidden gems from the comfort of our luxury coaches—all expertly planned for a seamless journey.',
                     ['Local experts showcasing Scotland\'s iconic sights and hidden gems', 'Seamlessly organized tours with every detail covered', 'Travel and share the journey with like-minded adventurers'],
                     $image('2026/05/scotland-tours-2', 'Scottish castle beside a loch', 1920, 1000)),
-                'highlights' => ['shared' => 'shared.highlights'],
+                'highlights' => ['hide_on_mobile' => true, 'shared' => 'shared.highlights'],
                 'packages_scotland' => $grid('Guided Scotland Coach Tours', 'Scotland Coach Tours', $coachText, 'coach-tours', 'scotland'),
             ] + $tail('Find Your Perfect Coach Tour', 'coach', $ready(
                 ['Experience Scotland’s spectacular landscapes, fascinating heritage, and vibrant culture on expertly planned tours.'],
@@ -167,7 +170,7 @@ return function (Closure $image): array {
                     'Discover the very best of Scotland and Ireland as you travel through spectacular scenery, historic landmarks, and hidden gems. Our carefully planned tours handle all the logistics, leaving you free to enjoy every moment along the way.',
                     ['Friendly local experts showcasing the best of Scotland and Ireland', 'Carefully organized tours with transportation, accommodation, and planning handled for you', 'Unique experiences enjoyed alongside like-minded adventurers'],
                     $image('2023/12/untitled-design-51', 'Highland glen under a cloudy sky', 1920, 900)),
-                'highlights' => ['shared' => 'shared.highlights'],
+                'highlights' => ['hide_on_mobile' => true, 'shared' => 'shared.highlights'],
                 'packages_ireland' => $grid('Guided Scotland & Ireland Coach Tours', 'Scotland and Ireland Coach Tours', $irelandText, 'coach-tours', 'scotland-and-ireland'),
             ] + $tail('Find Your Perfect Coach Tour', 'coach', $ready(
                 ['Discover Scotland and Ireland your way with expertly crafted tours showcasing stunning landscapes, rich history, and authentic local experiences.'],

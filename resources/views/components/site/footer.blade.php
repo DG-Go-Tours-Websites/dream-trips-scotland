@@ -1,6 +1,6 @@
 @php
     $quickLinks = ['Self Drive' => '/self-drive', 'Small Groups' => '/small-group', 'Large Groups' => '/large-group', 'Coach Tours' => '/coach-tours', 'Chauffeur Driven' => '/private-escorted', 'Get Quotes' => '/get-quote'];
-    $support = ['About Us' => '/about-us', 'Travel Guides' => '/travel-guides', 'Contact Us' => '/contact-us', 'Terms and Conditions' => '/terms-and-conditions', 'Privacy Policy' => '/privacy-policy', 'FAQs' => '/faqs'];
+    $support = ['About Us' => '/about-us', 'Contact Us' => '/contact-us', 'Terms and Conditions' => '/terms-and-conditions', 'Privacy Policy' => '/privacy-policy', 'FAQs' => '/faqs'];
     $columns = ['Quick Links' => $quickLinks, 'Support' => $support];
     // Shown only for the profiles saved in the site settings.
     $social = array_filter(['Facebook' => site('facebook_url'), 'Instagram' => site('instagram_url'), 'Pinterest' => site('pinterest_url'), 'YouTube' => site('youtube_url')]);

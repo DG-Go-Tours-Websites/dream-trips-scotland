@@ -12,15 +12,28 @@
         </x-slot:head>
     @endif
 
-    @if ($page->body)
+    @if ($page->body && ! $overlay)
         <x-page-banner :title="$page->title" />
         <div class="container-site py-12 lg:py-20">
             <x-prose :html="$page->body" class="mx-auto max-w-3xl" />
         </div>
     @endif
 
-    {{-- Order follows the section sort order. A section switched off in the admin is skipped. --}}
+    {{-- Order follows the section sort order. A section switched off in the admin is skipped; "hide_on_mobile" hides one below 640px. --}}
     @foreach ($sections as $section)
-        @include("sections.{$section['type']}", ['content' => $section['content']] + $section['data'])
+        @if ($section['content']['hide_on_mobile'] ?? false)
+            <div class="hidden sm:block">
+                @include("sections.{$section['type']}", ['content' => $section['content']] + $section['data'])
+            </div>
+        @else
+            @include("sections.{$section['type']}", ['content' => $section['content']] + $section['data'])
+        @endif
     @endforeach
+
+    {{-- A text page with a photo opening shows its text after it. --}}
+    @if ($page->body && $overlay)
+        <div class="container-site py-12 lg:py-20">
+            <x-prose :html="$page->body" class="mx-auto max-w-3xl" />
+        </div>
+    @endif
 </x-layouts.app>

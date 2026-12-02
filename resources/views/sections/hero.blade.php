@@ -78,7 +78,7 @@
         </div>
 
         @if (! empty($quiz) && $quizSteps->isNotEmpty())
-            <div @class(['w-full min-w-0', 'lg:max-w-[577px] lg:justify-self-end' => ! $banner, 'max-w-[640px]' => $banner])>
+            <div @class(['w-full min-w-0', 'lg:max-w-[640px] lg:justify-self-end' => ! $banner, 'max-w-[640px]' => $banner])>
                 <x-quiz :steps="$quizSteps" :content="$quiz" />
             </div>
         @endif

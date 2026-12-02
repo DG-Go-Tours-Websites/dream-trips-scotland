@@ -65,6 +65,7 @@
     --color-brand-dark: #01406e;    /* outline buttons */
     --color-cta: #e64a42;           /* primary buttons */
     --color-cta-dark: #cb4c46;
+    --color-cta-hover: #0973bd;    /* hover colour of the red primary buttons */
     --color-accent: #f06a63;        /* hero highlight */
     --color-urgent: #dc1f34;        /* offer countdown */
     --color-mist: #c5d4e0;
@@ -158,6 +159,17 @@
     }
     .track::-webkit-scrollbar {
         display: none;
+    }
+    /* Mouse dragging (see carousel.js): a grab cursor only where the row can move. */
+    @media (hover: hover) and (pointer: fine) {
+        .track.draggable {
+            cursor: grab;
+        }
+    }
+    .track.dragging {
+        scroll-snap-type: none;
+        cursor: grabbing;
+        user-select: none;
     }
     .track > * {
         flex: none;

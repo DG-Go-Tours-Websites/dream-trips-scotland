@@ -14,7 +14,7 @@
 
         <x-carousel class="mt-10 lg:mt-14" light label="Guest reviews" :autoplay="7000" track="gap-2.5 lg:gap-10 lg:px-5">
             @foreach ($testimonials as $review)
-                <li class="flex w-[88%] flex-col border border-[#1a384d]/30 bg-heading p-5 shadow-lg sm:w-[calc((100%-10px)/2)] lg:w-[calc((100%-80px)/3)]">
+                <li class="flex w-[calc(100%-35px)] flex-col border border-[#1a384d]/30 bg-heading p-5 shadow-lg sm:w-[calc((100%-10px)/2)] lg:w-[calc((100%-80px)/3)]">
                     <div class="flex items-start justify-between">
                         <x-icon name="quote" class="size-10 text-cta-dark" />
                         <img src="{{ asset('images/google-g.webp') }}" alt="Google review" width="40" height="40" loading="lazy">

@@ -17,13 +17,13 @@
                         </h3>
                         <p class="mt-4 max-w-[823px] text-lg leading-[27px] lg:mt-5">{{ $type->packages_intro }}</p>
                     </div>
-                    <a href="/{{ $type->slug }}" class="hidden min-h-[52px] shrink-0 items-center gap-2 bg-cta px-10 text-lg font-medium text-white hover:bg-cta-dark lg:inline-flex">
+                    <a href="/{{ $type->slug }}" class="hidden min-h-[52px] shrink-0 items-center gap-2 bg-cta px-10 text-lg font-medium text-white hover:bg-cta-hover lg:inline-flex">
                         {{ $content['more'] }}<span class="sr-only">: {{ $type->name }}</span> <x-icon name="arrow-right" class="size-4" />
                     </a>
                 </div>
-                <x-carousel class="mt-6" :label="$type->packages_heading" track="gap-5 px-[25px] scroll-px-[25px] pb-6 lg:px-2.5 lg:scroll-px-2.5">
+                <x-carousel class="mt-6" :label="$type->packages_heading" :autoplay="5000" track="gap-5 px-[25px] scroll-px-[25px] pb-6 lg:px-2.5 lg:scroll-px-2.5">
                     @foreach ($type->packages as $package)
-                        <li class="w-[calc(100vw-50px)] max-w-[420px] lg:w-[calc((100%-40px)/3)] lg:max-w-none">
+                        <li class="w-[calc(100vw-70px)] max-w-[420px] lg:w-[calc((100%-40px)/3)] lg:max-w-none">
                             <x-package-card :package="$package" :variant="$tinted ? 'tinted' : 'plain'" />
                         </li>
                     @endforeach

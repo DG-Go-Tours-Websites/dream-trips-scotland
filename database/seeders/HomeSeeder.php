@@ -63,7 +63,7 @@ class HomeSeeder extends Seeder
                     'Local insight and stories you won’t find anywhere online.',
                 ],
                 'button' => 'Get Instant Quote',
-                'image' => $image('2026/10/untitled-design-44-6a311a2eb0f38', 'Travellers on a DreamTrips Scotland tour', 616, 622),
+                'image' => $image('2026/10/untitled-design-44-6a311a2eb0f38', 'Four visitors with backpacks looking out at Dunnottar Castle on its sea cliff', 616, 622),
                 'stat_value' => '15+',
                 'stat_label' => 'Years of Scotland Expertise',
             ],
@@ -114,7 +114,7 @@ class HomeSeeder extends Seeder
                 'text' => 'Scotland has a way of taking your breath away around every corner. These are just a few of the moments travelers have experienced — and yours could be next.',
                 'items' => [
                     ['title' => 'Glencoe Valley', 'size' => 'wide', 'image' => $image('2026/06/glencoe-valley', 'Walkers in Glencoe Valley')],
-                    ['title' => 'Edinburgh Castle', 'size' => 'narrow', 'image' => $image('2026/06/edinburgh-castle', 'Edinburgh Castle')],
+                    ['title' => 'Edinburgh Castle', 'size' => 'narrow', 'image' => $image('2026/06/edinburgh-castle', 'Visitors with backpacks walking across the cobbles towards Edinburgh Castle')],
                     ['title' => 'Castle Stalker', 'size' => 'narrow', 'image' => $image('2026/06/castle-stalker', 'Walkers near Castle Stalker')],
                     ['title' => 'Loch Lomond', 'size' => 'narrow', 'image' => $image('2026/06/loch-lomond', 'A tour group beside Loch Lomond')],
                     ['title' => 'Isle of Skye', 'size' => 'narrow', 'image' => $image('2026/06/isle-of-skye', 'A tour group on the Isle of Skye')],

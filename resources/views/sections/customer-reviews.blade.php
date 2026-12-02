@@ -1,12 +1,13 @@
-{{-- White review cards with the reviewer's photo. --}}
+{{-- White review cards with the reviewer's photo. "per_view" => 2 shows two at a time on desktop; "autoplay" is milliseconds between slides (0 = none). --}}
+@php $two = (int) ($content['per_view'] ?? 3) === 2; @endphp
 <section class="bg-white py-14 lg:py-[80px]" @if (! empty($content['heading'])) aria-labelledby="customers-heading" @else aria-label="{{ $content['label'] ?? 'Customer reviews' }}" @endif>
     <div class="container-site">
         @if (! empty($content['heading']))
             <h2 id="customers-heading" class="text-center text-[30px] font-bold leading-[1.2] text-heading lg:text-[40px]">{{ $content['heading'] }}</h2>
         @endif
-        <x-carousel class="mt-10" label="Customer reviews" track="gap-2.5">
+        <x-carousel class="mt-10" label="Customer reviews" :autoplay="(int) ($content['autoplay'] ?? 0)" track="gap-2.5">
             @foreach ($testimonials as $review)
-                <li class="w-[88%] bg-card px-5 py-6 text-center font-ui sm:w-[calc((100%-10px)/2)] lg:w-[calc((100%-20px)/3)]">
+                <li @class(['w-[calc(100%-35px)] bg-card px-5 py-6 text-center font-ui sm:w-[calc((100%-10px)/2)]', 'lg:w-[calc((100%-20px)/3)]' => ! $two])>
                     <div class="relative">
                         <x-icon name="quote" class="absolute right-0 top-0 size-9 text-brand" />
                         @if ($review->image && ! $review->image->is_placeholder)
