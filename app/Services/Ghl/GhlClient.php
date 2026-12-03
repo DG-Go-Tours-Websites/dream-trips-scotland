@@ -6,6 +6,7 @@ use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Throwable;
 
 /**
@@ -80,16 +81,57 @@ class GhlClient
         ])->throw()->json('customField') ?? [];
     }
 
-    /** Field name => id, cached for an hour. */
+    /** Our field name (GhlFields) => GoHighLevel id, cached for an hour. Fields we do not write are left out. */
     public function fieldIds(bool $fresh = false): array
     {
-        $key = 'ghl.field_ids.'.$this->locationId();
+        $key = 'ghl.field_ids.v2.'.$this->locationId();
 
         if ($fresh) {
             Cache::forget($key);
         }
 
-        return Cache::remember($key, now()->addHour(), fn () => collect($this->customFields())->pluck('id', 'name')->all());
+        return Cache::remember($key, now()->addHour(), fn () => $this->matchFields($this->customFields()));
+    }
+
+    /**
+     * Finds each of our fields among the sub-account's custom fields: by name, ignoring capitals,
+     * or by the key GoHighLevel gives that name ("Special Request" -> contact.special_request).
+     * A field someone created by hand, such as "Special request", is reused instead of clashing.
+     *
+     * @param  array<int, array{id?: string, name?: string, fieldKey?: string}>  $fields
+     * @return array<string, string>
+     */
+    public function matchFields(array $fields): array
+    {
+        $byName = [];
+        $byKey = [];
+        foreach ($fields as $field) {
+            if (empty($field['id'])) {
+                continue;
+            }
+            if (isset($field['name'])) {
+                $byName[mb_strtolower(trim($field['name']))] ??= $field['id'];
+            }
+            if (isset($field['fieldKey'])) {
+                $byKey[Str::after($field['fieldKey'], '.')] ??= $field['id'];
+            }
+        }
+
+        $ids = [];
+        foreach (array_keys(GhlFields::definitions()) as $name) {
+            $id = $byName[mb_strtolower($name)] ?? $byKey[self::fieldKey($name)] ?? null;
+            if ($id) {
+                $ids[$name] = $id;
+            }
+        }
+
+        return $ids;
+    }
+
+    /** The key GoHighLevel derives from a field name, without its "contact." prefix. */
+    public static function fieldKey(string $name): string
+    {
+        return Str::slug($name, '_');
     }
 
     /** The existing contact with this email, or null. */

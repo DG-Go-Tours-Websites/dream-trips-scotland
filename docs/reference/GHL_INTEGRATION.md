@@ -36,7 +36,7 @@ Every saved enquiry is sent to one GoHighLevel sub-account (API v2, `services.le
 
 1. Look up the contact by email.
 2. Create or update it: first name, last name, email, E.164 phone, custom fields, and `source` (brand name) for new contacts only.
-3. **Add** tags: brand name, enquiry source, package name (if any), form name. Tags are added separately because the update call would otherwise replace existing tags.
+3. **Add** tags: brand name, enquiry source, the tour type of the package asked about (Self Drive, Chauffeur Driven or Coach Tours; none when no package), form name. The package name itself is in the Package custom field. Tags are added separately because the update call would otherwise replace existing tags.
 
 HighLevel's duplicate setting decides whether a matching phone number also counts as the same contact.
 

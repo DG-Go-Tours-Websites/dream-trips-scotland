@@ -3,6 +3,7 @@
 namespace App\Services\Ghl;
 
 use App\Models\Enquiry;
+use App\Models\Package;
 use Illuminate\Support\Facades\Log;
 
 /** Sends one enquiry to GoHighLevel: creates or updates the contact by email, then adds tags. */
@@ -61,14 +62,23 @@ class GhlSync
         return $contact;
     }
 
+    /** Tags: brand, enquiry source, the tour type of the package asked about (Self Drive, Chauffeur Driven, Coach Tours), form name. */
     public function tags(Enquiry $enquiry): array
     {
         return array_values(array_unique(array_filter([
             site('brand_name'),
             $enquiry->source,
-            $enquiry->package_name,
+            $this->tourType($enquiry),
             $enquiry->form_name,
         ])));
+    }
+
+    /** The name of the tour type the enquiry's package belongs to, or null when there is no package (or it was removed). */
+    private function tourType(Enquiry $enquiry): ?string
+    {
+        return $enquiry->package_id
+            ? Package::with('tourType')->find($enquiry->package_id)?->tourType?->name
+            : null;
     }
 
     private function hasFirstTouch(array $ids, ?array $existing): bool

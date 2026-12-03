@@ -65,26 +65,57 @@ class GhlController extends Controller
         return redirect()->route('admin.ghl.edit')->with('status', 'GoHighLevel settings saved.');
     }
 
-    /** Checks the token, the Location ID and the custom fields. Creates nothing and sends no contact. */
+    /**
+     * Checks the token and Location ID one permission at a time, so a missing permission is named
+     * instead of failing the whole test. Read-only: creates nothing and sends no contact.
+     */
     public function test(GhlClient $ghl): RedirectResponse
     {
         if (! $ghl->configured()) {
             return $this->result(false, 'Save a Location ID and an API token first.');
         }
 
+        $definitions = array_keys(GhlFields::definitions());
+        $checks = [];
+        $missing = null;
+
+        // Custom fields: needed for every enquiry (locations/customFields.readonly).
         try {
-            $name = $ghl->location()['name'] ?? $ghl->locationId();
-            $missing = array_diff(array_keys(GhlFields::definitions()), array_keys($ghl->fieldIds(fresh: true)));
+            $missing = array_diff($definitions, array_keys($ghl->fieldIds(fresh: true)));
+            $checks[] = [true, 'Custom fields can be read: '.(count($definitions) - count($missing)).' of '.count($definitions).' exist'.($missing ? ' (press "Create missing custom fields")' : '').'.'];
         } catch (Throwable $e) {
-            return $this->result(false, $this->explain($e));
+            $checks[] = [false, 'Custom fields: '.$this->explain($e, 'locations/customFields.readonly')];
         }
 
-        return $missing
-            ? $this->result(true, "Connected to {$name}. ".count($missing).' of '.count(GhlFields::definitions()).' custom fields are missing: press "Create missing custom fields".')
-            : $this->result(true, "Connected to {$name}. All ".count(GhlFields::definitions()).' custom fields exist.');
+        // Contacts: the duplicate check every enquiry runs (contacts.readonly). The address is fictional; nothing is saved.
+        try {
+            $ghl->findByEmail('connection-test@example.com');
+            $checks[] = [true, 'Contacts can be searched.'];
+        } catch (Throwable $e) {
+            $checks[] = [false, 'Contacts: '.$this->explain($e, 'contacts.readonly')];
+        }
+
+        // Sub-account name: only for this message (locations.readonly), so a failure here does not stop enquiries.
+        try {
+            $name = $ghl->location()['name'] ?? null;
+            $checks[] = [true, 'Sub-account: '.($name ?: $ghl->locationId()).'.'];
+        } catch (Throwable $e) {
+            $checks[] = [null, 'Sub-account name could not be read (optional): '.$this->explain($e, 'locations.readonly')];
+        }
+
+        $passed = $checks[0][0] === true && $checks[1][0] === true;
+
+        return redirect()->route('admin.ghl.edit')->with('check', [
+            $passed,
+            $passed ? 'Connected. Enquiries can be sent to GoHighLevel.' : 'GoHighLevel did not accept everything enquiries need. Details below.',
+            $checks,
+        ]);
     }
 
-    /** Adds the custom fields enquiries use. Safe to repeat. */
+    /**
+     * Adds the custom fields enquiries use. Safe to repeat: existing fields are found by name or key
+     * and left alone, and one refused field does not stop the others.
+     */
     public function setup(GhlClient $ghl): RedirectResponse
     {
         if (! $ghl->configured()) {
@@ -93,19 +124,33 @@ class GhlController extends Controller
 
         try {
             $existing = $ghl->fieldIds(fresh: true);
-            $created = 0;
-            foreach (GhlFields::definitions() as $name => $type) {
-                if (! isset($existing[$name])) {
-                    $ghl->createCustomField($name, $type);
-                    $created++;
-                }
-            }
-            $ghl->fieldIds(fresh: true);
         } catch (Throwable $e) {
-            return $this->result(false, $this->explain($e));
+            return $this->result(false, $this->explain($e, 'locations/customFields.readonly'));
         }
 
-        return $this->result(true, $created ? "Created {$created} custom field(s) in GoHighLevel." : 'Nothing to create: all custom fields already exist.');
+        $created = 0;
+        $problems = [];
+        foreach (GhlFields::definitions() as $name => $type) {
+            if (isset($existing[$name])) {
+                continue;
+            }
+            try {
+                $ghl->createCustomField($name, $type);
+                $created++;
+            } catch (Throwable $e) {
+                $problems[] = [false, "{$name}: ".$this->explain($e, 'locations/customFields.write')];
+            }
+        }
+
+        // Fields that clashed may exist under another name; look again so enquiries can use them.
+        $found = $ghl->fieldIds(fresh: true);
+        $stillMissing = array_diff(array_keys(GhlFields::definitions()), array_keys($found));
+        $total = count(GhlFields::definitions());
+
+        $summary = ($created ? "Created {$created} custom field(s). " : 'Nothing new was created. ')
+            .(count($found)." of {$total} fields are ready".($stillMissing ? '; missing: '.implode(', ', $stillMissing) : '').'.');
+
+        return redirect()->route('admin.ghl.edit')->with('check', [! $stillMissing, $summary, $problems]);
     }
 
     private function result(bool $passed, string $message): RedirectResponse
@@ -113,20 +158,34 @@ class GhlController extends Controller
         return redirect()->route('admin.ghl.edit')->with('check', [$passed, $message]);
     }
 
-    /** A plain-English reason. Messages from the HTTP client contain the response, never the token. */
-    private function explain(Throwable $e): string
+    /**
+     * A plain-English reason, with GoHighLevel's own words. Responses never contain the token.
+     * GoHighLevel answers 401 both for a wrong token and for a token without the needed permission.
+     */
+    private function explain(Throwable $e, ?string $scope = null): string
     {
         if ($e instanceof RequestException) {
-            return match ($e->response->status()) {
-                401 => 'GoHighLevel rejected the token (401). Check it was copied in full and belongs to the sub-account with this Location ID.',
-                403 => 'The token is valid but is not allowed to do that (403). Check the token\'s permissions: see "Which permissions does the token need?".',
-                404, 422 => 'GoHighLevel does not recognise this Location ID ('.$e->response->status().'). Copy it again from Settings > Business Profile.',
-                default => 'GoHighLevel answered with an error ('.$e->response->status().'): '.Str::limit(strip_tags((string) $e->response->body()), 160),
+            $status = $e->response->status();
+            $said = $e->response->json('message');
+            $said = is_array($said) ? implode(' ', $said) : (string) $said;
+            $said = $said !== '' ? ' GoHighLevel said: "'.Str::limit(strip_tags($said), 160).'"' : '';
+
+            $hint = match (true) {
+                $status === 401 && str_contains(strtolower($said), 'scope') => "The token is missing the {$scope} permission: edit the Private Integration in GoHighLevel and tick it, then test again.",
+                $status === 401 && str_contains(strtolower($said), 'jwt') => 'This is not a Private Integration token (it may be an old API key). Create one under the sub-account\'s Settings > Private Integrations.',
+                $status === 401 => 'Rejected (401): either the token is wrong, it belongs to a different sub-account or the agency, or it lacks the '.$scope.' permission.',
+                $status === 403 => "Not allowed (403): the token needs the {$scope} permission, and must belong to the sub-account with this Location ID.",
+                str_contains(strtolower($said), 'already exists') => "A custom field with this name or key already exists in GoHighLevel ({$status}).",
+                $status === 404 || str_contains(strtolower($said), 'location') => "GoHighLevel did not accept the Location ID ({$status}). Copy it again from Settings > Business Profile.",
+                in_array($status, [400, 422], true) => "GoHighLevel refused the request ({$status}).",
+                default => "GoHighLevel answered with an error ({$status}).",
             };
+
+            return $hint.$said;
         }
 
         report($e);
 
-        return 'GoHighLevel could not be reached, so nothing could be checked. Try again in a minute.';
+        return 'GoHighLevel could not be reached. Try again in a minute.';
     }
 }

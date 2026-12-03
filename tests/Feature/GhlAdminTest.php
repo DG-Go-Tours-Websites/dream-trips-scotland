@@ -6,10 +6,12 @@ use App\Models\AdminUser;
 use App\Models\Enquiry;
 use App\Models\QuizStep;
 use App\Models\Setting;
+use App\Services\Ghl\GhlClient;
 use App\Services\Ghl\GhlFields;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Tests\Concerns\SendsEnquiries;
 use Tests\TestCase;
 
@@ -120,19 +122,58 @@ class GhlAdminTest extends TestCase
         Http::fake([
             self::BASE.'/locations/'.self::LOCATION => Http::response(['location' => ['name' => 'Dream Trips']]),
             self::BASE.'/locations/'.self::LOCATION.'/customFields' => Http::response(['customFields' => $existing]),
+            self::BASE.'/contacts/search/duplicate*' => Http::response(['contact' => null]),
         ]);
 
-        $this->post('/admin/gohighlevel/test')->assertSessionHas('check', fn ($check) => $check[0] === true && str_contains($check[1], 'Connected to Dream Trips') && str_contains($check[1], '1 of '));
+        $this->post('/admin/gohighlevel/test')->assertSessionHas('check', function ($check) {
+            $lines = implode(' ', array_column($check[2], 1));
+
+            return $check[0] === true && str_contains($lines, (count(GhlFields::definitions()) - 1).' of ')
+                && str_contains($lines, 'Contacts can be searched') && str_contains($lines, 'Sub-account: Dream Trips');
+        });
         Http::assertNotSent(fn ($request) => $request->method() !== 'GET');
     }
 
     public function test_the_connection_test_explains_a_rejected_token_without_revealing_it(): void
     {
         $this->saveCredentials();
-        Http::fake([self::BASE.'/*' => Http::response(['message' => 'Unauthorized'], 401)]);
+        Http::fake([self::BASE.'/*' => Http::response(['message' => 'Invalid JWT'], 401)]);
 
-        $this->post('/admin/gohighlevel/test')->assertSessionHas('check', fn ($check) => $check[0] === false && str_contains($check[1], 'rejected the token') && ! str_contains($check[1], self::TOKEN));
-        $this->get('/admin/gohighlevel')->assertSee('rejected the token')->assertDontSee(self::TOKEN);
+        $this->post('/admin/gohighlevel/test')->assertSessionHas('check', function ($check) {
+            $lines = implode(' ', array_column($check[2], 1));
+
+            return $check[0] === false && str_contains($lines, 'not a Private Integration token') && str_contains($lines, 'GoHighLevel said: "Invalid JWT"')
+                && ! str_contains($lines, self::TOKEN);
+        });
+        $this->get('/admin/gohighlevel')->assertSee('not a Private Integration token')->assertDontSee(self::TOKEN);
+    }
+
+    public function test_the_connection_test_names_a_missing_permission_and_does_not_need_the_optional_one(): void
+    {
+        $this->saveCredentials();
+        $fields = array_map(fn ($name) => ['id' => 'f-'.md5($name), 'name' => $name], array_keys(GhlFields::definitions()));
+        $scope = Http::response(['statusCode' => 401, 'message' => 'The token is not authorized for this scope.'], 401);
+        Http::fake([
+            self::BASE.'/locations/'.self::LOCATION.'/customFields' => Http::response(['customFields' => $fields]),
+            self::BASE.'/contacts/search/duplicate*' => Http::response(['contact' => null]),
+            self::BASE.'/locations/'.self::LOCATION => $scope,
+        ]);
+
+        // Only the optional sub-account name is refused: enquiries still work, so the test passes and names the permission.
+        $this->post('/admin/gohighlevel/test')->assertSessionHas('check', function ($check) {
+            $lines = implode(' ', array_column($check[2], 1));
+
+            return $check[0] === true && str_contains($lines, 'missing the locations.readonly permission');
+        });
+    }
+
+    public function test_the_connection_test_fails_when_a_permission_enquiries_need_is_missing(): void
+    {
+        $this->saveCredentials();
+        Http::fake([self::BASE.'/*' => Http::response(['statusCode' => 401, 'message' => 'The token is not authorized for this scope.'], 401)]);
+
+        $this->post('/admin/gohighlevel/test')->assertSessionHas('check', fn ($check) => $check[0] === false
+            && str_contains(implode(' ', array_column($check[2], 1)), 'missing the contacts.readonly permission'));
     }
 
     public function test_the_connection_test_needs_credentials(): void
@@ -151,9 +192,48 @@ class GhlAdminTest extends TestCase
             ? Http::response(['customFields' => $existing])
             : Http::response(['customField' => ['id' => 'new', 'name' => $request['name']]], 201)]);
 
-        $this->post('/admin/gohighlevel/fields')->assertSessionHas('check', [true, 'Created 2 custom field(s) in GoHighLevel.']);
+        $this->post('/admin/gohighlevel/fields')->assertSessionHas('check', fn ($check) => str_starts_with($check[1], 'Created 2 custom field(s).'));
         $created = Http::recorded(fn ($request) => $request->method() === 'POST')->map(fn ($pair) => $pair[0]['name'])->all();
         $this->assertSame(array_slice($all, 0, 2), array_values($created));
+    }
+
+    public function test_existing_fields_are_reused_by_name_or_key_and_a_clash_does_not_stop_the_rest(): void
+    {
+        $this->saveCredentials();
+        $all = array_keys(GhlFields::definitions());
+        // GoHighLevel already holds "special request" (other capitals) and a field whose key matches "Group Size".
+        $existing = [
+            ['id' => 'own-1', 'name' => 'special request', 'fieldKey' => 'contact.special_request'],
+            ['id' => 'own-2', 'name' => 'Party size', 'fieldKey' => 'contact.group_size'],
+        ];
+        $created = [];
+        Http::fake([self::BASE.'/locations/'.self::LOCATION.'/customFields' => function ($request) use (&$existing, &$created) {
+            if ($request->method() === 'GET') {
+                return Http::response(['customFields' => $existing]);
+            }
+            if ($request['name'] === 'Nights') {
+                return Http::response(['message' => 'contact.nights already exists. Please input a different name or fieldKey.'], 400);
+            }
+            $created[] = $request['name'];
+            $existing[] = ['id' => 'new-'.count($created), 'name' => $request['name'], 'fieldKey' => 'contact.'.Str::slug($request['name'], '_')];
+
+            return Http::response(['customField' => end($existing)], 201);
+        }]);
+
+        $this->post('/admin/gohighlevel/fields')->assertSessionHas('check', function ($check) use ($all) {
+            $problems = implode(' ', array_column($check[2], 1));
+
+            return $check[0] === false && str_contains($check[1], 'Created '.(count($all) - 3).' custom field(s)')
+                && str_contains($check[1], 'missing: Nights') && str_contains($problems, 'Nights: A custom field with this name or key already exists')
+                && ! str_contains($problems, 'Location ID');
+        });
+
+        // The two existing fields were reused, not created again.
+        $this->assertNotContains(GhlFields::SPECIAL_REQUEST, $created);
+        $this->assertNotContains(GhlFields::GROUP_SIZE, $created);
+        $ids = app(GhlClient::class)->fieldIds();
+        $this->assertSame('own-1', $ids[GhlFields::SPECIAL_REQUEST]);
+        $this->assertSame('own-2', $ids[GhlFields::GROUP_SIZE]);
     }
 
     public function test_visitors_cannot_reach_the_tab(): void

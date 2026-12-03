@@ -76,6 +76,13 @@
             <p @class(['rounded-md border px-4 py-3', 'border-green-300 bg-green-50 text-green-900' => $check[0], 'border-red-300 bg-red-50 text-red-900' => ! $check[0]]) role="status">
                 {{ $check[1] }}
             </p>
+            @if (! empty($check[2]))
+                <ul class="space-y-1 text-sm">
+                    @foreach ($check[2] as [$ok, $line])
+                        <li class="flex gap-2"><span aria-hidden="true" @class(['font-bold', 'text-green-700' => $ok === true, 'text-red-700' => $ok === false, 'text-amber-700' => $ok === null])>{{ $ok === true ? '✓' : ($ok === false ? '✗' : '!') }}</span><span>{{ $line }}</span></li>
+                    @endforeach
+                </ul>
+            @endif
         @endif
 
         <details class="rounded-md bg-slate-50 px-4 py-3">

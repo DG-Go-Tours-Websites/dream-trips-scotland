@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Enquiry;
 use App\Models\Package;
 use App\Models\QuizStep;
+use App\Models\TourType;
 use App\Services\Ghl\GhlFields;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -34,7 +35,8 @@ class GhlTest extends TestCase
     public function test_the_payload_carries_tracking_fields_from_every_form(): void
     {
         $this->connect();
-        $package = Package::create(['title' => 'Real Tour', 'slug' => 'real-tour']);
+        $coach = TourType::create(['name' => 'Coach Tours', 'slug' => 'coach-tours', 'packages_heading' => 'Coach Tours']);
+        $package = Package::create(['title' => 'Real Tour', 'slug' => 'real-tour', 'tour_type_id' => $coach->id]);
         $forms = [
             ['quiz', 'Hero quiz', ['quiz' => ['season' => 'Summer']]],
             ['modal', 'Header quote', []],
@@ -77,7 +79,7 @@ class GhlTest extends TestCase
         }
 
         Http::assertSent(fn ($request) => str_ends_with($request->url(), '/contacts/c1/tags')
-            && $request['tags'] === ['Example Brand', 'newsletter', 'Real Tour', 'Package page']);
+            && $request['tags'] === ['Example Brand', 'newsletter', 'Coach Tours', 'Package page']);
         $this->assertSame(count($forms), Enquiry::where('ghl_status', 'synced')->where('ghl_contact_id', 'c1')->count());
         Http::assertSent(fn ($request) => str_starts_with($request->url(), self::BASE) && $request->hasHeader('Authorization', 'Bearer secret-token'));
     }
