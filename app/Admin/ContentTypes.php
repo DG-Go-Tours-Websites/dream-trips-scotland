@@ -94,6 +94,7 @@ class ContentTypes
                     ['name' => 'page', 'label' => 'Page', 'type' => 'select', 'required' => true, 'options' => ['meet-the-team' => 'Meet The Team', 'travel-agents' => 'Travel Agents']],
                     $text('name', 'Name', true),
                     $area('bio', 'About them'),
+                    ['help' => 'Shown in a pop-up when a visitor presses "See More" on the card. Leave a blank line between paragraphs. Empty: no button.'] + $area('details', 'Full story (See More)', max: 8000),
                     $image(label: 'Photo'),
                     $order, $active,
                 ],

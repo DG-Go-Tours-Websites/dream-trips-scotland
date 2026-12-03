@@ -169,10 +169,13 @@ class ContentSeeder extends Seeder
             ],
         ];
 
+        $details = require database_path('seeders/data/team-details.php');
+
         foreach ($pages as $page => $members) {
             foreach ($members as $order => [$name, $bio, $photo]) {
                 TeamMember::firstOrCreate(compact('page', 'name'), [
                     'bio' => $bio,
+                    'details' => $page === 'travel-agents' && isset($details[$name]) ? implode("\n\n", $details[$name]) : null,
                     'media_id' => $this->image($photo, $name),
                     'sort_order' => $order + 1,
                 ]);

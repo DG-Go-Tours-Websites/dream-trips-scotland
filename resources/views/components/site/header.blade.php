@@ -8,7 +8,7 @@
     $navLink = 'flex min-h-[50px] items-center gap-1 px-[25px] font-ui text-[17px] text-white hover:text-mist';
     // The phone menu: Coach Tours opens two photo cards (Scotland and Ireland first); more links sit below the main list.
     $coachCards = collect($menu['coach']['items'] ?? [])->sortBy(fn ($item) => $item['url'] === '/scotland-and-ireland' ? 0 : 1)->values();
-    $moreLinks = [['FAQs', '/faqs'], ['Contact Us', '/contact-us']];
+    $moreLinks = [['FAQs', '/faqs']];
     $mobileRow = 'flex min-h-[52px] flex-1 items-center font-ui text-[17px] font-semibold text-navy';
 @endphp
 <header x-data="siteHeader" @keydown.escape.window="close()">
@@ -98,6 +98,7 @@
                                 @endif
                             </li>
                         @endforeach
+                        <li class="xl:flex xl:items-center"><a href="/contact-us" class="{{ $navLink }}" @if (request()->is('contact-us')) aria-current="page" @endif>Contact Us</a></li>
                     </ul>
                 </nav>
 
@@ -159,6 +160,9 @@
                                 @endif
                             </li>
                         @endforeach
+                        <li class="border-b border-[#e6edf2]">
+                            <a href="/contact-us" class="{{ $mobileRow }}" @if (request()->is('contact-us')) aria-current="page" @endif>Contact Us</a>
+                        </li>
                     </ul>
 
                     <ul class="grid grid-cols-2 gap-x-6 px-4 pb-4 pt-2">
