@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\RecaptchaController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SheetsController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -83,6 +84,15 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         Route::post('test', 'test')->name('test');
         Route::post('fields', 'setup')->name('setup');
     });
+
+    Route::controller(SheetsController::class)->prefix('google-sheets')->name('sheets.')->group(function () {
+        Route::get('/', 'edit')->name('edit');
+        Route::put('/', 'update')->name('update');
+        Route::post('generate', 'generate')->name('generate');
+        Route::post('test', 'test')->name('test');
+        Route::post('backfill', 'backfill')->name('backfill');
+    });
+    Route::post('enquiries/{enquiry}/sheet', [SheetsController::class, 'resend'])->name('enquiries.sheet');
 
     Route::controller(RecaptchaController::class)->prefix('recaptcha')->name('recaptcha.')->group(function () {
         Route::get('/', 'edit')->name('edit');

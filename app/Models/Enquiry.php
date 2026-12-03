@@ -22,6 +22,7 @@ class Enquiry extends Model
             'first_touch' => 'array',
             'last_touch' => 'array',
             'ghl_synced_at' => 'datetime',
+            'sheet_synced_at' => 'datetime',
         ];
     }
 

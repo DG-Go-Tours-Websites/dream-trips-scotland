@@ -17,6 +17,7 @@
         ['Site settings', route('admin.settings.edit'), request()->routeIs('admin.settings.*')],
         ['reCAPTCHA', route('admin.recaptcha.edit'), request()->routeIs('admin.recaptcha.*')],
         ['GHL Integration', route('admin.ghl.edit'), request()->routeIs('admin.ghl.*')],
+        ['Google Sheets', route('admin.sheets.edit'), request()->routeIs('admin.sheets.*')],
         ['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')],
     );
 @endphp

@@ -102,6 +102,17 @@ The **GHL Integration** tab connects every form to GoHighLevel.
 - **Create missing custom fields** adds the fields enquiries use. Safe to repeat. Do not rename them in GoHighLevel.
 - The tab also counts enquiries sent, waiting and failed.
 
+## Google Sheets
+
+The **Google Sheets** tab adds every enquiry, from every form, as one row of a Google Sheet, on its own tab (Main Quiz for the hero survey; Self Drive, Chauffeur Driven or Coach Tour for an enquiry about a package of that type or sent from that tour page; Get Quote / Instant Quote for everything else), each tab with the same columns: with the form, package and tour type, contact details, survey answers, consent record, and the UTM values (utm_source, utm_medium, utm_campaign, utm_term, utm_content) and ad click ids of the first and the last visit in their own columns.
+
+- **Setting up (once, about 5 minutes):** follow "Set up your Google Sheet" at the bottom of the tab. You create a blank sheet, paste the script shown there into Extensions > Apps Script, add the secret key, deploy it as a web app, and paste its address into **Web app URL**.
+- **Secret key:** press **Generate**. The key is shown once so you can paste it into the script; after that only its last four characters are shown. The address and key are stored encrypted.
+- **Send enquiries to Google Sheets** pauses the sheet without losing the connection. Enquiries are always saved in the admin first.
+- **Send a test row** adds a line marked TEST on every tab. **Send past enquiries** adds those received before the sheet was connected (or that failed), 25 per press.
+- An enquiry's own page shows whether it reached the sheet and has **Send to sheet**. Sending again updates its row; it never adds a duplicate.
+- Keep **Enquiry ID** in column A. Other columns may be moved; new ones are added at the end.
+
 ## reCAPTCHA
 
 The **reCAPTCHA** tab holds the "I'm not a robot" check for every form (quiz, quotes, questions, contact).

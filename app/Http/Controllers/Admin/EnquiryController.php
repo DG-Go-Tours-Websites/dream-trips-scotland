@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\SyncEnquiryToGhl;
 use App\Models\Enquiry;
 use App\Services\Ghl\GhlClient;
+use App\Services\Sheets\SheetsClient;
 use App\Support\Attribution;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -54,7 +55,7 @@ class EnquiryController extends Controller
     {
         $enquiry->load('notes.author');
 
-        return view('admin.enquiries.show', ['enquiry' => $enquiry, 'ghlEnabled' => $ghl->enabled()]);
+        return view('admin.enquiries.show', ['enquiry' => $enquiry, 'ghlEnabled' => $ghl->enabled(), 'sheetsEnabled' => app(SheetsClient::class)->enabled()]);
     }
 
     public function update(Request $request, Enquiry $enquiry): RedirectResponse

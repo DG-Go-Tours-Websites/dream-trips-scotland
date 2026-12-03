@@ -133,6 +133,25 @@
             </section>
 
             <section class="card">
+                <h2 class="card-title">Google Sheet</h2>
+                <p><x-admin::status :value="$enquiry->sheet_status" /></p>
+                @if ($enquiry->sheet_synced_at)
+                    <p class="mt-2 text-sm">Added {{ $enquiry->sheet_synced_at->format('j M Y, H:i') }}</p>
+                @endif
+                @if ($enquiry->sheet_error)
+                    <p class="mt-2 break-words text-sm text-danger">{{ $enquiry->sheet_error }}</p>
+                @endif
+                @if ($sheetsEnabled)
+                    <form method="post" action="{{ route('admin.enquiries.sheet', $enquiry) }}" class="mt-3">
+                        @csrf
+                        <button class="btn" type="submit">{{ $enquiry->sheet_status === 'synced' ? 'Send to sheet again' : 'Send to sheet' }}</button>
+                    </form>
+                @else
+                    <p class="mt-2 text-sm text-slate-500">The Google Sheet is not connected.</p>
+                @endif
+            </section>
+
+            <section class="card">
                 <h2 class="card-title">Delete</h2>
                 <p class="mb-3 text-sm text-slate-600">Deleting also removes the consent record. Do this only if required, for example at the person's request.</p>
                 <form method="post" action="{{ route('admin.enquiries.destroy', $enquiry) }}">

@@ -5,18 +5,20 @@ namespace App\Services;
 use App\Http\Requests\StoreEnquiryRequest;
 use App\Jobs\SendEnquiryNotification;
 use App\Jobs\SyncEnquiryToGhl;
+use App\Jobs\SyncEnquiryToSheet;
 use App\Models\Enquiry;
 use App\Models\Package;
 use App\Models\QuizStep;
 use App\Services\Ghl\GhlClient;
+use App\Services\Sheets\SheetsClient;
 use App\Support\Attribution;
 use App\Support\Consent;
 use Throwable;
 
-/** Saves an enquiry with its evidence, then tells staff and the CRM without holding up the visitor. */
+/** Saves an enquiry with its evidence, then tells staff, the CRM and the Google Sheet without holding up the visitor. */
 class EnquiryService
 {
-    public function __construct(private GhlClient $ghl) {}
+    public function __construct(private GhlClient $ghl, private SheetsClient $sheets) {}
 
     public function create(StoreEnquiryRequest $request): Enquiry
     {
@@ -51,11 +53,15 @@ class EnquiryService
             'first_touch' => $touches['first'] ?: null,
             'last_touch' => $touches['last'] ?: null,
             'ghl_status' => $this->ghl->enabled() ? 'pending' : 'off',
+            'sheet_status' => $this->sheets->enabled() ? 'pending' : 'off',
         ]);
 
         $this->background(new SendEnquiryNotification($enquiry));
         if ($this->ghl->enabled()) {
             $this->background(new SyncEnquiryToGhl($enquiry));
+        }
+        if ($this->sheets->enabled()) {
+            $this->background(new SyncEnquiryToSheet($enquiry));
         }
 
         return $enquiry;

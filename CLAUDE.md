@@ -38,7 +38,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | `app/Services/MediaLibrary.php` | Image to responsive WebP; placeholders |
 | `app/Services/PageSections.php` | Prepares a page's sections and the records they need |
 | `app/Http/Controllers` | `Page` (pages, articles, redirects), `Package`, `Sitemap`, `Enquiry`; `Admin/` for the staff area |
-| `app/Services/EnquiryService.php`, `Recaptcha.php`, `Ghl/` | Saving enquiries, robot check, GoHighLevel |
+| `app/Services/EnquiryService.php`, `Recaptcha.php`, `Ghl/`, `Sheets/` | Saving enquiries, robot check, GoHighLevel, Google Sheet (`resources/google-sheets/Code.gs` is the Apps Script staff paste into their sheet) |
 | `app/Jobs`, `app/Console/Commands` | Email and CRM jobs; `admin:create`, `ghl:setup`, `ghl:test`, `media:import` |
 | `app/Admin` | `ContentTypes` (simple admin lists), `SectionData`, `Ordering`, `DashboardStats` (dashboard numbers) |
 | `routes/admin.php`, `resources/views/admin`, `resources/js/admin` | The admin (own CSS and JS) |
@@ -72,11 +72,13 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 - **Scotland content only:** the old site's Ireland-brand text and other companies' reviews were left out on the owner's instruction (see COPY_CHANGES.md). Do not copy them back.
 - **FAQs** are answered from the Terms; keep them in step.
 - **Claims** (ratings, counts, testimonials): copied on the owner's confirmation. Never add or alter figures. Unknowns are written `[CONFIRM: ...]` and listed in [CONTENT_TO_CONFIRM.md](docs/reference/CONTENT_TO_CONFIRM.md).
+- **Google Sheet:** each enquiry is posted to the owner's Apps Script web app (admin Google Sheets tab: address and secret stored encrypted, `SheetsClient::enabled()` is the only check). Rows are keyed by column label and the Enquiry ID (column A) so a re-send updates its row; `SheetRow::tab()` picks the tab (Main Quiz, Get Quote / Instant Quote, Self Drive, Chauffeur Driven, Coach Tour). Values starting with = + - @ are written as text. Columns live only in `SheetRow`.
 - **GoHighLevel:** must stay off while the token or location id is empty (saved in the admin GHL Integration tab, token encrypted, `GhlController`; else `GHL_API_TOKEN` / `GHL_LOCATION_ID` in `.env`), and while staff pause it (`ghl_enabled` = 0). `GhlClient::enabled()` is the only check. `phpunit.xml` forces both blank. Field names live only in `GhlFields`. Tags are added separately, never sent with the upsert.
 
 ## Conventions
 
 - Page wording is data (`page_sections`), not Blade text. Image ids inside that data use a key named `image`.
+- Page titles over 60 characters drop the " | brand" ending (layout); keep search titles short. Article addresses changed on 3 December 2026; the old ones are in `config/redirects.php`.
 - Colours and fonts come from the `@theme` tokens. Fonts are self-hosted.
 - Package URLs are `/package/{slug}`; tour type URLs are the tour type slug (`private-escorted` = Chauffeur Driven), matching the old site.
 
