@@ -1,6 +1,17 @@
 <x-layouts.app :title="$article->seo_title ?: $article->title" :description="$article->meta_description ?: $article->excerpt"
                :image="$article->image" :noindex="$article->noindex"
                :breadcrumbs="['Travel Guides' => url('travel-guides'), $article->title => url($article->slug)]">
+    <x-json-ld :data="array_filter([
+        '@type' => 'BlogPosting',
+        'headline' => $article->title,
+        'description' => $article->meta_description ?: $article->excerpt,
+        'image' => $article->image?->url(1200) ? url($article->image->url(1200)) : null,
+        'datePublished' => $article->published_on?->toDateString(),
+        'dateModified' => $article->updated_at?->toDateString(),
+        'mainEntityOfPage' => url($article->slug),
+        'author' => ['@id' => url('/').'#organisation'],
+        'publisher' => ['@id' => url('/').'#organisation'],
+    ])" />
     <x-page-banner :title="$article->title">
         @if ($article->published_on)
             <p class="mt-4 text-base"><time datetime="{{ $article->published_on->toDateString() }}">{{ $article->published_on->format('F j, Y') }}</time></p>
@@ -8,9 +19,9 @@
     </x-page-banner>
 
     <article class="container-site py-12 lg:py-16">
-        <div class="mx-auto max-w-3xl">
+        <div class="mx-auto max-w-[1300px]">
             @if ($article->image?->url())
-                <x-media :media="$article->image" eager sizes="(min-width: 800px) 768px, 100vw" class="mb-10 h-auto max-h-[460px] w-full object-cover" />
+                <x-media :media="$article->image" eager sizes="(min-width: 1340px) 1300px, 100vw" class="mb-10 h-auto max-h-[460px] w-full object-cover" />
             @endif
             <x-prose :html="$article->body ?? ''" />
             <p class="mt-10 text-center">

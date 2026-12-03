@@ -69,7 +69,7 @@
             {{-- Final step: contact details. --}}
             <div data-step="{{ $steps->count() }}" x-show="index === {{ $steps->count() }}" @unless ($returning) x-cloak @endunless>
                 <p class="mb-3 font-ui text-lg font-medium leading-[27px] text-[#333]" tabindex="-1" data-focus>Where should we send your quote?</p>
-                <x-enquiry-form uid="quiz" form="Hero quiz">
+                <x-enquiry-form uid="quiz" form="Hero quiz" :second-quote="false">
                     @foreach ($steps as $step)
                         <input type="hidden" name="quiz[{{ $step->key }}]" :value="answers['{{ $step->key }}'] || ''">
                     @endforeach

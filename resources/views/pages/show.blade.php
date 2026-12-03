@@ -15,7 +15,7 @@
     @if ($page->body && ! $overlay)
         <x-page-banner :title="$page->title" />
         <div class="container-site py-12 lg:py-20">
-            <x-prose :html="$page->body" class="mx-auto max-w-3xl" />
+            <x-prose :html="$page->body" class="mx-auto max-w-[1300px]" />
         </div>
     @endif
 
@@ -33,7 +33,7 @@
     {{-- A text page with a photo opening shows its text after it. --}}
     @if ($page->body && $overlay)
         <div class="container-site py-12 lg:py-20">
-            <x-prose :html="$page->body" class="mx-auto max-w-3xl" />
+            <x-prose :html="$page->body" class="mx-auto max-w-[1300px]" />
         </div>
     @endif
 </x-layouts.app>

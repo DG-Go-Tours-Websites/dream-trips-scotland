@@ -60,6 +60,15 @@ export default (siteKey, required = true) => ({
         }
     },
 
+    /** A click anywhere in a date box opens the calendar, not only on its icon. Browsers without showPicker() keep their default. */
+    openCalendar(input) {
+        try {
+            input.showPicker?.();
+        } catch {
+            // Not allowed here (for example, not started by the visitor): the box still works by typing.
+        }
+    },
+
     submit(event) {
         if (required && (this.widget === null || !window.grecaptcha.getResponse(this.widget))) {
             event.preventDefault();

@@ -54,7 +54,7 @@ return function (Closure $image): array {
     return [
         'self-drive' => [
             'title' => 'Self Drive',
-            'seo_title' => 'Self-Drive Scotland Tours | Explore at Your Own Pace | Book Now!',
+            'seo_title' => 'Self-Drive Scotland Tours | Explore at Your Own Pace',
             'meta_description' => 'Self-drive Scotland vacations with reserved accommodation, detailed itineraries and travel support. Explore at your own pace and request a free quote.',
             'sections' => [
                 'hero' => $hero('Explore Scotland at Your Own Pace', 'The Ultimate', 'Scotland Self-Drive Experience',

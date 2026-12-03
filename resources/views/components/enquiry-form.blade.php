@@ -9,7 +9,7 @@
     package   the package a package page form is about
     The slot adds extra hidden inputs (the survey answers).
 --}}
-@props(['uid', 'form', 'extended' => false, 'modal' => false, 'button' => 'Submit', 'package' => null])
+@props(['uid', 'form', 'extended' => false, 'modal' => false, 'button' => 'Submit', 'package' => null, 'secondQuote' => true])
 @php
     $id = fn (string $field) => "{$uid}-{$field}";
     // Only the form that was sent shows its errors and keeps what was typed.
@@ -22,8 +22,12 @@
     $robotCheck = $recaptcha->enabled();
     $siteKey = $recaptcha->siteKey();
     $available = ! $robotCheck || $siteKey; // with the check switched off in the admin, no key is needed
+    // The pop-up shows each field's name inside the box (the label stays for screen readers) on a six-column grid.
+    $hint = fn (string $text) => $modal ? new \Illuminate\Support\HtmlString('placeholder="'.e($text).'"') : '';
+    $span = fn (string $normal, string $popup) => $modal ? $popup : $normal;
+    $choose = fn (string $name) => $modal ? $name : 'Please select...';
 @endphp
-<form method="post" action="{{ route('enquiry.store') }}" id="{{ $uid }}-form" {{ $attributes->class('scroll-mt-24 text-left') }}
+<form method="post" action="{{ route('enquiry.store') }}" id="{{ $uid }}-form" {{ $attributes->class(['scroll-mt-24 text-left', '[&_.field-label]:sr-only [&_.field]:min-h-10 sm:[&_.field]:min-h-[44px] [&_.field]:rounded-lg [&_.field]:border-[#c9d3dc] [&_.field]:px-3 sm:[&_.field]:px-3.5 [&_.field]:py-1.5 sm:[&_.field]:py-2 [&_.field::placeholder]:text-[#8a97a3]' => $modal]) }}
       x-data="enquiryForm({{ Js::from($robotCheck ? $siteKey : null) }}, {{ Js::from($robotCheck) }})" @focusin="captcha()" @submit="submit($event)">
     @csrf
     <input type="hidden" name="uid" value="{{ $uid }}">
@@ -58,40 +62,41 @@
         <input id="{{ $id('website') }}" type="text" name="website" tabindex="-1" autocomplete="off">
     </div>
 
-    <div class="grid gap-3 sm:grid-cols-2">
-        <x-form.field label="First name" :for="$id('first_name')" name="first_name" :show="$active" required>
-            <input class="field" id="{{ $id('first_name') }}" name="first_name" value="{{ $value('first_name') }}" autocomplete="given-name" maxlength="80" required {{ $invalid('first_name') }}>
+    <div @class(['grid gap-3 sm:grid-cols-2' => ! $modal, 'grid grid-cols-6 gap-2 sm:gap-3' => $modal])>
+        <x-form.field label="First name" :for="$id('first_name')" name="first_name" :show="$active" required :class="$span('', 'col-span-3')">
+            <input class="field" id="{{ $id('first_name') }}" name="first_name" value="{{ $value('first_name') }}" autocomplete="given-name" maxlength="80" {{ $hint('First name *') }} required {{ $invalid('first_name') }}>
         </x-form.field>
-        <x-form.field label="Last name" :for="$id('last_name')" name="last_name" :show="$active" required>
-            <input class="field" id="{{ $id('last_name') }}" name="last_name" value="{{ $value('last_name') }}" autocomplete="family-name" maxlength="80" required {{ $invalid('last_name') }}>
+        <x-form.field label="Last name" :for="$id('last_name')" name="last_name" :show="$active" required :class="$span('', 'col-span-3')">
+            <input class="field" id="{{ $id('last_name') }}" name="last_name" value="{{ $value('last_name') }}" autocomplete="family-name" maxlength="80" {{ $hint('Last name *') }} required {{ $invalid('last_name') }}>
         </x-form.field>
-        <x-form.field label="Email" :for="$id('email')" name="email" :show="$active" required class="sm:col-span-2">
-            <input class="field" id="{{ $id('email') }}" type="email" name="email" value="{{ $value('email') }}" autocomplete="email" maxlength="190" required {{ $invalid('email') }}>
+        <x-form.field label="Email" :for="$id('email')" name="email" :show="$active" required :class="$span('sm:col-span-2', 'col-span-6')">
+            <input class="field" id="{{ $id('email') }}" type="email" name="email" value="{{ $value('email') }}" autocomplete="email" maxlength="190" {{ $hint('Email *') }} required {{ $invalid('email') }}>
         </x-form.field>
-        <x-form.field label="Country code" :for="$id('country_code')" name="country_code" :show="$active" required>
+        <x-form.field label="Country code" :for="$id('country_code')" name="country_code" :show="$active" required :class="$span('', 'col-span-2')">
             <select class="field" id="{{ $id('country_code') }}" name="country_code" autocomplete="country" required {{ $invalid('country_code') }}>
-                @foreach (config('site.country_codes') as $iso => [$label])
-                    <option value="{{ $iso }}" @selected($value('country_code', 'US') === $iso)>{{ $label }}</option>
+                @foreach (config('site.country_codes') as $iso => [$label, $dial])
+                    {{-- The pop-up's country box is narrow, so it shows the short form ("US +1"). --}}
+                    <option value="{{ $iso }}" @selected($value('country_code', 'US') === $iso)>{{ $modal ? $iso.' '.$dial : $label }}</option>
                 @endforeach
             </select>
         </x-form.field>
-        <x-form.field label="Phone" :for="$id('phone')" name="phone" :show="$active" required>
-            <input class="field" id="{{ $id('phone') }}" type="tel" name="phone" value="{{ $value('phone') }}" autocomplete="tel-national" inputmode="tel" maxlength="30" required {{ $invalid('phone') }}>
+        <x-form.field label="Phone" :for="$id('phone')" name="phone" :show="$active" required :class="$span('', 'col-span-4')">
+            <input class="field" id="{{ $id('phone') }}" type="tel" name="phone" value="{{ $value('phone') }}" autocomplete="tel-national" inputmode="tel" maxlength="30" {{ $hint('Phone *') }} required {{ $invalid('phone') }}>
         </x-form.field>
 
         @if ($extended)
-            <x-form.field label="Time of year" :for="$id('time_of_year')" name="time_of_year" :show="$active">
+            <x-form.field label="Time of year" :for="$id('time_of_year')" name="time_of_year" :show="$active" :class="$span('', 'col-span-2')">
                 <select class="field" id="{{ $id('time_of_year') }}" name="time_of_year" {{ $invalid('time_of_year') }}>
-                    <option value="">Please select...</option>
+                    <option value="">{{ $choose('Season') }}</option>
                     @foreach (config('site.seasons') as $season)
                         <option @selected($value('time_of_year') === $season)>{{ $season }}</option>
                     @endforeach
                 </select>
             </x-form.field>
             @foreach (['group_size' => 'People in your group', 'nights' => 'Nights'] as $field => $label)
-                <x-form.field :label="$label" :for="$id($field)" :name="$field" :show="$active">
+                <x-form.field :label="$label" :for="$id($field)" :name="$field" :show="$active" :class="$span('', 'col-span-2')">
                     <select class="field" id="{{ $id($field) }}" name="{{ $field }}" {{ $invalid($field) }}>
-                        <option value="">Please select...</option>
+                        <option value="">{{ $choose($field === 'group_size' ? 'People' : 'Nights') }}</option>
                         @foreach ([...range(1, 20), '21+'] as $number)
                             <option @selected((string) $value($field) === (string) $number)>{{ $number }}</option>
                         @endforeach
@@ -100,25 +105,35 @@
             @endforeach
         @endif
 
-        <x-form.field label="Preferred travel date (approx.)" :for="$id('travel_date')" name="travel_date" :show="$active">
-            <input class="field" id="{{ $id('travel_date') }}" type="date" name="travel_date" value="{{ $value('travel_date') }}" min="{{ now()->toDateString() }}" {{ $invalid('travel_date') }}>
+        <x-form.field label="Preferred travel date (approx.)" :for="$id('travel_date')" name="travel_date" :show="$active" :class="$span($secondQuote ? '' : 'sm:col-span-2', 'col-span-6')">
+            {{-- A click anywhere in the box opens the calendar. In the pop-up the field's name shows inside the box while it is empty. --}}
+            <div class="relative" x-data="{ empty: {{ $value('travel_date') ? 'false' : 'true' }} }">
+                <input id="{{ $id('travel_date') }}" type="date" name="travel_date" value="{{ $value('travel_date') }}" min="{{ now()->toDateString() }}" {{ $invalid('travel_date') }}
+                       x-on:click="openCalendar($el)" x-on:input="empty = ! $el.value" x-on:change="empty = ! $el.value"
+                       @class(['field cursor-pointer', 'peer' => $modal]) @if ($modal) :class="empty && 'text-transparent focus:text-ink'" @endif>
+                @if ($modal)
+                    <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-base text-[#8a97a3] peer-focus:hidden" x-show="empty" aria-hidden="true">Preferred travel date (approx.)</span>
+                @endif
+            </div>
         </x-form.field>
-        <x-form.field label="Would you like a second quote from a partner?" :for="$id('second_quote')" name="second_quote" :show="$active" class="sm:col-span-2">
+        @if ($secondQuote && ! $modal)
+        <x-form.field label="Would you like a second quote from a partner?" :for="$id('second_quote')" name="second_quote" :show="$active" :class="$span('sm:col-span-2', 'col-span-6 sm:col-span-3')">
             <select class="field" id="{{ $id('second_quote') }}" name="second_quote" {{ $invalid('second_quote') }}>
-                <option value="">Please select...</option>
+                <option value="">{{ $choose('Want a second quote?') }}</option>
                 @foreach (config('site.second_quote_options') as $option)
                     <option @selected($value('second_quote') === $option)>{{ $option }}</option>
                 @endforeach
             </select>
         </x-form.field>
-        <x-form.field label="Special request" :for="$id('special_request')" name="special_request" :show="$active" class="sm:col-span-2">
-            <textarea class="field" id="{{ $id('special_request') }}" name="special_request" rows="3" maxlength="3000" {{ $invalid('special_request') }}>{{ $value('special_request') }}</textarea>
+        @endif
+        <x-form.field label="Special request" :for="$id('special_request')" name="special_request" :show="$active" :class="$span('sm:col-span-2', 'col-span-6')">
+            <textarea @class(['field', 'max-sm:!min-h-10 max-sm:h-10' => $modal]) id="{{ $id('special_request') }}" name="special_request" rows="{{ $modal ? 2 : 3 }}" {{ $hint('Special request') }} maxlength="3000" {{ $invalid('special_request') }}>{{ $value('special_request') }}</textarea>
         </x-form.field>
     </div>
 
-    <div class="mt-4 flex items-start gap-3">
+    <div @class(['flex items-start gap-3', 'mt-4' => ! $modal, 'mt-2.5 sm:mt-3.5' => $modal])>
         <input class="mt-0.5 size-5 shrink-0 accent-brand" id="{{ $id('consent') }}" type="checkbox" name="consent" value="1" required {{ $invalid('consent') ?: $invalid('consent_version') }}>
-        <label for="{{ $id('consent') }}" class="font-ui text-xs leading-5 text-ink">{{ \App\Support\Consent::html() }}</label>
+        <label for="{{ $id('consent') }}" @class(['font-ui text-xs leading-5', 'text-ink' => ! $modal, '!text-[11px] !leading-4 text-[#4a5a66] [&_a]:font-bold [&_a]:text-navy' => $modal])>{{ \App\Support\Consent::html() }}@if ($modal) <span class="text-urgent" aria-hidden="true">*</span>@endif</label>
     </div>
     @if ($active)
         @foreach (['consent', 'consent_version'] as $field)
@@ -128,7 +143,7 @@
         @endforeach
     @endif
 
-    <div class="mt-4">
+    <div @class(['mt-4' => ! $modal, 'mt-2 sm:mt-3' => $modal])>
         @if (! $robotCheck)
             <div x-ref="captcha"></div>
         @elseif ($siteKey)
@@ -146,7 +161,7 @@
         @endif
     </div>
 
-    <x-button type="submit" class="mt-4 w-full disabled:cursor-wait disabled:opacity-70" :disabled="! $available" x-bind:disabled="sending || {{ $available ? 'false' : 'true' }}">
+    <x-button type="submit" :class="'w-full disabled:cursor-wait disabled:opacity-70'.($modal ? ' mt-2.5 sm:mt-3.5 min-h-12 sm:min-h-[52px] rounded-none font-ui !text-base font-bold uppercase tracking-[2px]' : ' mt-4')" :disabled="! $available" x-bind:disabled="sending || {{ $available ? 'false' : 'true' }}">
         <span x-show="! sending">{{ $button }}</span>
         <span x-show="sending" x-cloak>Sending…</span>
     </x-button>

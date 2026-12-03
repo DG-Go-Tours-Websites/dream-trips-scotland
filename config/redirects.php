@@ -39,6 +39,10 @@ $groups = [
     '/travel-agents' => ['travel-agents-new', 'directory'],
     '/terms-and-conditions' => ['terms-conditions-new'],
     '/travel-guides' => ['blogs', 'things-to-do', 'top-attractions'],
+    // The three articles kept the old site's Ireland addresses until 3 December 2026.
+    '/top-10-must-see-destinations-in-scotland' => ['breathtaking-road-trip-routes-to-explore-across-ireland'],
+    '/guide-to-scottish-cuisine' => ['discover-irelands-hidden-gems-you-cant-miss'],
+    '/best-castles-in-scotland' => ['the-10-best-ways-to-explore-ireland-like-a-local'],
     '/thank-you' => [
         'thank-you-adventure-outdoor-activities', 'thank-you-castles-historic-sites', 'thank-you-chauffeur-driven',
         'thank-you-checklist', 'thank-you-coach-tours', 'thank-you-culinary-delights', 'thank-you-cultural-city-experiences',

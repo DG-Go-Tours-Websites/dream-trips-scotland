@@ -5,6 +5,11 @@
 @props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'overlay' => false, 'breadcrumbs' => []])
 @php
     $title = $title ?: site('default_seo_title', site('brand_name'));
+    // Search results show about 60 characters; a longer title loses the " | Brand" ending rather than its keywords.
+    $suffix = ' | '.site('brand_name');
+    if (mb_strlen($title) > 60 && str_ends_with($title, $suffix)) {
+        $title = mb_substr($title, 0, -mb_strlen($suffix));
+    }
     $description = $description ?: site('default_meta_description');
     $image = $image ?: site()->media('default_social_media_id');
     $imageUrl = $image?->url(1200) ? url($image->url(1200)) : null;
@@ -58,6 +63,9 @@
     {{ $head ?? '' }}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-json-ld :data="$organisation" />
+    @if (request()->is('/'))
+        <x-json-ld :data="['@type' => 'WebSite', '@id' => url('/').'#website', 'name' => site('brand_name'), 'url' => url('/'), 'inLanguage' => 'en', 'publisher' => ['@id' => url('/').'#organisation']]" />
+    @endif
     @if ($breadcrumbs)
         @php $trail = ['Home' => url('/')] + $breadcrumbs; @endphp
         <x-json-ld :data="['@type' => 'BreadcrumbList', 'itemListElement' => collect($trail)->keys()->map(fn ($name, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => $trail[$name]])->all()]" />
@@ -70,6 +78,7 @@
         {{ $slot }}
     </main>
     <x-site.footer />
+    <x-site.sticky-bar />
     <x-modal />
     <x-cookie-banner />
 </body>

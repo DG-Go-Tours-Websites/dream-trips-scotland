@@ -67,6 +67,17 @@ return function (Closure $image): array {
             'title' => 'Privacy Policy',
             'seo_title' => 'Privacy Policy | Dream Trips Scotland',
             'meta_description' => 'How Dream Trips Scotland collects, uses and protects your personal information.',
+            'sections' => [
+                'hero' => [
+                    'badge' => 'Your Privacy',
+                    'badge_icon' => 'lock',
+                    'heading' => 'Privacy',
+                    'highlight' => 'Policy',
+                    'text' => 'How Dream Trips Scotland collects, uses and protects your personal information.',
+                    'image' => $image('2023/12/untitled-design-51', 'Highland glen under a cloudy sky', 1920, 900),
+                    'panel' => 'quiz',
+                ],
+            ],
             'body' => $legal('privacy-policy'),
         ],
     ];

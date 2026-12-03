@@ -30,24 +30,25 @@ class ContentSeeder extends Seeder
         return $this->media->fromSource($source, $alt, $width, $height)->id;
     }
 
-    /** The slugs are the old site's addresses, kept so existing links still work. */
+    /** Each article's address describes it. The old site's addresses (about Ireland) redirect here: see config/redirects.php. */
     private function articles(): void
     {
         $rows = [
-            'breathtaking-road-trip-routes-to-explore-across-ireland' => ['Top 10 Must-See Destinations in Scotland', '2025/05/isle-of-skye-1'],
-            'discover-irelands-hidden-gems-you-cant-miss' => ['A Complete Guide to Scottish Cuisine: What to Eat on Your Tour', '2024/10/untitled-design-1-1'],
-            'the-10-best-ways-to-explore-ireland-like-a-local' => ['The Best Castles in Scotland: A Guide to Scotland’s Majestic Fortresses', '2025/05/eilean-donan-castle-2'],
+            // new address => [title, image, the text file (named after the old address), search title if the title is too long]
+            'top-10-must-see-destinations-in-scotland' => ['Top 10 Must-See Destinations in Scotland', '2025/05/isle-of-skye-1', 'breathtaking-road-trip-routes-to-explore-across-ireland', null],
+            'guide-to-scottish-cuisine' => ['A Complete Guide to Scottish Cuisine: What to Eat on Your Tour', '2024/10/untitled-design-1-1', 'discover-irelands-hidden-gems-you-cant-miss', 'Scottish Cuisine: What to Eat on Your Tour'],
+            'best-castles-in-scotland' => ['The Best Castles in Scotland: A Guide to Scotland’s Majestic Fortresses', '2025/05/eilean-donan-castle-2', 'the-10-best-ways-to-explore-ireland-like-a-local', 'The Best Castles in Scotland'],
         ];
 
-        foreach ($rows as $slug => [$title, $source]) {
-            $body = file_get_contents(database_path("seeders/data/content/{$slug}.html"));
+        foreach ($rows as $slug => [$title, $source, $file, $searchTitle]) {
+            $body = file_get_contents(database_path("seeders/data/content/{$file}.html"));
             $summary = Str::limit(html_entity_decode(strip_tags(Str::before($body, '</p>'))), 152);
 
             Article::firstOrCreate(['slug' => $slug], [
                 'title' => $title,
                 'excerpt' => $summary,
                 'meta_description' => $summary,
-                'seo_title' => $title.' | Dream Trips Scotland',
+                'seo_title' => ($searchTitle ?? $title).' | Dream Trips Scotland',
                 'body' => $body,
                 'media_id' => $this->image($source, $title, 1200, 800),
                 'published_on' => '2024-10-22',

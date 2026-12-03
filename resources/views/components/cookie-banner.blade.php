@@ -1,7 +1,7 @@
 {{-- Needs JavaScript: without it no tracking tags run, so there is nothing to choose. --}}
 @php $button = 'inline-flex min-h-11 flex-1 items-center justify-center border border-brand px-4 font-ui text-sm font-semibold'; @endphp
 <div x-data="cookieBanner" @open-cookie-settings.window="settings()">
-    <section class="fixed inset-x-2 bottom-2 z-[45] mx-auto max-w-[560px] rounded-lg border border-mist bg-white p-4 text-ink shadow-2xl sm:left-4 sm:right-auto sm:mx-0 sm:p-5"
+    <section class="fixed inset-x-2 bottom-[72px] z-[45] lg:bottom-[80px] mx-auto max-w-[560px] rounded-lg border border-mist bg-white p-4 text-ink shadow-2xl sm:left-4 sm:right-auto sm:mx-0 sm:p-5"
              aria-labelledby="cookie-heading" x-show="open" x-cloak style="display: none">
         <h2 id="cookie-heading" class="text-lg font-bold">We value your privacy</h2>
         <p class="mt-1 font-ui text-sm leading-6">

@@ -67,11 +67,11 @@ return function (Closure $image): array {
                     'panel' => 'quiz',
                 ],
                 // The two review carousels and the four-item strip after "Ready to Start?" are switched off here (they can be switched on in the admin).
-                'highlights' => ['shared' => 'shared.highlights'],
+                'highlights' => ['hide_on_mobile' => true, 'shared' => 'shared.highlights'],
                 'stories' => ['hidden' => true] + $stories,
                 // The same reviews as the home page's "What Our Guests Say".
                 'reviews' => ['shared' => 'shared.customer_reviews', 'heading' => 'Our Testimonials', 'context' => 'home', 'per_view' => 2, 'autoplay' => 5000],
-                'ready' => ['heading' => 'Ready to Start?', 'button' => 'Get Free Quote', 'image' => $image('2026/05/small-group-3', '', 1920, 1080)],
+                'ready' => ['heading' => 'Ready to Start?', 'paragraphs' => ['Tell us when you would like to travel and what you would love to see. One of our travel specialists will put together a free, no-obligation quote for your Scotland trip.'], 'button' => 'Get Free Quote', 'image' => $image('2026/05/small-group-3', '', 1920, 1080)],
                 'assurances' => ['hidden' => true] + $assurances,
                 'stories_again' => ['hidden' => true, 'shared' => 'shared.stories'],
             ],
@@ -107,14 +107,14 @@ return function (Closure $image): array {
 
         'faqs' => [
             'title' => 'FAQs',
-            'seo_title' => 'FAQs | Dream Trips Scotland',
+            'seo_title' => 'Scotland Tour FAQs: Booking, Payment & Travel | Dream Trips Scotland',
             'meta_description' => 'Answers about booking, deposits, payments, cancellations, travel insurance and what is included in our Scotland tours.',
             'sections' => [
                 'hero' => $hero,
                 'highlights' => ['shared' => 'shared.highlights'],
                 'stories' => $stories,
                 'faq_list' => ['type' => 'faq-list', 'heading' => 'Frequently Asked Questions', 'text' => 'Answers taken from our Terms and Conditions, where you can read the full details.'],
-                'ready' => ['heading' => 'Ready to Start?', 'button' => 'Get Free Quote', 'image' => $image('2026/05/small-group-3', '', 1920, 1080)],
+                'ready' => ['heading' => 'Ready to Start?', 'paragraphs' => ['Tell us when you would like to travel and what you would love to see. One of our travel specialists will put together a free, no-obligation quote for your Scotland trip.'], 'button' => 'Get Free Quote', 'image' => $image('2026/05/small-group-3', '', 1920, 1080)],
                 'assurances' => $assurances,
                 'stories_again' => ['shared' => 'shared.stories'],
             ],
@@ -125,7 +125,15 @@ return function (Closure $image): array {
             'seo_title' => 'Contact Us | Dream Trips Scotland',
             'meta_description' => 'Call, email or send us a message to plan your Scotland vacation with Dream Trips Scotland.',
             'sections' => [
-                'hero' => $hero,
+                'hero' => [
+                    'badge' => 'Contact Us',
+                    'badge_icon' => 'phone',
+                    'heading' => 'Get in Touch With',
+                    'highlight' => 'Dream Trips Scotland',
+                    'text' => 'Call, email or send us a message to plan your Scotland vacation with Dream Trips Scotland.',
+                    'image' => $image('2023/12/untitled-design-51', 'Highland glen under a cloudy sky', 1920, 900),
+                    'panel' => 'quiz',
+                ],
                 'contact' => ['heading' => 'Contact Information', 'phone_note' => 'USA/Canada', 'map_heading' => 'Find Us on Google Maps'],
                 'assurances' => $assurances,
                 'stories' => $stories,

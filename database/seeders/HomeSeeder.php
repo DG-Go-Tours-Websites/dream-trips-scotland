@@ -17,7 +17,7 @@ class HomeSeeder extends Seeder
 
         $page = Page::firstOrCreate(['slug' => 'home'], [
             'title' => 'Home',
-            'seo_title' => 'Tours in Scotland | Self-drive | Chauffeur driven | Coach tours',
+            'seo_title' => 'Scotland Tours | Self-Drive, Chauffeur Driven & Coach Tours',
             'meta_description' => 'Plan your Scotland vacation with self-drive, chauffeur driven and coach tours from Dream Trips Scotland. Request a free quote.',
         ]);
 

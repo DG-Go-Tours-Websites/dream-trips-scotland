@@ -130,6 +130,35 @@ class PublicPagesTest extends TestCase
         $this->get('/package/lone-package')->assertOk()->assertDontSee('You Might Also Like');
     }
 
+    public function test_long_titles_lose_the_brand_ending_so_search_results_show_the_keywords(): void
+    {
+        Setting::create(['key' => 'brand_name', 'value' => 'Dream Trips Scotland']);
+        Page::create(['slug' => 'short', 'title' => 'Short', 'seo_title' => 'Scotland Tour FAQs | Dream Trips Scotland', 'body' => '<p>x</p>']);
+        Page::create(['slug' => 'long', 'title' => 'Long', 'seo_title' => 'A Very Long Title About Castles, Lochs and Highlands Tours | Dream Trips Scotland', 'body' => '<p>x</p>']);
+
+        $this->get('/short')->assertSee('<title>Scotland Tour FAQs | Dream Trips Scotland</title>', false);
+        $this->get('/long')->assertSee('<title>A Very Long Title About Castles, Lochs and Highlands Tours</title>', false);
+    }
+
+    public function test_articles_describe_themselves_to_search_engines_and_the_old_ireland_addresses_redirect(): void
+    {
+        Article::create(['slug' => 'best-castles-in-scotland', 'title' => 'The Best Castles in Scotland', 'excerpt' => 'Castles.', 'body' => '<p>Castles.</p>', 'is_published' => true, 'published_on' => '2024-10-22']);
+
+        $this->get('/best-castles-in-scotland')->assertOk()
+            ->assertSee('"@type":"BlogPosting"', false)->assertSee('"headline":"The Best Castles in Scotland"', false)
+            ->assertSee('"datePublished":"2024-10-22"', false);
+        $this->get('/the-10-best-ways-to-explore-ireland-like-a-local')->assertStatus(301)->assertRedirect('/best-castles-in-scotland');
+        $this->get('/breathtaking-road-trip-routes-to-explore-across-ireland')->assertStatus(301)->assertRedirect('/top-10-must-see-destinations-in-scotland');
+    }
+
+    public function test_the_home_page_names_the_website_for_search_engines(): void
+    {
+        Page::create(['slug' => 'home', 'title' => 'Home']);
+
+        $this->get('/')->assertSee('"@type":"WebSite"', false);
+        $this->get('/home-not-here')->assertDontSee('"@type":"WebSite"', false);
+    }
+
     public function test_pages_that_only_hold_wording_are_not_public(): void
     {
         Page::create(['slug' => 'shared', 'title' => 'Shared']);
