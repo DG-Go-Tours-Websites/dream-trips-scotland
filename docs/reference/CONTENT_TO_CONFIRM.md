@@ -56,6 +56,7 @@ Keep evidence for each; advertising rules require it.
 | Item | Status |
 |---|---|
 | Tour type for 6 England and Britain packages (grand British journey, castles countryside, two "epic Britain & Ireland", epic English exploration, icons of England) | Not shown on any old tour page; they appear only on `/packages` |
+| The Emerald & Highland Experience (`/package/the-emerald-highland-experience`) | Added 4 December 2026 with all text copied word for word from the old page (saved copy supplied by the owner) and the owner's images. Tour type (Coach Tours) and destination (Scotland and Ireland) were chosen by us; the old page names neither. Its card shows no booked or review counts, as the page gave none |
 | Package destinations | Coach tours follow the old lists; the others were assigned from place names. Check them |
 | Small and large group packages | The old pages listed none. The new pages invite a quote instead |
 | Travel guide download | The checklist file was not recovered. "Download Now!" opens the enquiry form |

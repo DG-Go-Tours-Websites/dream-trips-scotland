@@ -58,6 +58,8 @@ class PackageSeeder extends Seeder
                 'card_media_id' => $this->image($row['card_image'], $row['title']),
                 'hero_media_id' => $this->image($row['hero_image'], $row['title'], 1920, 800),
                 'map_media_id' => $this->image($row['map_image'], $row['title'].' route map', 724, 1024),
+                // A row marked "draft" waits in the admin, unpublished, until its text and images are complete.
+                'is_published' => ! ($row['draft'] ?? false),
                 'is_featured' => $row['home_position'] !== null,
                 'sort_order' => $row['listing_position'] ?? 100,
                 'home_order' => $row['home_position'] ?? 0,
@@ -85,6 +87,7 @@ class PackageSeeder extends Seeder
 
         // File names such as "eilean-donan-castle-2" describe the place; generic names do not.
         $name = preg_replace('/(-\d+)+$/', '', basename($this->media->key($source)));
+        $name = preg_replace('/^day-\d+-|-[0-9a-f]{13}$/', '', $name);
         $alt = preg_match('/untitled|frame|group|design|gemini/', $name) ? $fallbackAlt : Str::headline($name);
 
         return $this->media->fromSource($source, $alt, $width, $height)->id;

@@ -18,6 +18,7 @@ return fn (Closure $image): array => [
                     ],
                     // Package addresses (the part after /package/) and the wording shown for each, in order.
                     'packages' => [
+                        ['slug' => 'the-emerald-highland-experience', 'label' => 'The Emerald & Highland Experience'],
                         ['slug' => 'scotland-in-a-snapshot', 'label' => 'Scotland in a Snapshot Package'],
                         ['slug' => 'scotland-explorer', 'label' => 'Scotland Explorer'],
                         ['slug' => 'celtic-capitals-coastal-legends', 'label' => 'Celtic Capitals & Coastal Legends'],

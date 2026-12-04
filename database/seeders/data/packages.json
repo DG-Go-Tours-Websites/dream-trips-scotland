@@ -4081,5 +4081,162 @@
    }
   ],
   "destination": "scotland"
+ },
+ {
+  "source_id": null,
+  "slug": "the-emerald-highland-experience",
+  "title": "The Emerald & Highland Experience",
+  "tour_type": "coach-tours",
+  "destination": "scotland-and-ireland",
+  "mentions": {
+   "ireland": 1,
+   "england": 0,
+   "wales": 0,
+   "coach": 0,
+   "drive": 0,
+   "chauffeur": 0
+  },
+  "draft": false,
+  "home_position": null,
+  "listing_position": null,
+  "nights_listed": 12,
+  "days": 13,
+  "regular_price": 6344,
+  "price": 5695,
+  "description": "A 13-day small-group journey from Dublin's lively streets and the Ring of Kerry to the Scottish Highlands, Loch Ness and historic Edinburgh.",
+  "highlights": [
+   "Dublin City",
+   "EPIC Museum & Guinness Storehouse",
+   "Rock of Cashel",
+   "Killarney",
+   "Ring of Kerry",
+   "Cliffs of Moher & the Burren",
+   "Galway City",
+   "Connemara & Kylemore Abbey",
+   "Sean's Bar, Athlone",
+   "Newgrange (Br\u00fa na B\u00f3inne)",
+   "Dundalk",
+   "Belfast\u2013Cairnryan Ferry",
+   "Glasgow",
+   "Loch Lomond & Glencoe",
+   "Inverness",
+   "Loch Ness & Urquhart Castle",
+   "Culloden & Blair Athol Distillery",
+   "Edinburgh"
+  ],
+  "overnights": [
+   "12 nights in four-star accommodation",
+   "2 nights in Dublin",
+   "2 nights in Killarney",
+   "2 nights in Galway",
+   "1 night in Dundalk",
+   "1 night in Glasgow",
+   "2 nights in Inverness",
+   "2 nights in Edinburgh"
+  ],
+  "hero_image": "2026/12/day-9-loch-lomond-6b11833f1800c-1.webp",
+  "map_image": "2026/12/gemini-generated-image-e12t4pe12t4pe12t-6b1196148e7f6.webp",
+  "card_image": "2026/12/day-9-loch-lomond-6b11833f1800c-1.webp",
+  "card": {
+   "perks": [
+    "Local Scottish Guides",
+    "5 Star Rated on Google",
+    "Guaranteed Departures",
+    "Expertly Designed Itineraries"
+   ]
+  },
+  "itinerary": [
+   {
+    "title": "Day 1 Welcome to Dublin",
+    "body": "Arrive in Dublin, Ireland\u2019s vibrant capital, where your Celtic adventure begins.\n\nMeet your tour director and fellow travellers before enjoying a panoramic introduction to the city, discovering some of Dublin\u2019s best-known landmarks, elegant Georgian streets and historic neighbourhoods.\n\nThis evening, enjoy a welcome dinner followed by the Celtic Steps traditional Irish music and dance show, a memorable introduction to Ireland\u2019s rich cultural heritage.\n\nOvernight: Dublin",
+    "images": [
+     "2026/12/day-1-dublin-6b1183386a58d-2.webp"
+    ]
+   },
+   {
+    "title": "Day 2 Dublin's Historic Highlights",
+    "body": "After breakfast, explore two of Dublin\u2019s most celebrated attractions.\n\nBegin at EPIC The Irish Emigration Museum, an interactive museum exploring the remarkable stories of Irish emigrants and their influence around the world. Continue to the world-famous Guinness Storehouse to learn about Ireland\u2019s iconic stout.\n\nThe afternoon is yours to explore Dublin independently. Browse Grafton Street, discover traditional pubs, visit museums or simply soak up the city\u2019s atmosphere.\n\nOvernight: Dublin",
+    "images": [
+     "2026/12/day-2-guiness-6b11833a0a053.webp"
+    ]
+   },
+   {
+    "title": "Day 3 Dublin to Killarney via the Rock of Cashel",
+    "body": "Leave Dublin behind and travel south through the Irish countryside towards County Tipperary.\n\nStop at the magnificent Rock of Cashel for a guided visit to this remarkable collection of medieval buildings, dramatically positioned above the surrounding landscape.\n\nContinue to County Kerry and the charming town of Killarney, renowned for its lakes, mountains and traditional Irish hospitality. Enjoy the evening at leisure in Killarney\u2019s restaurants and lively pubs.\n\nOvernight: Killarney",
+    "images": [
+     "2026/12/day-3-rock-of-cashel-6b11833ab045a.webp"
+    ]
+   },
+   {
+    "title": "Day 4 The Magnificent Ring of Kerry",
+    "body": "Today, experience one of Ireland\u2019s most celebrated scenic drives: the spectacular Ring of Kerry.\n\nTravel through picturesque villages, dramatic mountain scenery and breathtaking stretches of Atlantic coastline on the Iveragh Peninsula, with opportunities for scenic stops, photographs and exploring traditional Kerry villages. Your tour director will bring the region\u2019s history, folklore and culture to life along the way.\n\nBack in Killarney, enjoy the Killarney Jaunting Car experience, a traditional horse-drawn ride, with the rest of the evening free to enjoy at your own pace.\n\nOvernight: Killarney",
+    "images": [
+     "2026/12/day-4-iveragh-peninsula-6b11833ae7be7-1.webp"
+    ]
+   },
+   {
+    "title": "Day 5 Cliffs of Moher, the Burren & Galway",
+    "body": "Travel north to County Clare to visit the world-famous Cliffs of Moher, rising dramatically above the Atlantic Ocean.\n\nContinue through the Burren, a unique limestone landscape celebrated for its unusual geology, ancient monuments and distinctive flora.\n\nTravel on to Galway, Ireland\u2019s cultural capital, for a guided walking tour of its colourful streets and medieval history. The evening is free to enjoy Galway\u2019s restaurants, traditional music and welcoming pubs.\n\nOvernight: Galway",
+    "images": [
+     "2026/12/day-5-cliffs-of-moher-6b11833c28e45.webp"
+    ]
+   },
+   {
+    "title": "Day 6 Killary Fjord & Kylemore Abbey",
+    "body": "This morning, travel through the wild landscapes of Connemara to Killary Harbour, Ireland\u2019s only fjord, and enjoy a scenic Killary Fjord Cruise.\n\nAfterwards, visit Kylemore Abbey, one of Ireland\u2019s most photographed landmarks, and explore the historic abbey and its beautifully restored Victorian Walled Garden.\n\nReturn to Galway via the magnificent Inagh Valley, with its rugged mountains, tranquil lakes and vast open landscapes, for another evening at leisure.\n\nOvernight: Galway",
+    "images": [
+     "2026/12/day-6-kylemore-abbey-6b11833d0ba3d.webp"
+    ]
+   },
+   {
+    "title": "Day 7 Athlone, Newgrange & Dundalk",
+    "body": "Travel east to the historic town of Athlone on the River Shannon and visit Sean\u2019s Bar, widely regarded as Ireland\u2019s oldest pub, for an Irish coffee and stories of its remarkable history.\n\nContinue to the Boyne Valley for a guided visit to Br\u00fa na B\u00f3inne, home to the prehistoric monument of Newgrange. Dating back more than 5,000 years, this UNESCO World Heritage Site predates both Stonehenge and the Egyptian pyramids.\n\nAfterwards, travel north to Dundalk, where your evening meal is included.\n\nOvernight: Dundalk",
+    "images": [
+     "2026/12/day-7-newgrange-6b11833dc4fdd.webp"
+    ]
+   },
+   {
+    "title": "Day 8 Across the Irish Sea to Scotland",
+    "body": "Bid farewell to Ireland and travel north to Belfast, where you will board the Stena Line ferry to Cairnryan, crossing the Irish Sea in approximately two hours and fifteen minutes.\n\nIn Scotland, continue through the scenic southwest countryside to Glasgow, Scotland\u2019s largest city. Settle into your hotel, with the evening free to enjoy the city\u2019s restaurants, historic architecture and lively atmosphere.\n\nOvernight: Glasgow",
+    "images": [
+     "2026/12/day-8-glasgow-6b11833e93808.webp"
+    ]
+   },
+   {
+    "title": "Day 9 Loch Lomond, Glencoe & the Highlands",
+    "body": "Head into the breathtaking Scottish Highlands, stopping first at the picturesque village of Luss on the shores of Loch Lomond.\n\nContinue north across Rannoch Moor to the magnificent valley of Glencoe, famous for its towering mountains, extraordinary scenery and turbulent history.\n\nTravel on through Fort William and follow the Great Glen to Inverness, the Highland capital, for a two-night stay.\n\nOvernight: Inverness",
+    "images": [
+     "2026/12/day-9-glencoe-6b11833f2d552.webp"
+    ]
+   },
+   {
+    "title": "Day 10 Loch Ness Cruise & Urquhart Castle",
+    "body": "Discover legendary Loch Ness with a scenic cruise across its mysterious waters, surrounded by dramatic Highland scenery.\n\nYour experience includes admission to historic Urquhart Castle, spectacularly positioned overlooking the loch. Explore the castle ruins and centuries of Scottish history while enjoying some of the finest views across Loch Ness.\n\nReturn to Inverness, with the rest of the afternoon and evening free to explore independently.\n\nOvernight: Inverness",
+    "images": [
+     "2026/12/day-10-urquhart-castle-6b11833fba3ab.webp"
+    ]
+   },
+   {
+    "title": "Day 11 Culloden & Blair Athol Distillery",
+    "body": "Visit Culloden Battlefield, site of the final battle of the Jacobite Rising in 1746. Explore the visitor centre and battlefield to understand this defining moment in Scottish history.\n\nContinue south through the Perthshire countryside to Pitlochry for a guided tour and whisky tasting at the historic Blair Athol Distillery.\n\nTravel on to Edinburgh, Scotland\u2019s magnificent capital, for the final two nights of your journey.\n\nOvernight: Edinburgh",
+    "images": [
+     "2026/12/day-11-pitlochry-6b118340c3b1a.webp"
+    ]
+   },
+   {
+    "title": "Day 12 Edinburgh Castle & the Royal Mile",
+    "body": "Visit magnificent Edinburgh Castle, dramatically perched on Castle Rock, and discover its fascinating royal and military history.\n\nContinue with a guided walking tour along the famous Royal Mile, the historic heart of the Old Town. The afternoon is free to explore the shops, caf\u00e9s and streets of the Old Town or the elegant New Town.\n\nThis evening, gather for a special farewell dinner, celebrating the experiences and friendships made throughout your journey.\n\nOvernight: Edinburgh",
+    "images": [
+     "2026/12/day-12-edinburgh-castle-6b11834133ac9.webp"
+    ]
+   },
+   {
+    "title": "Day 13 Farewell to Scotland",
+    "body": "Enjoy a final breakfast at your hotel before departing Edinburgh for your onward journey, taking wonderful memories of Ireland and Scotland with you.\n\nTour ends in Edinburgh.\n\nSl\u00e1n go f\u00f3ill, until next time\u2026",
+    "images": [
+     "2026/12/day-13-edinburgh-6b118341ec363.webp"
+    ]
+   }
+  ]
  }
 ]

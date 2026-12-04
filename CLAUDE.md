@@ -43,7 +43,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | `app/Admin` | `ContentTypes` (simple admin lists), `SectionData`, `Ordering`, `DashboardStats` (dashboard numbers) |
 | `routes/admin.php`, `resources/views/admin`, `resources/js/admin` | The admin (own CSS and JS) |
 | `app/Support` | `Site` settings (`site('phone')`), `Consent`, `Attribution`, `CookieChoice`, `PhoneNumber`, `HtmlSanitizer`, `Icons` |
-| `database/seeders` | Starting content; `pages/` (one definition per page), `data/packages.json` (30 packages), `data/content/` (article and legal text), `media/` (source images) |
+| `database/seeders` | Starting content; `pages/` (one definition per page), `data/packages.json` (31 packages; a row with `"draft": true` is created unpublished), `data/content/` (article and legal text), `media/` (source images) |
 | `resources/views/components` | Reusable Blade components |
 | `resources/views/sections` | One partial per page section type |
 | `resources/views/pages` | `show` (designed and text pages), `article`, `packages`, `package` |

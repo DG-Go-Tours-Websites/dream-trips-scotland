@@ -451,6 +451,24 @@ All present.
 - Day 13 TROSSACHS NATIONAL PARK TO EDINBURGH: ok `2025/05/loch-lomond`, ok `2025/05/doune-castle`
 - Day 14 DEPARTURE FROM SCOTLAND: ok `2025/05/edinburgh-museum`, ok `2025/05/edinburgh-2`
 
+## The Emerald & Highland Experience (`/package/the-emerald-highland-experience`)
+
+All present (owner supplied, 4 December 2026).
+
+- Day 1 Welcome to Dublin: ok `2026/12/day-1-dublin-6b1183386a58d-2`
+- Day 2 Dublin's Historic Highlights: ok `2026/12/day-2-guiness-6b11833a0a053`
+- Day 3 Dublin to Killarney via the Rock of Cashel: ok `2026/12/day-3-rock-of-cashel-6b11833ab045a`
+- Day 4 The Magnificent Ring of Kerry: ok `2026/12/day-4-iveragh-peninsula-6b11833ae7be7-1`
+- Day 5 Cliffs of Moher, the Burren & Galway: ok `2026/12/day-5-cliffs-of-moher-6b11833c28e45`
+- Day 6 Killary Fjord & Kylemore Abbey: ok `2026/12/day-6-kylemore-abbey-6b11833d0ba3d`
+- Day 7 Athlone, Newgrange & Dundalk: ok `2026/12/day-7-newgrange-6b11833dc4fdd`
+- Day 8 Across the Irish Sea to Scotland: ok `2026/12/day-8-glasgow-6b11833e93808`
+- Day 9 Loch Lomond, Glencoe & the Highlands: ok `2026/12/day-9-glencoe-6b11833f2d552`
+- Day 10 Loch Ness Cruise & Urquhart Castle: ok `2026/12/day-10-urquhart-castle-6b11833fba3ab`
+- Day 11 Culloden & Blair Athol Distillery: ok `2026/12/day-11-pitlochry-6b118340c3b1a`
+- Day 12 Edinburgh Castle & the Royal Mile: ok `2026/12/day-12-edinburgh-castle-6b11834133ac9`
+- Day 13 Farewell to Scotland: ok `2026/12/day-13-edinburgh-6b118341ec363`
+
 ## Timeless Scotland: Castles, Lochs & Highland Legends (`/package/timeless-scotland-castles-lochs-highland-legends`)
 
 All present.
