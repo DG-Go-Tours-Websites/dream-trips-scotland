@@ -37,6 +37,7 @@
                         <td><x-admin::move :action="route('admin.packages.move', $package)" :label="$package->title" /></td>
                         <td>
                             <div class="flex justify-end gap-2">
+                                <a class="btn btn-small btn-primary" href="{{ route('admin.packages.edit', $package) }}" aria-label="Edit {{ $package->title }}">Edit</a>
                                 <a class="btn btn-small" href="{{ route('packages.show', $package) }}" target="_blank" rel="noopener">View</a>
                                 <form method="post" action="{{ route('admin.packages.duplicate', $package) }}">@csrf<button class="btn btn-small" type="submit">Duplicate</button></form>
                                 <form method="post" action="{{ route('admin.packages.destroy', $package) }}">

@@ -57,7 +57,7 @@ class GhlController extends Controller
         Setting::updateOrCreate(['key' => 'ghl_enabled'], ['value' => ($data['ghl_enabled'] ?? false) ? '1' : '0']);
 
         if ($forget) {
-            Setting::where('key', 'ghl_api_token')->delete();
+            Setting::destroy('ghl_api_token');
         } elseif ($token) {
             Setting::updateOrCreate(['key' => 'ghl_api_token'], ['value' => Crypt::encryptString($token)]);
         }

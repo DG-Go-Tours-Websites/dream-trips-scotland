@@ -50,7 +50,7 @@ class RecaptchaController extends Controller
         Setting::updateOrCreate(['key' => 'recaptcha_enabled'], ['value' => ($data['recaptcha_enabled'] ?? false) ? '1' : '0']);
 
         if ($forget) {
-            Setting::where('key', 'recaptcha_secret_key')->delete();
+            Setting::destroy('recaptcha_secret_key');
         } elseif ($secret) {
             Setting::updateOrCreate(['key' => 'recaptcha_secret_key'], ['value' => Crypt::encryptString($secret)]);
         }

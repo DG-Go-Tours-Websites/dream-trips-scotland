@@ -19,6 +19,7 @@
         ['GHL Integration', route('admin.ghl.edit'), request()->routeIs('admin.ghl.*')],
         ['Google Sheets', route('admin.sheets.edit'), request()->routeIs('admin.sheets.*')],
         ['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')],
+        ['History', route('admin.history'), request()->routeIs('admin.history')],
     );
 @endphp
 <!DOCTYPE html>

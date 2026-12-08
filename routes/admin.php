@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\GhlController;
+use App\Http\Controllers\Admin\HistoryController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PageController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Admin\RecaptchaController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SheetsController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Middleware\RecordAdminActivity;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -25,9 +27,12 @@ Route::middleware('guest')->group(function () {
     Route::post('login', [AuthController::class, 'store'])->name('login.store');
 });
 
-Route::middleware(['auth', 'auth.session'])->group(function () {
+// Every change made in here is written to the History tab automatically.
+Route::middleware(['auth', 'auth.session', RecordAdminActivity::class])->group(function () {
     Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', DashboardController::class)->name('dashboard');
+    // Read-only: there are no routes to change or remove entries.
+    Route::get('history', HistoryController::class)->name('history');
 
     Route::controller(EnquiryController::class)->prefix('enquiries')->name('enquiries.')->group(function () {
         Route::get('/', 'index')->name('index');

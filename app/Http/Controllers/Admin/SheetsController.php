@@ -47,7 +47,7 @@ class SheetsController extends Controller
         ], ['sheets_url' => 'web app address', 'sheets_secret' => 'secret key']);
 
         if ($request->boolean('forget_url')) {
-            Setting::where('key', 'sheets_url')->delete();
+            Setting::destroy('sheets_url');
         } elseif (! empty($data['sheets_url'])) {
             Setting::updateOrCreate(['key' => 'sheets_url'], ['value' => Crypt::encryptString($data['sheets_url'])]);
         }

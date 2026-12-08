@@ -12,7 +12,7 @@
         @if ($editing)<a class="btn" href="{{ route('packages.show', $package) }}" target="_blank" rel="noopener">View page</a>@endif
     </x-slot:actions>
 
-    <form method="post" action="{{ $editing ? route('admin.packages.update', $package) : route('admin.packages.store') }}" class="space-y-4">
+    <form method="post" action="{{ $editing ? route('admin.packages.update', $package) : route('admin.packages.store') }}" class="space-y-4" data-unsaved-warning>
         @csrf
         @if ($editing) @method('PUT') @endif
 
@@ -141,7 +141,9 @@
 
         <input type="hidden" name="form_complete" value="1">
         <div class="sticky bottom-0 flex gap-2 border-t border-slate-200 bg-[#f3f5f7] py-3">
-            <button class="btn btn-primary" type="submit">Save package</button>
+            <button class="btn btn-primary" type="submit">{{ $editing ? 'Save changes' : 'Save package' }}</button>
+            {{-- Leaves without saving; asks first when something was changed. --}}
+            <a class="btn" href="{{ route('admin.packages.index') }}" data-discard>Cancel</a>
         </div>
     </form>
 </x-admin::layout>

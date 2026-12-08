@@ -60,7 +60,9 @@ class PackageController extends Controller
     {
         $this->save($request, $package);
 
-        return redirect()->route('admin.packages.edit', $package)->with('status', 'Saved.');
+        return redirect()->route('admin.packages.edit', $package)->with('status', $package->is_published
+            ? "“{$package->title}” saved. The changes are live on the website."
+            : "“{$package->title}” saved. It is not published, so the website does not show it yet.");
     }
 
     /** A hidden copy, ready to be changed. */
@@ -156,14 +158,14 @@ class PackageController extends Controller
             }
             $package->forceFill($data)->save();
 
-            $package->images()->delete();
+            $package->images()->get()->each->delete();
             foreach (array_values($request->validated('gallery') ?? []) as $order => $row) {
                 $package->images()->create(['media_id' => $row['media_id'], 'sort_order' => $order + 1]);
                 // The description belongs to the image itself.
-                Media::whereKey($row['media_id'])->update(['alt' => $row['alt']]);
+                Media::find($row['media_id'])?->update(['alt' => $row['alt']]);
             }
 
-            $package->itineraryDays()->delete();
+            $package->itineraryDays()->get()->each->delete();
             foreach (array_values($request->validated('itinerary') ?? []) as $order => $row) {
                 $package->itineraryDays()->create([
                     'title' => $row['title'],
@@ -173,7 +175,7 @@ class PackageController extends Controller
                 ]);
             }
 
-            $package->faqs()->delete();
+            $package->faqs()->get()->each->delete();
             foreach (array_values($request->validated('faqs') ?? []) as $order => $row) {
                 $package->faqs()->create($row + ['sort_order' => $order + 1]);
             }

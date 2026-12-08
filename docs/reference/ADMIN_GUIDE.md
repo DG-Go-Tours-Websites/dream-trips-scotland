@@ -32,13 +32,14 @@ Times are shown in UTC.
 ## Packages
 
 - **Add package**, or **Duplicate** an existing one and change it. A copy starts hidden.
+- **Edit** (or the package name) opens every part of a package: wording, prices, lists, images, itinerary days and their photos, questions, search settings and display options. **Save changes** updates that same package, and the website shows the change at once. **Cancel** leaves without saving (it asks first if you changed anything). If something is wrong, nothing is saved and the problems are listed at the top. **View** opens the public page.
 - **Published** controls whether visitors can see it. **Home page** controls whether it appears on the home page.
 - The **arrows** change the order within a tour type.
 - Each package page ends with **You Might Also Like**: up to six other published packages of the same tour type (a package with no tour type shows none). Its heading is in Pages > Package page wording > Related.
 - **Prices:** whole dollars. "Earlier price" is crossed out; only enter a price you really charged.
 - **Countdown line:** choose a style and an end date and time. It disappears by itself after that time.
 - **Lists** (highlights, overnights, included, not included, card ticks): one item per line.
-- **Gallery, itinerary, questions:** use Add, the arrows and Remove, then **Save package**. Every photo needs a description.
+- **Gallery, itinerary, questions:** use Add, the arrows and Remove, then **Save changes** (**Save package** for a new one). Every photo needs a description.
 
 ## Pages
 
@@ -125,3 +126,12 @@ The **reCAPTCHA** tab holds the "I'm not a robot" check for every form (quiz, qu
 ## Admin users
 
 Add people with a password of at least 12 characters and give it to them privately. You cannot delete yourself or the last account.
+
+## History
+
+Every change made in the admin is listed here, newest first: when (UTC), who, what they did (Created, Updated, Duplicated, Deleted) and which item. For an update, press **changes** to see each field with its value before and after. Edits to a package's itinerary days, gallery and questions, a page's sections, a survey question's answers or an enquiry's notes are shown under the package, page, question or enquiry they belong to. Settings saved together are one entry.
+
+- **Filter** by user, action, item type and dates, or **search** item names, fields and values.
+- Entries are added automatically and cannot be edited or removed.
+- Passwords, tokens, secret keys and the Google Sheet address are never stored: they show as "(hidden)".
+- Only changes made in the admin are recorded, not enquiries sent from the website or anything changed directly on the server.

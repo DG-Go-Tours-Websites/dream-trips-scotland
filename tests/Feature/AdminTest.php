@@ -173,6 +173,54 @@ class AdminTest extends TestCase
         $this->assertModelMissing($copy);
     }
 
+    public function test_the_edit_button_opens_a_filled_form_and_saving_changes_the_same_package(): void
+    {
+        $this->actingAs($this->admin);
+        $photo = Media::create(['alt' => 'Loch', 'width' => 10, 'height' => 10]);
+        $package = Package::create([
+            'title' => 'Loch Tour', 'slug' => 'loch-tour', 'price' => 1500, 'regular_price' => 1800, 'currency' => 'USD',
+            'review_noun' => 'Reviews', 'is_published' => true, 'inclusions' => ['Hotels'], 'exclusions' => ['Flights'],
+            'hero_media_id' => $photo->id,
+        ]);
+        $package->itineraryDays()->create(['title' => 'Day 1 Arrive', 'body' => 'Meet the guide', 'media_ids' => [$photo->id], 'sort_order' => 1]);
+
+        // The list has an Edit button beside View, Duplicate and Delete.
+        $this->get('/admin/packages')->assertOk()
+            ->assertSee('href="'.route('admin.packages.edit', $package).'"', false)
+            ->assertSeeInOrder(['>Edit<', '>View<', '>Duplicate<', '>Delete<'], false);
+
+        // The form is filled with what is saved, and has Cancel.
+        $this->get(route('admin.packages.edit', $package))->assertOk()
+            ->assertSee('value="Loch Tour"', false)->assertSee('value="1800"', false)
+            ->assertSee('Hotels')->assertSee('Flights')->assertSee('Day 1 Arrive')->assertSee('Meet the guide')
+            ->assertSee('data-discard>Cancel</a>', false);
+
+        $form = [
+            'title' => 'Loch Tour Updated', 'slug' => 'loch-tour', 'currency' => 'USD', 'review_noun' => 'Reviews',
+            'price' => 1400, 'regular_price' => 1800, 'inclusions' => "Hotels\nBreakfast", 'exclusions' => 'Flights',
+            'hero_media_id' => $photo->id, 'is_published' => '1', 'is_featured' => '0', 'noindex' => '0',
+            'itinerary' => [['title' => 'Day 1 Arrive in Edinburgh', 'body' => 'New text', 'media_ids' => [$photo->id]]],
+            'form_complete' => '1',
+        ];
+
+        // A bad value is refused and nothing changes.
+        $this->from(route('admin.packages.edit', $package))->put(route('admin.packages.update', $package), ['title' => ''] + $form)
+            ->assertRedirect(route('admin.packages.edit', $package))->assertSessionHasErrors('title');
+        $this->assertSame('Loch Tour', $package->fresh()->title);
+
+        $this->put(route('admin.packages.update', $package), $form)
+            ->assertRedirect(route('admin.packages.edit', $package))
+            ->assertSessionHas('status', '“Loch Tour Updated” saved. The changes are live on the website.');
+
+        $this->assertSame(1, Package::count());
+        $package->refresh();
+        $this->assertSame(['Hotels', 'Breakfast'], $package->inclusions);
+        $this->assertSame(1400, $package->price);
+        $this->assertSame('New text', $package->itineraryDays()->sole()->body);
+        $this->get('/admin/packages')->assertSee('Loch Tour Updated');
+        $this->get('/package/loch-tour')->assertOk()->assertSee('Loch Tour Updated')->assertSee('Day 1 Arrive in Edinburgh');
+    }
+
     public function test_content_lists_can_be_edited_and_reordered(): void
     {
         $this->actingAs($this->admin);

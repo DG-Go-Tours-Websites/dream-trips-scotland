@@ -5,11 +5,13 @@ namespace App\Providers;
 use App\Models\Media;
 use App\Models\Package;
 use App\Services\PageSections;
+use App\Support\Audit\ActivityRecorder;
 use App\Support\Site;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -20,12 +22,18 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(Site::class);
+        $this->app->singleton(ActivityRecorder::class);
     }
 
     public function boot(): void
     {
         // Fail loudly during development on lazy loading (N+1 queries).
         Model::preventLazyLoading(! $this->app->isProduction());
+
+        // Admin History: every model change made in a signed-in admin request (see RecordAdminActivity).
+        foreach (['created', 'updated', 'deleted'] as $action) {
+            Event::listen("eloquent.{$action}: *", fn (string $event, array $models) => app(ActivityRecorder::class)->record($action, $models[0]));
+        }
 
         // Hosting that terminates HTTPS in front of PHP must still produce https:// links.
         if (str_starts_with((string) config('app.url'), 'https://')) {
