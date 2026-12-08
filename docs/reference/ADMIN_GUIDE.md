@@ -19,12 +19,13 @@ Choose **7, 30 or 90 days** at the top right (30 is the default). Everything exc
 
 ## Enquiries
 
-- **Find:** search by name, email, phone or package; filter by status, source and date.
+- **Find:** search by name, email, phone or package; filter by status, source, form and date. **Reset** clears them.
 - **Open** one to see what was asked, the survey answers, the consent record, where the visitor came from and whether it reached GoHighLevel.
 - **Status:** New, Contacted, Quoted, Won, Lost. Change it as you work so "New" means "nobody has dealt with this".
 - **Notes:** add what happened. Notes show who wrote them.
 - **Send now / Send again:** retries GoHighLevel.
-- **Export CSV:** downloads the filtered list for Excel.
+- **Export CSV** (top right): downloads the list as it is filtered now, or everything when nothing is filtered.
+- **Export to CSV… (choose the dates and forms):** pick a date range (or none for everything), then press **Export CSV** beside a form to download only that form's enquiries, or beside **All forms**. The search, status and source filters already applied are kept. Each form's file is named after it and the date (for example `hero-quiz-form-enquiries-2026-12-08.csv`) and has only that form's columns; the survey file has one column per question. Every file has the received date and time and the status. Files are UTF-8 with a BOM, so accents, line breaks and other languages open correctly in Excel. The button shows "Preparing…" until the download starts.
 - **Delete:** removes the enquiry and its consent record for good. Only delete when required, such as at the person's request.
 
 Times are shown in UTC.

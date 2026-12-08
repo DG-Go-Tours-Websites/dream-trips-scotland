@@ -36,7 +36,7 @@ class Enquiry extends Model
         return trim("{$this->first_name} {$this->last_name}");
     }
 
-    /** The inbox filters: search, status, source, and a received date range. */
+    /** The inbox filters: search, status, source, form, and a received date range. */
     public function scopeFilter(Builder $query, array $filters): void
     {
         $query
@@ -47,6 +47,7 @@ class Enquiry extends Model
             })
             ->when($filters['status'] ?? null, fn (Builder $q, string $status) => $q->where('status', $status))
             ->when($filters['source'] ?? null, fn (Builder $q, string $source) => $q->where('source', $source))
+            ->when($filters['form'] ?? null, fn (Builder $q, string $form) => $q->where('form_name', $form))
             ->when($filters['from'] ?? null, fn (Builder $q, string $from) => $q->whereDate('created_at', '>=', $from))
             ->when($filters['to'] ?? null, fn (Builder $q, string $to) => $q->whereDate('created_at', '<=', $to));
     }

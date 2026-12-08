@@ -131,6 +131,71 @@ class AdminTest extends TestCase
         $this->assertDatabaseCount('enquiry_notes', 0);
     }
 
+    public function test_each_form_exports_its_own_csv_with_its_own_columns(): void
+    {
+        $this->actingAs($this->admin);
+        $this->enquiry(['form_name' => 'Hero quiz', 'first_name' => 'Zoë', 'created_at' => '2026-12-01 09:00:00', 'quiz_answers' => [
+            ['key' => 'season', 'question' => 'What time of year?', 'answer' => 'Summer, maybe autumn'],
+            ['key' => 'budget', 'question' => 'Have you a budget?', 'answer' => '£2k pp'],
+        ]]);
+        $this->enquiry(['form_name' => 'Contact page', 'first_name' => 'Seán', 'created_at' => '2026-12-02 09:00:00',
+            'special_request' => "Line one, with a comma\nLine \"two\" — 日本語"]);
+        $this->enquiry(['form_name' => 'Contact page', 'first_name' => 'Old', 'created_at' => '2025-01-01 09:00:00', 'status' => 'won']);
+        $today = now()->format('Y-m-d');
+
+        // The list has a form filter, and the export panel a button per form.
+        $this->get('/admin/enquiries?form=Hero+quiz')->assertSee('Zoë')->assertDontSee('Seán')
+            ->assertSee('Export to CSV…')->assertSee('name="form" value="Contact page"', false);
+
+        $response = $this->get('/admin/enquiries/export?form=Contact+page&token=abc123xyz9');
+        $response->assertOk()->assertHeader('content-type', 'text/csv; charset=UTF-8')
+            ->assertHeader('content-disposition', "attachment; filename=contact-page-form-enquiries-{$today}.csv")
+            ->assertCookie('export_token', 'abc123xyz9', false);
+        $csv = $response->streamedContent();
+        $this->assertStringStartsWith("\xEF\xBB\xBF", $csv);
+
+        $rows = $this->csvRows($csv);
+        $this->assertSame(['ID', 'Received (UTC)', 'Status', 'Form', 'First name', 'Last name', 'Email', 'Phone'], array_slice($rows[0], 0, 8));
+        $this->assertContains('Message / special request', $rows[0]);
+        $this->assertNotContains('What time of year?', $rows[0]); // survey questions only in the quiz file
+        $this->assertNotContains('Travel date', $rows[0]);        // no contact enquiry has one
+        $this->assertCount(3, $rows);                             // header and the two contact enquiries
+        $sean = collect($rows)->first(fn ($row) => ($row[4] ?? '') === 'Seán');
+        $sean = array_combine($rows[0], $sean);
+        $this->assertSame("Line one, with a comma\nLine \"two\" — 日本語", $sean['Message / special request']);
+        $this->assertSame('New', $sean['Status']);
+
+        // Dates and other filters narrow the file.
+        $this->assertCount(2, $this->csvRows($this->get('/admin/enquiries/export?form=Contact+page&from=2026-12-01&to=2026-12-31')->streamedContent()));
+        $this->assertCount(2, $this->csvRows($this->get('/admin/enquiries/export?form=Contact+page&status=won')->streamedContent()));
+
+        // The quiz file has a column per survey question.
+        $response = $this->get('/admin/enquiries/export?form=Hero+quiz')
+            ->assertHeader('content-disposition', "attachment; filename=hero-quiz-form-enquiries-{$today}.csv");
+        $quiz = $this->csvRows($response->streamedContent());
+        $row = array_combine($quiz[0], $quiz[1]);
+        $this->assertSame(['Summer, maybe autumn', '£2k pp', 'Zoë'], [$row['What time of year?'], $row['Have you a budget?'], $row['First name']]);
+        $this->assertNotContains('Message / special request', $quiz[0]);
+
+        // No form chosen: every enquiry, under the general name.
+        $response = $this->get('/admin/enquiries/export')->assertHeader('content-disposition', "attachment; filename=enquiries-{$today}.csv");
+        $this->assertCount(4, $this->csvRows($response->streamedContent()));
+    }
+
+    /** Parse a CSV download (quoted values may hold line breaks), without its BOM. */
+    private function csvRows(string $csv): array
+    {
+        $stream = fopen('php://memory', 'r+');
+        fwrite($stream, preg_replace('/^\xEF\xBB\xBF/', '', $csv));
+        rewind($stream);
+        $rows = [];
+        while (($row = fgetcsv($stream, escape: '')) !== false) {
+            $rows[] = $row;
+        }
+
+        return $rows;
+    }
+
     public function test_a_package_can_be_added_edited_and_duplicated(): void
     {
         $this->actingAs($this->admin);

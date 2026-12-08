@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [HideFromSearchEngines::class, SecurityHeaders::class, CaptureAttribution::class]);
-        $middleware->encryptCookies(except: [CookieChoice::COOKIE]); // written by the cookie banner
+        $middleware->encryptCookies(except: [CookieChoice::COOKIE, 'export_token']); // read by the cookie banner and the admin export button
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
