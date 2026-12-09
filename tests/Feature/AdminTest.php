@@ -38,7 +38,7 @@ class AdminTest extends TestCase
         $checked = 0;
         foreach (Route::getRoutes() as $route) {
             $name = (string) $route->getName();
-            if (! str_starts_with($name, 'admin.') || str_starts_with($name, 'admin.login')) {
+            if (! str_starts_with($name, 'admin.') || str_starts_with($name, 'admin.login') || in_array($name, ['admin.two-factor', 'admin.two-factor.verify', 'admin.passkey.options', 'admin.passkey.login'], true)) {
                 continue;
             }
             $address = '/'.preg_replace(['/\{type\}/', '/\{[a-z]+\}/'], ['faqs', '1'], $route->uri());
@@ -194,6 +194,17 @@ class AdminTest extends TestCase
         }
 
         return $rows;
+    }
+
+    public function test_the_sign_in_screen_shows_the_form_with_a_password_toggle_and_errors(): void
+    {
+        $this->get('/admin/login')->assertOk()
+            ->assertSee('Welcome back')->assertSee('data-login', false)->assertSee('id="toggle-password"', false)
+            ->assertSee('name="remember"', false);
+
+        $this->from('/admin/login')->post('/admin/login', ['email' => 'nobody@example.com', 'password' => 'wrong-password-123'])
+            ->assertRedirect('/admin/login')->assertSessionHasErrors('email');
+        $this->followingRedirects()->post('/admin/login', ['email' => 'nobody@example.com', 'password' => 'wrong-password-123'])->assertSee('role="alert"', false)->assertSee('nobody@example.com');
     }
 
     public function test_a_package_can_be_added_edited_and_duplicated(): void
@@ -405,14 +416,14 @@ class AdminTest extends TestCase
         $this->delete("/admin/users/{$this->admin->id}")->assertSessionHas('error');
         $this->post('/admin/users', ['name' => 'New', 'email' => 'new@example.com', 'password' => 'short', 'password_confirmation' => 'short'])
             ->assertSessionHasErrors('password');
-        $this->post('/admin/users', ['name' => 'New', 'email' => 'new@example.com', 'password' => 'a-long-password-1', 'password_confirmation' => 'a-long-password-1'])
+        $this->post('/admin/users', ['name' => 'New', 'email' => 'new@example.com', 'password' => 'A-long-password-1!', 'password_confirmation' => 'A-long-password-1!'])
             ->assertSessionHasNoErrors();
         $other = AdminUser::where('email', 'new@example.com')->sole();
-        $this->assertTrue(Hash::check('a-long-password-1', $other->password));
+        $this->assertTrue(Hash::check('A-long-password-1!', $other->password));
 
         // Editing without a password keeps the old one.
         $this->put("/admin/users/{$other->id}", ['name' => 'Renamed', 'email' => 'new@example.com'])->assertSessionHasNoErrors();
-        $this->assertTrue(Hash::check('a-long-password-1', $other->fresh()->password));
+        $this->assertTrue(Hash::check('A-long-password-1!', $other->fresh()->password));
 
         $this->delete("/admin/users/{$other->id}")->assertSessionHas('status');
         $this->assertModelMissing($other);

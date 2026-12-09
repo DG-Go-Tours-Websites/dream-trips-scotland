@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Admin\AuthController;
 use App\Models\Article;
 use App\Models\Page;
 use App\Services\PageSections;
+use App\Support\Security\LoginAddress;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,6 +23,11 @@ class PageController extends Controller
     /** Any single-segment address: a page, an article, or an old address that has moved. */
     public function show(Request $request, string $slug): View|RedirectResponse
     {
+        // The secret admin sign-in address (Security tab) looks like any other page to everyone else.
+        if (LoginAddress::matches($slug)) {
+            return app(AuthController::class)->create($request);
+        }
+
         if (! in_array($slug, Page::HIDDEN, true) && $page = $this->page($slug)) {
             return $this->render($page);
         }

@@ -24,10 +24,10 @@ use Throwable;
 class ActivityRecorder
 {
     /** Never worth showing. */
-    private const SKIP = ['id', 'created_at', 'updated_at', 'remember_token', 'last_login_at'];
+    private const SKIP = ['id', 'created_at', 'updated_at', 'remember_token', 'last_login_at', 'two_factor_last_step', 'two_factor_confirmed_at'];
 
     /** Field or setting names whose values are never stored. */
-    private const SECRET = '/password|secret|token|api_key|sheets_url/i';
+    private const SECRET = '/password|secret|token|api_key|sheets_url|recovery|credential/i';
 
     /** Owners that are shared libraries, not parents. */
     private const NOT_OWNERS = ['media', 'admin_users'];

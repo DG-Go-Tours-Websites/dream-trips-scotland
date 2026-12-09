@@ -4,11 +4,20 @@
 @source '../views/admin';
 @source '../js/admin';
 
+/* Only the sign-in heading uses it. */
+@font-face {
+    font-family: 'Marcellus';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2') format('woff2');
+}
+
 @theme {
     --color-navy: #012c49;
     --color-brand: #046cac;
     --color-brand-dark: #01406e;
     --color-danger: #b91c1c;
+    --font-display: 'Marcellus', Georgia, serif;
 }
 
 @layer base {

@@ -1,6 +1,7 @@
 @props(['title', 'heading' => null])
 @php
     $user = auth()->user();
+    $logo = site()->media('logo_media_id');
     $newCount = $user ? \App\Models\Enquiry::where('status', 'new')->count() : 0;
     $nav = [
         ['Dashboard', route('admin.dashboard'), request()->routeIs('admin.dashboard')],
@@ -19,6 +20,7 @@
         ['GHL Integration', route('admin.ghl.edit'), request()->routeIs('admin.ghl.*')],
         ['Google Sheets', route('admin.sheets.edit'), request()->routeIs('admin.sheets.*')],
         ['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')],
+        ['Security', route('admin.security.edit'), request()->routeIs('admin.security.*')],
         ['History', route('admin.history'), request()->routeIs('admin.history')],
     );
 @endphp
@@ -39,7 +41,13 @@
     <div class="lg:flex lg:min-h-screen">
         <aside class="bg-navy text-white lg:w-56 lg:shrink-0" x-data="{ menu: false }">
             <div class="flex items-center justify-between gap-3 p-4">
-                <p class="font-bold">{{ site('brand_name') }}</p>
+                <a href="{{ route('admin.dashboard') }}" class="block w-36" aria-label="{{ site('brand_name') }} dashboard">
+                    @if ($logo)
+                        <x-media :media="$logo" eager sizes="144px" alt="{{ site('brand_name') }}" class="h-auto w-full" />
+                    @else
+                        <span class="font-bold">{{ site('brand_name') }}</span>
+                    @endif
+                </a>
                 <button type="button" class="btn btn-small border-white/30 bg-transparent lg:hidden" @click="menu = !menu" :aria-expanded="menu">Menu</button>
             </div>
             <nav aria-label="Admin" class="px-2 pb-4 max-lg:hidden" :class="menu && '!block'">
@@ -57,6 +65,7 @@
                 </ul>
                 <div class="mt-4 border-t border-white/20 px-3 pt-4 text-sm">
                     <p class="break-words text-white/80">{{ $user->name }}</p>
+                    <a href="{{ route('admin.account') }}" @class(['mt-1 block underline', 'font-semibold' => request()->routeIs('admin.account*')])>My account</a>
                     <a href="/" class="mt-2 block underline" target="_blank" rel="noopener">View website</a>
                     <form method="post" action="{{ route('admin.logout') }}" class="mt-2">
                         @csrf

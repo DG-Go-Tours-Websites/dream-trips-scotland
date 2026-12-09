@@ -4,7 +4,24 @@ For staff. The admin is at **/admin** on the website (on your own PC: http://127
 
 ## Signing in
 
-Use your email and password. After five wrong tries you must wait a minute. Ask another admin to reset a forgotten password (**Admin users** > Edit).
+Use your email and password (or a passkey, if you added one). If your account has two-step sign-in, you are then asked for the 6 digit code from your authenticator app, or one of your recovery codes. After five wrong tries you must wait a minute. Ask another admin to reset a forgotten password (**Admin users** > Edit).
+
+If the owner has set a **secret sign-in address** (Security tab), use that address instead of /admin/login. /admin/login and the admin pages then show "not found" to anyone who is not signed in.
+
+## My account
+
+Open **My account** (left menu, under your name).
+
+- **Password:** change it. It must be 12+ characters with upper and lower case, a number and a symbol, must not be a known leaked password, and must not contain your name or email.
+- **Authenticator app:** press *Set up*, scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Authy), enter the 6 digit code, then save the 8 recovery codes shown. Each recovery code works once and they are never shown again.
+- **Passkeys:** sign in with a fingerprint, face, screen lock or security key. Needs https (works on localhost). Name each one and enter your password to add it.
+
+## Security
+
+- **Brute-force protection:** an address that fails to sign in too many times (default 10 in 15 minutes) is blocked (default 60 minutes) and the alert email is sent with the address, the number of tries and the accounts it tried. Addresses in *Never block these addresses* are exempt (add the office IP). Blocked addresses can be unblocked, and you can block one by hand. Alert emails need working mail settings.
+- **Shared threat network:** with a free key from abuseipdb.com, addresses that other websites have reported as attackers are refused at sign-in, and addresses blocked here can be reported to it (only the address and a fixed sentence are sent). If the service is down, sign-in carries on normally.
+- **Secret sign-in address:** write it down before saving. Locked out? On the server run `php artisan admin:reset-security` (add `--email=you@example.com` to also remove that person's authenticator app and passkeys).
+- **Everyone must use an authenticator app or a passkey:** people without one are sent to My account until they set it up. You must have one yourself first.
 
 ## Dashboard
 
@@ -126,7 +143,7 @@ The **reCAPTCHA** tab holds the "I'm not a robot" check for every form (quiz, qu
 
 ## Admin users
 
-Add people with a password of at least 12 characters and give it to them privately. You cannot delete yourself or the last account.
+Add people with a strong password (12+ characters, upper and lower case, a number and a symbol) and give it to them privately. **Reset 2-step** removes someone's authenticator app and passkeys if they lose their phone. You cannot delete yourself or the last account.
 
 ## History
 
@@ -134,5 +151,5 @@ Every change made in the admin is listed here, newest first: when (UTC), who, wh
 
 - **Filter** by user, action, item type and dates, or **search** item names, fields and values.
 - Entries are added automatically and cannot be edited or removed.
-- Passwords, tokens, secret keys and the Google Sheet address are never stored: they show as "(hidden)".
+- Passwords, two-step secrets and recovery codes, tokens, secret keys and the Google Sheet address are never stored: they show as "(hidden)".
 - Only changes made in the admin are recorded, not enquiries sent from the website or anything changed directly on the server.

@@ -82,7 +82,7 @@ class StoreEnquiryRequest extends FormRequest
         return [
             function (Validator $validator) {
                 if (! $validator->errors()->hasAny(['phone', 'country_code']) && ! $this->e164()) {
-                    $validator->errors()->add('phone', 'Enter a valid phone number, including the area code.');
+                    $validator->errors()->add('phone', 'Please use a correct phone number.');
                 }
             },
             // Checked last: a token can be verified only once, so do not spend it on an invalid form.

@@ -5,6 +5,7 @@
  * the "/admin" prefix and "admin." route names.
  */
 
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -16,19 +17,31 @@ use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\RecaptchaController;
+use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SheetsController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Middleware\EnforceStrongSignIn;
+use App\Http\Middleware\EnsureDefaultLoginAddress;
 use App\Http\Middleware\RecordAdminActivity;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('guest')->group(function () {
+// With a secret sign-in address set (Security tab) these two answer 404; the form is served at that address instead (routes/web.php).
+Route::middleware(['guest', EnsureDefaultLoginAddress::class])->group(function () {
     Route::get('login', [AuthController::class, 'create'])->name('login');
     Route::post('login', [AuthController::class, 'store'])->name('login.store');
 });
 
+// The steps after a correct password, and passkey sign-in. Each needs the earlier step, so they give nothing away.
+Route::middleware('guest')->controller(AuthController::class)->group(function () {
+    Route::get('two-factor', 'challenge')->name('two-factor');
+    Route::post('two-factor', 'verifyChallenge')->name('two-factor.verify');
+    Route::post('passkey/options', 'passkeyOptions')->name('passkey.options');
+    Route::post('passkey/login', 'passkeyLogin')->name('passkey.login');
+});
+
 // Every change made in here is written to the History tab automatically.
-Route::middleware(['auth', 'auth.session', RecordAdminActivity::class])->group(function () {
+Route::middleware(['auth', 'auth.session', EnforceStrongSignIn::class, RecordAdminActivity::class])->group(function () {
     Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', DashboardController::class)->name('dashboard');
     // Read-only: there are no routes to change or remove entries.
@@ -105,9 +118,32 @@ Route::middleware(['auth', 'auth.session', RecordAdminActivity::class])->group(f
         Route::post('check', 'check')->name('check');
     });
 
+    // The signed-in person's own password, two-step sign-in and passkeys.
+    Route::controller(AccountController::class)->prefix('account')->name('account')->group(function () {
+        Route::get('/', 'show');
+        Route::put('password', 'password')->name('.password');
+        Route::post('two-factor', 'startTwoFactor')->name('.two-factor.start');
+        Route::post('two-factor/confirm', 'confirmTwoFactor')->name('.two-factor.confirm');
+        Route::delete('two-factor/setup', 'cancelTwoFactorSetup')->name('.two-factor.cancel');
+        Route::delete('two-factor', 'disableTwoFactor')->name('.two-factor.disable');
+        Route::post('two-factor/recovery-codes', 'recoveryCodes')->name('.two-factor.codes');
+        Route::post('passkeys/options', 'passkeyOptions')->name('.passkeys.options');
+        Route::post('passkeys', 'storePasskey')->name('.passkeys.store');
+        Route::delete('passkeys/{passkey}', 'destroyPasskey')->name('.passkeys.destroy');
+    });
+
+    Route::controller(SecurityController::class)->prefix('security')->name('security.')->group(function () {
+        Route::get('/', 'edit')->name('edit');
+        Route::put('/', 'update')->name('update');
+        Route::post('threat-network/test', 'testThreatNetwork')->name('threat.test');
+        Route::post('block', 'block')->name('block');
+        Route::delete('block/{blockedIp}', 'unblock')->name('unblock');
+    });
+
     Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
 
+    Route::delete('users/{user}/sign-in-security', [UserController::class, 'resetSecurity'])->name('users.reset-security');
     Route::resource('users', UserController::class)->except('show');
 
     // Simple lists (articles, reviews, staff, ...) share one controller; see App\Admin\ContentTypes.

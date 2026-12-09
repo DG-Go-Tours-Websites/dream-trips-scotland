@@ -4,18 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AdminUser;
+use App\Support\Security\PasswordPolicy;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
     public function index(): View
     {
-        return view('admin.users.index', ['users' => AdminUser::orderBy('name')->get()]);
+        return view('admin.users.index', ['users' => AdminUser::with('passkeys')->orderBy('name')->get()]);
     }
 
     public function create(): View
@@ -62,13 +62,22 @@ class UserController extends Controller
             : back()->with('error', 'The last account cannot be deleted.');
     }
 
+    /** For someone who has lost their phone: switches off their authenticator app and removes their passkeys. They sign in with their password, then set a second step up again. */
+    public function resetSecurity(Request $request, AdminUser $user): RedirectResponse
+    {
+        $user->forceFill(['two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null])->save();
+        $user->passkeys->each->delete();
+
+        return back()->with('status', "Two-step sign-in and passkeys removed for {$user->email}.");
+    }
+
     private function validated(Request $request, AdminUser $user): array
     {
         return $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:190', Rule::unique('admin_users', 'email')->ignore($user->id)],
             // Required for a new account; blank keeps the current one when editing.
-            'password' => [$user->exists ? 'nullable' : 'required', 'confirmed', Password::min(12)],
+            'password' => [$user->exists ? 'nullable' : 'required', 'confirmed', ...PasswordPolicy::rules($request->input('email'), $request->input('name'))],
         ]);
     }
 }

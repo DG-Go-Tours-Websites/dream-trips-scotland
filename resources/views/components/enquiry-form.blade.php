@@ -73,15 +73,15 @@
             <input class="field" id="{{ $id('email') }}" type="email" name="email" value="{{ $value('email') }}" autocomplete="email" maxlength="190" {{ $hint('Email *') }} required {{ $invalid('email') }}>
         </x-form.field>
         <x-form.field label="Country code" :for="$id('country_code')" name="country_code" :show="$active" required :class="$span('', 'col-span-2')">
-            <select class="field" id="{{ $id('country_code') }}" name="country_code" autocomplete="country" required {{ $invalid('country_code') }}>
-                @foreach (config('site.country_codes') as $iso => [$label, $dial])
+            <select class="field" id="{{ $id('country_code') }}" name="country_code" autocomplete="country" required @change="countryChanged()" {{ $invalid('country_code') }}>
+                @foreach (config('site.country_codes') as $iso => [$label, $dial, $digits])
                     {{-- The pop-up's country box is narrow, so it shows the short form ("US +1"). --}}
-                    <option value="{{ $iso }}" @selected($value('country_code', 'US') === $iso)>{{ $modal ? $iso.' '.$dial : $label }}</option>
+                    <option value="{{ $iso }}" data-dial="{{ $dial }}" data-digits="{{ $digits }}" @selected($value('country_code', 'US') === $iso)>{{ $modal ? $iso.' '.$dial : $label }}</option>
                 @endforeach
             </select>
         </x-form.field>
         <x-form.field label="Phone" :for="$id('phone')" name="phone" :show="$active" required :class="$span('', 'col-span-4')">
-            <input class="field" id="{{ $id('phone') }}" type="tel" name="phone" value="{{ $value('phone') }}" autocomplete="tel-national" inputmode="tel" maxlength="30" {{ $hint('Phone *') }} required {{ $invalid('phone') }}>
+            <input class="field" id="{{ $id('phone') }}" type="tel" name="phone" value="{{ $value('phone') }}" autocomplete="tel-national" inputmode="numeric" maxlength="30" @input="phoneTyped()" @blur="phoneBlurred()" {{ $hint('Phone *') }} required {{ $invalid('phone') }}>
         </x-form.field>
 
         @if ($extended)

@@ -29,6 +29,8 @@ export default (siteKey, required = true) => ({
     captchaError: '',
 
     init() {
+        this.phoneTyped(true);
+
         const observer = new IntersectionObserver((entries) => {
             if (entries.some((entry) => entry.isIntersecting)) {
                 observer.disconnect();
@@ -58,6 +60,40 @@ export default (siteKey, required = true) => ({
             this.rendering = false;
             this.captchaError = 'The “I’m not a robot” check could not load. Check your connection and try again, or call or email us.';
         }
+    },
+
+    /** The chosen country's dialling code and how many digits follow it. */
+    phoneRule() {
+        const option = this.$root.querySelector('[name="country_code"]')?.selectedOptions[0];
+
+        return option ? { dial: option.dataset.dial, digits: Number(option.dataset.digits) } : null;
+    },
+
+    /** The phone box holds the dialling code (added for the visitor) then digits only, no more than the country allows. */
+    phoneTyped(initial = false) {
+        const input = this.$root.querySelector('[name="phone"]');
+        const rule = this.phoneRule();
+        if (!input || !rule) return;
+
+        const dial = rule.dial.replace(/\D/g, '');
+        let national = input.value.replace(/\D/g, '');
+        if (national.startsWith(dial)) national = national.slice(dial.length);
+        if (dial === '61') national = national.replace(/^0+/, ''); // Australian numbers are often written with a leading 0
+        national = national.slice(0, rule.digits);
+
+        input.value = `${rule.dial} ${national}`;
+        input.setCustomValidity(national.length === rule.digits ? '' : 'Please use a correct phone number.');
+        if (!initial) input.classList.remove('is-invalid');
+    },
+
+    countryChanged() {
+        this.phoneTyped();
+    },
+
+    /** Say so as soon as the visitor leaves a half-finished number. */
+    phoneBlurred() {
+        const input = this.$root.querySelector('[name="phone"]');
+        if (input && /\d/.test(input.value.replace(/^\+\d+/, '')) && !input.checkValidity()) input.reportValidity();
     },
 
     /** A click anywhere in a date box opens the calendar, not only on its icon. Browsers without showPicker() keep their default. */

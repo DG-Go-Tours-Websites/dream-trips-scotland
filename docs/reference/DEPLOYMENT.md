@@ -110,6 +110,7 @@ Upload the old site's uploads folder to `storage/app/import/uploads` inside the 
 ## Before going live
 
 - [ ] Live reCAPTCHA keys (reCAPTCHA tab), with "Use reCAPTCHA on my forms" ticked, a mail service, notification addresses.
+- [ ] Security tab: alert email, your office IP in the allowlist, optionally an AbuseIPDB key and a secret sign-in address; two-step set up for every admin. Check what address the server sees for visitors; if the host uses a proxy, set `TRUSTED_PROXIES` in `.env` (`*` or a comma list) so lockouts use the visitor's address, not the proxy's.
 - [ ] Google Tag Manager ID and a tested conversion.
 - [ ] Clear [CONTENT_TO_CONFIRM.md](CONTENT_TO_CONFIRM.md); legal review.
 - [ ] `APP_URL` set to the real domain and `SITE_NOINDEX=false`, then publish.

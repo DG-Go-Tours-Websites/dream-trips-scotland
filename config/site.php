@@ -14,12 +14,13 @@ return [
         'password' => env('ADMIN_SEED_PASSWORD'),
     ],
 
-    // Country codes offered next to the phone field (ISO code => [label, dialling code]).
+    // Country codes offered next to the phone field (ISO code => [label, dialling code, digits after the code]).
+    // App\Support\PhoneNumber holds the matching server-side rules.
     'country_codes' => [
-        'US' => ['United States +1', '+1'],
-        'CA' => ['Canada +1', '+1'],
-        'AU' => ['Australia +61', '+61'],
-        'VI' => ['U.S. Virgin Islands +1-340', '+1340'],
+        'US' => ['United States +1', '+1', 10],
+        'CA' => ['Canada +1', '+1', 10],
+        'AU' => ['Australia +61', '+61', 9],
+        'VI' => ['U.S. Virgin Islands +1-340', '+1340', 7],
     ],
 
     'second_quote_options' => ['Yes', 'No'],

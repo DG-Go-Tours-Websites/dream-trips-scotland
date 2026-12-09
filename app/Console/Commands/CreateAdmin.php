@@ -3,9 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Models\AdminUser;
+use App\Support\Security\PasswordPolicy;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rules\Password;
 
 /** Adds an admin account, or sets a new password for an existing one. */
 class CreateAdmin extends Command
@@ -17,11 +17,11 @@ class CreateAdmin extends Command
     public function handle(): int
     {
         $email = $this->argument('email');
-        $password = (string) $this->secret('Password (at least 12 characters)');
+        $password = (string) $this->secret('Password (12+ characters, mixed case, a number and a symbol)');
 
         $check = Validator::make(compact('email', 'password'), [
             'email' => ['required', 'email'],
-            'password' => ['required', Password::min(12)],
+            'password' => ['required', ...PasswordPolicy::rules($email, $this->option('name'))],
         ]);
 
         if ($check->fails()) {

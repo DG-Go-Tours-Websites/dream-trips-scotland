@@ -4,12 +4,14 @@ use App\Http\Middleware\CaptureAttribution;
 use App\Http\Middleware\HideFromSearchEngines;
 use App\Http\Middleware\SecurityHeaders;
 use App\Support\CookieChoice;
+use App\Support\Security\LoginAddress;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -21,7 +23,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [HideFromSearchEngines::class, SecurityHeaders::class, CaptureAttribution::class]);
         $middleware->encryptCookies(except: [CookieChoice::COOKIE, 'export_token']); // read by the cookie banner and the admin export button
-        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        // With a secret sign-in address, a visitor who opens /admin/... gets "not found", not a redirect that gives it away.
+        $middleware->redirectGuestsTo(fn () => LoginAddress::isCustom() ? throw new NotFoundHttpException : LoginAddress::url());
+        // Behind a host or CDN proxy the visitor's address (used by the sign-in lockout) is in X-Forwarded-For. Set TRUSTED_PROXIES to '*' or a comma list of proxy addresses.
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-/** Turns what a visitor typed into an E.164 number ("+18662176809"), or null if it cannot be one. */
+/** Turns what a visitor typed into an E.164 number ("+18662176809"), or null if it is not exactly the right length for the chosen country (the dialling code may be typed or left off). */
 class PhoneNumber
 {
     public static function toE164(string $input, string $country): ?string
@@ -13,11 +13,6 @@ class PhoneNumber
         }
 
         $digits = preg_replace('/\D/', '', $input);
-
-        // A number typed with "+" already carries its country code.
-        if (str_starts_with($input, '+')) {
-            return preg_match('/^[1-9]\d{7,14}$/', $digits) ? "+{$digits}" : null;
-        }
 
         return match ($country) {
             'US', 'CA' => preg_match('/^1?([2-9]\d{9})$/', $digits, $m) ? "+1{$m[1]}" : null,
