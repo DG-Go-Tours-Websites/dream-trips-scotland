@@ -31,7 +31,7 @@ class QuizController extends Controller
     {
         $data = $this->step($request, 'new');
         $base = Str::limit(Str::slug($data['question'], '_'), 40, '') ?: 'question';
-        for ($key = $base, $i = 2; QuizStep::where('key', $key)->exists(); $i++) {
+        for ($key = $base, $i = 2; QuizStep::withTrashed()->where('key', $key)->exists(); $i++) {
             $key = "{$base}_{$i}";
         }
         // New steps start hidden until they have options.
@@ -58,13 +58,13 @@ class QuizController extends Controller
     {
         $step->delete();
 
-        return redirect()->route('admin.quiz.index')->with('status', 'Question deleted.');
+        return redirect()->route('admin.quiz.index')->with('status', 'Question moved to Trash.');
     }
 
     public function storeOption(Request $request, QuizStep $step): RedirectResponse
     {
         $data = $this->option($request, "new{$step->id}");
-        for ($value = $data['label'], $i = 2; $step->options()->where('value', $value)->exists(); $i++) {
+        for ($value = $data['label'], $i = 2; $step->options()->withTrashed()->where('value', $value)->exists(); $i++) {
             $value = "{$data['label']} {$i}";
         }
         $step->options()->create($data + ['value' => $value, 'sort_order' => $step->options()->max('sort_order') + 1]);
@@ -90,11 +90,11 @@ class QuizController extends Controller
     {
         $option->delete();
 
-        return $this->back($option->quiz_step_id, 'Option deleted.');
+        return $this->back($option->quiz_step_id, 'Option moved to Trash.');
     }
 
     /** Each form on the page prefixes its fields, so errors and old input stay with it. */
-    private function step(Request $request, string $prefix): array
+    public function step(Request $request, string $prefix): array
     {
         return $request->validate([
             "{$prefix}.question" => ['required', 'string', 'max:200'],
@@ -102,7 +102,7 @@ class QuizController extends Controller
         ], [], ["{$prefix}.question" => 'question'])[$prefix];
     }
 
-    private function option(Request $request, string $prefix): array
+    public function option(Request $request, string $prefix): array
     {
         $data = $request->validate([
             "{$prefix}.label" => ['required', 'string', 'max:100'],

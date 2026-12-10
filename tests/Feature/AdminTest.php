@@ -246,7 +246,7 @@ class AdminTest extends TestCase
         $this->assertTrue($copy->fresh()->is_published);
 
         $this->delete("/admin/packages/{$copy->id}");
-        $this->assertModelMissing($copy);
+        $this->assertSoftDeleted($copy);
     }
 
     public function test_the_edit_button_opens_a_filled_form_and_saving_changes_the_same_package(): void
@@ -310,7 +310,7 @@ class AdminTest extends TestCase
 
         $this->put("/admin/content/testimonials/{$first->id}", ['context' => 'nowhere', 'name' => 'First', 'quote' => 'Good', 'rating' => 5])->assertSessionHasErrors('context');
         $this->delete("/admin/content/testimonials/{$first->id}");
-        $this->assertModelMissing($first);
+        $this->assertSoftDeleted($first);
 
         // An article cannot take the address of a page.
         Page::create(['slug' => 'about-us', 'title' => 'About']);
@@ -368,7 +368,7 @@ class AdminTest extends TestCase
         $this->assertSame(['how_many_dogs', 'Dogs?', true], [$step->fresh()->key, $step->fresh()->question, $step->fresh()->is_active]);
 
         $this->delete("/admin/survey/steps/{$step->id}");
-        $this->assertDatabaseCount('quiz_options', 0);
+        $this->assertSoftDeleted($step);
     }
 
     public function test_images_are_checked_resized_and_kept_while_used(): void
@@ -391,8 +391,9 @@ class AdminTest extends TestCase
 
         $package->delete();
         $this->delete("/admin/media/{$media->id}")->assertRedirect(route('admin.media.index'));
-        $this->assertModelMissing($media);
-        Storage::disk('public')->assertMissing("{$media->directory}/480.webp");
+        // In the Trash the files stay, so it can come back.
+        $this->assertSoftDeleted($media);
+        Storage::disk('public')->assertExists("{$media->directory}/480.webp");
     }
 
     public function test_settings_are_validated(): void

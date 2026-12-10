@@ -20,7 +20,9 @@ use App\Http\Controllers\Admin\RecaptchaController;
 use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SheetsController;
+use App\Http\Controllers\Admin\TrashController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Middleware\AdminsOnly;
 use App\Http\Middleware\EnforceStrongSignIn;
 use App\Http\Middleware\EnsureDefaultLoginAddress;
 use App\Http\Middleware\RecordAdminActivity;
@@ -44,8 +46,21 @@ Route::middleware('guest')->controller(AuthController::class)->group(function ()
 Route::middleware(['auth', 'auth.session', EnforceStrongSignIn::class, RecordAdminActivity::class])->group(function () {
     Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', DashboardController::class)->name('dashboard');
-    // Read-only: there are no routes to change or remove entries.
-    Route::get('history', HistoryController::class)->name('history');
+    // Entries are read-only: there are no routes to change or remove them. Restoring writes a new one.
+    Route::get('history', [HistoryController::class, 'index'])->name('history');
+    Route::middleware(AdminsOnly::class)->group(function () {
+        Route::get('history/{entry}/restore', [HistoryController::class, 'compare'])->name('history.compare');
+        Route::post('history/{entry}/restore', [HistoryController::class, 'restore'])->name('history.restore');
+    });
+
+    Route::controller(TrashController::class)->prefix('trash')->name('trash.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::middleware(AdminsOnly::class)->group(function () {
+            Route::post('passkey-options', 'passkeyOptions')->name('passkey');
+            Route::post('{type}/{id}', 'restore')->whereNumber('id')->name('restore');
+            Route::delete('{type}/{id}', 'destroy')->whereNumber('id')->name('destroy');
+        });
+    });
 
     Route::controller(EnquiryController::class)->prefix('enquiries')->name('enquiries.')->group(function () {
         Route::get('/', 'index')->name('index');
@@ -143,8 +158,11 @@ Route::middleware(['auth', 'auth.session', EnforceStrongSignIn::class, RecordAdm
     Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
 
-    Route::delete('users/{user}/sign-in-security', [UserController::class, 'resetSecurity'])->name('users.reset-security');
-    Route::resource('users', UserController::class)->except('show');
+    // Admins only, or an Editor could make themselves an Admin.
+    Route::middleware(AdminsOnly::class)->group(function () {
+        Route::delete('users/{user}/sign-in-security', [UserController::class, 'resetSecurity'])->name('users.reset-security');
+        Route::resource('users', UserController::class)->except('show');
+    });
 
     // Simple lists (articles, reviews, staff, ...) share one controller; see App\Admin\ContentTypes.
     Route::controller(ContentController::class)->prefix('content/{type}')->name('content.')->group(function () {

@@ -3,19 +3,24 @@
 namespace App\Support\Audit;
 
 use App\Models\ActivityLog;
+use App\Models\QuizOption;
+use App\Models\Setting;
+use App\Support\Versioning\Snapshot;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
-use Throwable;
 
 /**
  * The admin History log. Every Eloquent create, update and delete made during a signed-in admin
  * request is noted in memory (AppServiceProvider listens for them), then written as one insert
  * after the response is sent (RecordAdminActivity). Nothing needs adding for new models.
+ *
+ * For versioned content (App\Support\Versioning\Snapshot) a full copy is also kept from before the
+ * first write and after the last one, so an entry can be restored. It all happens in the same
+ * database transaction as the change (see RecordAdminActivity).
  *
  * Rows that belong to another row (a foreign key that deletes with its owner, such as itinerary
  * days, page sections or survey options) are shown as changes to that owner, so one save of a
@@ -24,10 +29,10 @@ use Throwable;
 class ActivityRecorder
 {
     /** Never worth showing. */
-    private const SKIP = ['id', 'created_at', 'updated_at', 'remember_token', 'last_login_at', 'two_factor_last_step', 'two_factor_confirmed_at'];
+    private const SKIP = ['id', 'created_at', 'updated_at', 'remember_token', 'last_login_at', 'two_factor_last_step', 'two_factor_confirmed_at', 'deleted_at'];
 
     /** Field or setting names whose values are never stored. */
-    private const SECRET = '/password|secret|token|api_key|sheets_url|recovery|credential/i';
+    public const SECRET = '/password|secret|token|api_key|sheets_url|recovery|credential|recaptcha_site_key|login_path/i';
 
     /** Owners that are shared libraries, not parents. */
     private const NOT_OWNERS = ['media', 'admin_users'];
@@ -48,6 +53,15 @@ class ActivityRecorder
 
     private ?array $models = null;
 
+    /** "class:id" => the item as it was before this request first wrote to it. */
+    private array $before = [];
+
+    /** Setting name => value before this request. */
+    private array $settings = [];
+
+    /** Set for restores and permanent deletes, which are named as such. */
+    private ?string $verb = null;
+
     public function start(?Authenticatable $user, ?string $route, ?string $method): void
     {
         $this->active = $user !== null;
@@ -55,12 +69,51 @@ class ActivityRecorder
         $this->route = $route;
         $this->method = $method;
         $this->events = [];
+        $this->before = [];
+        $this->settings = [];
+        $this->verb = null;
     }
 
     public function discard(): void
     {
         $this->active = false;
         $this->events = [];
+        $this->before = [];
+        $this->settings = [];
+        $this->verb = null;
+    }
+
+    /** Name this request's entries "restored" or "purged" instead of updated or deleted. */
+    public function as(string $verb): void
+    {
+        $this->verb = $verb;
+    }
+
+    /** Called before a row is written: keep a copy of what it, or the item it belongs to, looks like now. */
+    public function capture(Model $model): void
+    {
+        if (! $this->active || $model instanceof ActivityLog) {
+            return;
+        }
+
+        if ($model instanceof Setting) {
+            $name = (string) $model->getKey();
+            if (! array_key_exists($name, $this->settings)) {
+                $this->settings[$name] = $model->exists ? $model->getRawOriginal('value') : null;
+            }
+
+            return;
+        }
+
+        $owner = $this->owner($model);
+        [$class, $id] = $owner ? [$owner['class'], $owner['id']] : [get_class($model), $model->getKey()];
+
+        if ($id === null || ! in_array($class, Snapshot::VERSIONED, true) || array_key_exists("{$class}:{$id}", $this->before)) {
+            return;
+        }
+
+        $item = Snapshot::find($class, $id);
+        $this->before["{$class}:{$id}"] = $item ? Snapshot::take($item) : null;
     }
 
     /** Called for eloquent.created / updated / deleted while an admin request is being handled. */
@@ -79,6 +132,11 @@ class ActivityRecorder
                     $event['after'][$field] = $model->getAttributes()[$field] ?? null;
                 }
             }
+            // Coming out of the Trash changes only deleted_at, but must still be listed.
+            if ($this->verb === 'restored' && $model->wasChanged('deleted_at')) {
+                $event['before']['trash'] = 'In the Trash';
+                $event['after']['trash'] = 'Restored';
+            }
             if (! $event['after']) {
                 return;
             }
@@ -87,6 +145,7 @@ class ActivityRecorder
         $this->events[] = $event;
     }
 
+    /** Write the entries. Run inside the change's own transaction: if this fails, the change is undone. */
     public function flush(): void
     {
         if (! $this->active || ! $this->events) {
@@ -96,28 +155,82 @@ class ActivityRecorder
         }
 
         try {
-            $rows = array_map(fn (array $entry) => [
-                'admin_user_id' => $this->user?->getAuthIdentifier(),
-                'user_name' => $this->user->name ?? 'Unknown',
-                'user_email' => $this->user->email ?? null,
-                'action' => $entry['action'],
-                'subject_type' => $entry['type'],
-                'subject_id' => $entry['id'] !== null ? (string) $entry['id'] : null,
-                'subject_label' => Str::limit($entry['label'], 250),
-                'changes' => $entry['changes'] ? json_encode($entry['changes'], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) : null,
-                'route' => $this->route,
-                'created_at' => now(),
-            ], array_values(array_filter($this->entries(), fn ($entry) => $entry['action'] !== 'updated' || $entry['changes'])));
+            $rows = [];
+            foreach ($this->entries() as $key => $entry) {
+                [$model, $before, $after] = $this->states($key, $entry);
+
+                // The new name is only for content, not for anything else the same request touched.
+                $verb = $model !== null || str_starts_with($key, QuizOption::class) ? $this->verb : null;
+
+                if ($entry['action'] === 'updated' && $verb === null) {
+                    // Saved with nothing changed.
+                    // Settings leave secrets out of their copies, so only the list of changes can tell.
+                    if ($model !== null && $model !== Setting::class ? Snapshot::same($before, $after) : ! $entry['changes']) {
+                        continue;
+                    }
+                    $entry['changes'] = $entry['changes'] ?: [['Order', 'Previous order', 'New order']];
+                }
+
+                $action = $verb !== null && in_array($entry['action'], ['updated', 'deleted'], true) ? $verb : $entry['action'];
+
+                $rows[] = [
+                    'admin_user_id' => $this->user?->getAuthIdentifier(),
+                    'user_name' => $this->user->name ?? 'Unknown',
+                    'user_email' => $this->user->email ?? null,
+                    'user_role' => $this->user->role ?? null,
+                    'action' => $action,
+                    'subject_type' => $entry['type'],
+                    'subject_model' => $model,
+                    'subject_id' => $entry['id'] !== null ? (string) $entry['id'] : null,
+                    'subject_label' => Str::limit($entry['label'], 250),
+                    'changes' => $entry['changes'] ? $this->json($entry['changes']) : null,
+                    'before_state' => $before !== null ? $this->json($before) : null,
+                    'after_state' => $after !== null ? $this->json($after) : null,
+                    'route' => $this->route,
+                    'created_at' => now(),
+                ];
+            }
 
             if ($rows) {
                 ActivityLog::insert($rows);
             }
-        } catch (Throwable $e) {
-            // History must never break the admin.
-            Log::warning('History entry not saved: '.$e->getMessage());
         } finally {
             $this->discard();
         }
+    }
+
+    /** [model class, before, after] for an entry that can be restored; nulls otherwise. */
+    private function states(string $key, array $entry): array
+    {
+        if ($key === 'keyed:'.(new Setting)->getTable()) {
+            $before = $after = [];
+            foreach ($this->settings as $name => $old) {
+                $new = Setting::find($name)?->value;
+                // Secrets are never copied into History.
+                if (preg_match(self::SECRET, $name) || $this->encrypted($old) || $this->encrypted($new)) {
+                    continue;
+                }
+                $before[$name] = $old;
+                $after[$name] = $new;
+            }
+
+            return [Setting::class, ['attributes' => $before, 'relations' => []], ['attributes' => $after, 'relations' => []]];
+        }
+
+        $class = Str::before($key, ':');
+        if (! in_array($class, Snapshot::VERSIONED, true)) {
+            return [null, null, null];
+        }
+
+        $new = in_array($entry['action'], ['created', 'duplicated'], true);
+        $item = $entry['action'] === 'deleted' ? null : Snapshot::find($class, Str::after($key, ':'));
+
+        return [$class, $new ? null : ($this->before[$key] ?? null), $item ? Snapshot::take($item) : null];
+    }
+
+    private function json(array $value): string
+    {
+        return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
     }
 
     /** Turn the request's raw events into History entries. */
@@ -144,7 +257,8 @@ class ActivityRecorder
                 continue;
             }
 
-            if ($owner = $this->owner($model)) {
+            // Deleted for good, a survey option is listed as itself, not as a change to its question.
+            if ($this->verb !== 'purged' && $owner = $this->owner($model)) {
                 $children[] = $event + ['owner' => $owner];
 
                 continue;
@@ -188,7 +302,7 @@ class ActivityRecorder
                 continue;
             }
 
-            $ownerModel = $owner['class']::find($owner['id']);
+            $ownerModel = Snapshot::find($owner['class'], $owner['id']);
             if (! $ownerModel) {
                 continue;
             }
@@ -251,7 +365,7 @@ class ActivityRecorder
     private function change(array &$entry, string $field, mixed $old, mixed $new, ?string $name = null): void
     {
         if (preg_match(self::SECRET, $name ?? $field) || $this->encrypted($old) || $this->encrypted($new)) {
-            [$old, $new] = [filled($old) ? '(hidden)' : null, filled($new) ? '(hidden, new value)' : null];
+            [$old, $new] = [filled($old) ? '(value hidden)' : null, filled($new) ? 'changed (value hidden)' : null];
         }
         $entry['changes'][] = [$field, $this->text($old), $this->text($new)];
     }
@@ -343,7 +457,7 @@ class ActivityRecorder
     {
         $section = explode('.', (string) $this->route)[1] ?? 'settings';
 
-        return ['settings' => 'Site settings', 'recaptcha' => 'reCAPTCHA', 'ghl' => 'GHL Integration', 'sheets' => 'Google Sheets'][$section]
+        return ['settings' => 'Site settings', 'recaptcha' => 'reCAPTCHA', 'ghl' => 'GHL Integration', 'sheets' => 'Google Sheets', 'history' => 'Site settings'][$section]
             ?? Str::headline($section);
     }
 

@@ -86,7 +86,7 @@ class PackageRequest extends FormRequest
 
     public function messages(): array
     {
-        return ['form_complete.accepted' => 'The form was too large to be received in full, so nothing was saved.'];
+        return ['slug.unique' => 'That address is already used, possibly by a package in the Trash.', 'form_complete.accepted' => 'The form was too large to be received in full, so nothing was saved.'];
     }
 
     /** Columns of the packages table, ready to save. */

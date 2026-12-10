@@ -7,7 +7,11 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class AdminUser extends Authenticatable
 {
-    protected $fillable = ['name', 'email', 'password'];
+    public const ROLES = ['admin' => 'Admin', 'editor' => 'Editor'];
+
+    protected $fillable = ['name', 'email', 'password', 'role'];
+
+    protected $attributes = ['role' => 'admin'];
 
     protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
 
@@ -20,6 +24,12 @@ class AdminUser extends Authenticatable
             'two_factor_recovery_codes' => 'array',
             'two_factor_confirmed_at' => 'datetime',
         ];
+    }
+
+    /** Only Admins can restore, delete permanently and manage accounts. */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 
     public function passkeys(): HasMany

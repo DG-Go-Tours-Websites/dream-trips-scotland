@@ -74,7 +74,7 @@ class PackageController extends Controller
             $copy = $package->replicate();
             $copy->title = Str::limit($package->title, 240, '').' (copy)';
             $slug = Str::limit($package->slug, 130, '').'-copy';
-            for ($i = 2; Package::where('slug', $slug)->exists(); $i++) {
+            for ($i = 2; Package::withTrashed()->where('slug', $slug)->exists(); $i++) {
                 $slug = Str::limit($package->slug, 130, '')."-copy-{$i}";
             }
             $copy->forceFill(['slug' => $slug, 'is_published' => false, 'is_featured' => false])->save();
@@ -114,7 +114,7 @@ class PackageController extends Controller
     {
         $package->delete();
 
-        return redirect()->route('admin.packages.index')->with('status', 'Package deleted.');
+        return redirect()->route('admin.packages.index')->with('status', 'Package moved to Trash.');
     }
 
     private function form(Package $package): View
@@ -149,7 +149,7 @@ class PackageController extends Controller
         ]);
     }
 
-    private function save(PackageRequest $request, Package $package): Package
+    public function save(PackageRequest $request, Package $package): Package
     {
         return DB::transaction(function () use ($request, $package) {
             $data = $request->attributesToSave();

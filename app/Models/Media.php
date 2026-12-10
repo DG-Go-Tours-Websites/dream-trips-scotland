@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
 /** An image stored as responsive WebP files, or a placeholder waiting for the real file. */
 class Media extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'media';
 
     protected $guarded = [];

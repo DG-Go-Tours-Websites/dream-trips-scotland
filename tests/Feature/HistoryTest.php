@@ -135,7 +135,7 @@ class HistoryTest extends TestCase
         $this->assertSame(2, ActivityLog::count());
         $entry = ActivityLog::latest('id')->first();
         $this->assertSame('reCAPTCHA', $entry->subject_type);
-        $this->assertSame([null, '(hidden, new value)'], $this->changes($entry)['Recaptcha Secret Key']);
+        $this->assertSame([null, 'changed (value hidden)'], $this->changes($entry)['Recaptcha Secret Key']);
         $this->assertStringNotContainsString('verySecretValueForTesting01', json_encode(ActivityLog::all()));
         $this->assertNotNull(Setting::find('recaptcha_secret_key'));
     }
@@ -162,7 +162,8 @@ class HistoryTest extends TestCase
         $entry = ActivityLog::sole();
 
         $methods = collect(Route::getRoutes()->getRoutes())->filter(fn ($r) => str_contains($r->uri(), 'history'))->flatMap->methods()->unique()->values()->all();
-        $this->assertSame(['GET', 'HEAD'], $methods);
+        // The only POST restores a version, which adds an entry.
+        $this->assertSame(['GET', 'HEAD', 'POST'], $methods);
         $this->put('/admin/history')->assertStatus(405);
         $this->delete('/admin/history')->assertStatus(405);
 

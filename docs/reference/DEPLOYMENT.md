@@ -99,6 +99,16 @@ With `QUEUE_CONNECTION=sync` no setup is needed, but failures are not retried. F
 
 Do not switch to `database` without the cron job: nothing would be sent.
 
+## Emptying the Trash (cron job)
+
+Trash items older than 60 days are removed by a daily task. In hPanel add one cron job, every minute:
+
+```
+/opt/alt/php83/usr/bin/php /home/USER/apps/dream-trips-scotland/artisan schedule:run
+```
+
+Without it nothing is removed automatically. To run it by hand: `php artisan trash:purge`.
+
 ## GoHighLevel (GHL Integration tab)
 
 See [GHL_INTEGRATION.md](GHL_INTEGRATION.md).

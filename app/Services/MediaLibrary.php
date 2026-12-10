@@ -61,7 +61,7 @@ class MediaLibrary
             imagewebp($canvas, $disk->path("{$directory}/{$w}.webp"), self::QUALITY);
         }
 
-        $media ??= $source ? Media::firstOrNew(['source' => $source]) : new Media;
+        $media ??= $source ? Media::withTrashed()->firstOrNew(['source' => $source]) : new Media;
         $media->fill([
             'source' => $source,
             'directory' => $directory,
@@ -79,7 +79,9 @@ class MediaLibrary
     public function fromSource(string $source, string $alt, int $width = 1200, int $height = 800): Media
     {
         $source = $this->key($source);
-        $existing = Media::where('source', $source)->first();
+        $existing = Media::withTrashed()->where('source', $source)->first();
+        // The same picture again: bring it back from the Trash.
+        $existing?->trashed() && $existing->restore();
 
         if ($existing && ! $existing->is_placeholder) {
             return $existing;

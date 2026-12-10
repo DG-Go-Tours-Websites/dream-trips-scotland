@@ -176,7 +176,7 @@ class HomeSeeder extends Seeder
         ];
 
         foreach ($rows as $order => [$name, $trip, $source, $quote]) {
-            Testimonial::firstOrCreate(['context' => 'home', 'name' => $name], [
+            Testimonial::withTrashed()->firstOrCreate(['context' => 'home', 'name' => $name], [
                 'trip' => $trip,
                 'quote' => $quote,
                 'media_id' => $image($source, '', 80, 80),
@@ -200,7 +200,7 @@ class HomeSeeder extends Seeder
 
         $order = 0;
         foreach ($rows as $name => $source) {
-            Partner::firstOrCreate(['name' => $name], [
+            Partner::withTrashed()->firstOrCreate(['name' => $name], [
                 'media_id' => $image($source, $name, 240, 70),
                 'sort_order' => ++$order,
             ]);

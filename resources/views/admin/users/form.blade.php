@@ -7,6 +7,9 @@
         @if ($editing) @method('PUT') @endif
         <x-admin::field name="name" label="Name" :value="$user->name" required />
         <x-admin::field name="email" label="Email" type="email" :value="$user->email" required />
+        @if (! $user->is(auth()->user()))
+            <x-admin::field name="role" label="Role" type="select" :value="$user->role" :options="\App\Models\AdminUser::ROLES" help="Only Admins can restore from History or the Trash, delete permanently and manage accounts." />
+        @endif
         <x-admin::field name="password" :label="$editing ? 'New password' : 'Password'" type="password" :required="! $editing"
                         :help="'At least 12 characters.'.($editing ? ' Leave blank to keep the current one.' : '')" />
         <x-admin::field name="password_confirmation" label="Repeat the password" type="password" :required="! $editing" />

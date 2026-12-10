@@ -29,7 +29,7 @@ class QuizSeeder extends Seeder
     public function run(MediaLibrary $media): void
     {
         // Seed only once so that edits made in the admin are never overwritten.
-        if (QuizStep::exists()) {
+        if (QuizStep::withTrashed()->exists()) {
             $this->addIcons($media);
 
             return;

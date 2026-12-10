@@ -19,10 +19,13 @@
         ['reCAPTCHA', route('admin.recaptcha.edit'), request()->routeIs('admin.recaptcha.*')],
         ['GHL Integration', route('admin.ghl.edit'), request()->routeIs('admin.ghl.*')],
         ['Google Sheets', route('admin.sheets.edit'), request()->routeIs('admin.sheets.*')],
-        ['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')],
         ['Security', route('admin.security.edit'), request()->routeIs('admin.security.*')],
-        ['History', route('admin.history'), request()->routeIs('admin.history')],
+        ['History', route('admin.history'), request()->routeIs('admin.history*')],
+        ['Trash', route('admin.trash.index'), request()->routeIs('admin.trash.*')],
     );
+    if ($user?->isAdmin()) {
+        array_splice($nav, -3, 0, [['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')]]);
+    }
 @endphp
 <!DOCTYPE html>
 <html lang="en">

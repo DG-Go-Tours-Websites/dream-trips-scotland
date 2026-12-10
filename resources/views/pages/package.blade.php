@@ -165,10 +165,12 @@
                         </section>
                     @endif
 
-                    @if ($package->images->isNotEmpty())
+                    @php $photos = $package->images->filter->media; @endphp
+                    {{-- An image in the Trash is left out. --}}
+                    @if ($photos->isNotEmpty())
                         <section class="{{ $card }}" aria-label="Photos">
                             <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                                @foreach ($package->images as $image)
+                                @foreach ($photos as $image)
                                     <li><x-media :media="$image->media" sizes="(min-width: 1024px) 220px, 50vw" class="h-[140px] w-full rounded-lg object-cover sm:h-[180px]" /></li>
                                 @endforeach
                             </ul>

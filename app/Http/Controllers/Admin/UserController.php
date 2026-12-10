@@ -37,7 +37,12 @@ class UserController extends Controller
 
     public function update(Request $request, AdminUser $user): RedirectResponse
     {
-        $user->update(array_filter($this->validated($request, $user)));
+        $data = array_filter($this->validated($request, $user));
+        // Nobody changes their own role, so there is always an Admin left.
+        if ($user->is($request->user())) {
+            unset($data['role']);
+        }
+        $user->update($data);
 
         return redirect()->route('admin.users.index')->with('status', 'User saved.');
     }
@@ -75,6 +80,7 @@ class UserController extends Controller
     {
         return $request->validate([
             'name' => ['required', 'string', 'max:100'],
+            'role' => ['sometimes', 'required', Rule::in(array_keys(AdminUser::ROLES))],
             'email' => ['required', 'email', 'max:190', Rule::unique('admin_users', 'email')->ignore($user->id)],
             // Required for a new account; blank keeps the current one when editing.
             'password' => [$user->exists ? 'nullable' : 'required', 'confirmed', ...PasswordPolicy::rules($request->input('email'), $request->input('name'))],

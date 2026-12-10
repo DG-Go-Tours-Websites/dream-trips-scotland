@@ -25,7 +25,7 @@ class PackageSeeder extends Seeder
     {
         foreach (File::json(database_path('seeders/data/packages.json')) as $row) {
             // Never overwrite a package that staff may have edited.
-            if (! Package::where('slug', $row['slug'])->exists()) {
+            if (! Package::withTrashed()->where('slug', $row['slug'])->exists()) {
                 $this->import($row, $media);
             }
         }
@@ -43,7 +43,7 @@ class PackageSeeder extends Seeder
         $card = $row['card'] ?? [];
         $typeSlug = $row['tour_type'] ? (self::TYPE_SLUGS[$row['tour_type']] ?? $row['tour_type']) : null;
 
-        $package = Package::firstOrNew(['slug' => $row['slug']]);
+        $package = Package::withTrashed()->firstOrNew(['slug' => $row['slug']]);
         $kept = $package->exists ? $package->only(['is_published', 'is_featured', 'sort_order', 'home_order', 'urgency_style', 'urgency_label', 'offer_ends_at']) : [];
         $package->fill([
             'slug' => $row['slug'],

@@ -3,12 +3,13 @@
 
     <div class="card table-wrap">
         <table class="table">
-            <thead><tr><th>Name</th><th>Email</th><th>Sign-in security</th><th>Last signed in (UTC)</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Sign-in security</th><th>Last signed in (UTC)</th><th><span class="sr-only">Actions</span></th></tr></thead>
             <tbody>
                 @foreach ($users as $user)
                     <tr>
                         <td>{{ $user->name }} @if ($user->is(auth()->user()))<span class="badge badge-blue">You</span>@endif</td>
                         <td>{{ $user->email }}</td>
+                        <td>{{ \App\Models\AdminUser::ROLES[$user->role] ?? $user->role }}</td>
                         <td>
                             @if ($user->hasTwoFactor())<span class="badge badge-green">Authenticator app</span>@endif
                             @if ($user->passkeys->isNotEmpty())<span class="badge badge-green">{{ $user->passkeys->count() }} {{ Str::plural('passkey', $user->passkeys->count()) }}</span>@endif

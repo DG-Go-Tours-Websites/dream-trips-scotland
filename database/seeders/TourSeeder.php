@@ -44,14 +44,14 @@ class TourSeeder extends Seeder
         foreach ($types as $order => $type) {
             [$source, $alt] = $type['image'];
             unset($type['image']);
-            TourType::firstOrCreate(['slug' => $type['slug']], $type + [
+            TourType::withTrashed()->firstOrCreate(['slug' => $type['slug']], $type + [
                 'sort_order' => $order + 1,
                 'media_id' => $media->fromSource($source, $alt, 800, 1000)->id,
             ]);
         }
 
         foreach (['Scotland', 'Scotland and Ireland', 'Britain', 'Britain and Ireland'] as $order => $name) {
-            Destination::firstOrCreate(['slug' => str($name)->slug()->value()], ['name' => $name, 'sort_order' => $order + 1]);
+            Destination::withTrashed()->firstOrCreate(['slug' => str($name)->slug()->value()], ['name' => $name, 'sort_order' => $order + 1]);
         }
     }
 }

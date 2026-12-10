@@ -15,13 +15,13 @@ class ActivityLog extends Model
 {
     public const UPDATED_AT = null;
 
-    public const ACTIONS = ['created' => 'Created', 'updated' => 'Updated', 'duplicated' => 'Duplicated', 'deleted' => 'Deleted'];
+    public const ACTIONS = ['created' => 'Created', 'updated' => 'Updated', 'duplicated' => 'Duplicated', 'deleted' => 'Deleted', 'restored' => 'Restored', 'purged' => 'Deleted permanently'];
 
     protected $guarded = [];
 
     protected function casts(): array
     {
-        return ['changes' => 'array', 'created_at' => 'datetime'];
+        return ['changes' => 'array', 'before_state' => 'array', 'after_state' => 'array', 'created_at' => 'datetime'];
     }
 
     protected static function booted(): void

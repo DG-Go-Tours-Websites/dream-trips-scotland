@@ -12,7 +12,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
 
@@ -87,13 +86,9 @@ class MediaController extends Controller
             return back()->with('error', 'This image is still used. Replace it where it is used, then delete it.');
         }
 
-        // Two records can share one folder when the same file was added twice.
-        if ($media->directory && ! Media::where('directory', $media->directory)->whereKeyNot($media->id)->exists()) {
-            Storage::disk('public')->deleteDirectory($media->directory);
-        }
         $media->delete();
 
-        return redirect()->route('admin.media.index')->with('status', 'Image deleted.');
+        return redirect()->route('admin.media.index')->with('status', 'Image moved to Trash.');
     }
 
     private function search(Request $request): Builder

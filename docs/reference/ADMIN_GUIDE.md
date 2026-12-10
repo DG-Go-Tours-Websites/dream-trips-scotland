@@ -143,13 +143,29 @@ The **reCAPTCHA** tab holds the "I'm not a robot" check for every form (quiz, qu
 
 ## Admin users
 
+Only Admins see this tab. **Role:** an **Admin** can do everything. An **Editor** can edit content and read History and Trash, but cannot restore, delete permanently or manage accounts. (Editors can still use the Security tab.)
+
 Add people with a strong password (12+ characters, upper and lower case, a number and a symbol) and give it to them privately. **Reset 2-step** removes someone's authenticator app and passkeys if they lose their phone. You cannot delete yourself or the last account.
 
 ## History
 
-Every change made in the admin is listed here, newest first: when (UTC), who, what they did (Created, Updated, Duplicated, Deleted) and which item. For an update, press **changes** to see each field with its value before and after. Edits to a package's itinerary days, gallery and questions, a page's sections, a survey question's answers or an enquiry's notes are shown under the package, page, question or enquiry they belong to. Settings saved together are one entry.
+Every change made in the admin is listed here, newest first: when (UTC), who, what they did (Created, Updated, Duplicated, Deleted, Restored, Deleted permanently) and which item. For an update, press **changes** to see each field with its value before and after. Edits to a package's itinerary days, gallery and questions, a page's sections, a survey question's answers or an enquiry's notes are shown under the package, page, question or enquiry they belong to. Settings saved together are one entry.
 
 - **Filter** by user, action, item type and dates, or **search** item names, fields and values.
 - Entries are added automatically and cannot be edited or removed.
-- Passwords, two-step secrets and recovery codes, tokens, secret keys and the Google Sheet address are never stored: they show as "(hidden)".
+- Passwords, two-step secrets and recovery codes, tokens, secret keys and the Google Sheet address are never stored: they show as "changed (value hidden)".
 - Only changes made in the admin are recorded, not enquiries sent from the website or anything changed directly on the server.
+
+### Restoring an earlier version (Admins only)
+
+1. Press **Restore this version** on the entry.
+2. Choose the version as it was **before** or **after** that change. The item now is on the left, the version on the right.
+3. Untick any field you want to keep as it is now, tick the confirmation and press **Restore this version**.
+
+The restore is listed as its own entry, so it can be undone the same way. It is checked like a normal save. If a picture or a linked record has since been deleted you are warned and it is left empty; if the web address is now used by something else you are asked for a new one.
+
+Can be restored: packages, pages and their sections, survey questions and options, articles, testimonials, staff, partners, FAQs, tour types, destinations, image descriptions and Site settings. Not: enquiries, admin accounts, Security, reCAPTCHA, GHL and Google Sheets settings, replaced image files, or entries made before this feature.
+
+## Trash
+
+Deleted content (not enquiries) waits in **Trash** and is hidden from the website. An Admin can **Restore** it, or **Delete permanently** after entering their password or using a passkey. After 60 days it is removed automatically (this needs the server cron job, see DEPLOYMENT.md).

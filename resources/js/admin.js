@@ -11,6 +11,8 @@ Alpine.store('picker', mediaPicker);
 Alpine.data('richText', richText);
 Alpine.data('repeater', repeater);
 
+import './admin/trash.js';
+
 // <button data-confirm="Delete this?"> asks before the form is sent.
 document.addEventListener('submit', (event) => {
     const message = event.submitter?.dataset.confirm;

@@ -1,9 +1,9 @@
 @php
-    $badge = ['created' => 'badge-green', 'updated' => 'badge-blue', 'duplicated' => 'badge-amber', 'deleted' => 'badge-red'];
+    $badge = ['created' => 'badge-green', 'updated' => 'badge-blue', 'duplicated' => 'badge-amber', 'deleted' => 'badge-red', 'restored' => 'badge-green', 'purged' => 'badge-red'];
     $empty = '<span class="text-slate-400">(empty)</span>';
 @endphp
 <x-admin::layout title="History">
-    <p class="mb-4 max-w-3xl text-slate-600">Every change made in this admin: who did it, what changed and when. Entries are added automatically and cannot be edited or removed.</p>
+    <p class="mb-4 max-w-3xl text-slate-600">Every change made in this admin: who did it, what changed and when. Entries are added automatically and cannot be edited or removed. An Admin can restore an earlier version.</p>
 
     <form method="get" class="card mb-4 grid items-end gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <label class="lg:col-span-2"><span class="label">Search</span><input class="input" type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Item name, field or value"></label>
@@ -49,7 +49,7 @@
                 @forelse ($entries as $entry)
                     <tr class="align-top">
                         <td class="whitespace-nowrap">{{ $entry->created_at->format('j M Y, H:i') }}</td>
-                        <td>{{ $entry->user_name }}<br><span class="text-sm text-slate-500">Admin</span></td>
+                        <td>{{ $entry->user_name }}<br><span class="text-sm text-slate-500">{{ \App\Models\AdminUser::ROLES[$entry->user_role] ?? ($entry->user_name === 'System' ? 'Automatic' : 'Admin') }}</span></td>
                         <td><span class="badge {{ $badge[$entry->action] ?? '' }}">{{ \App\Models\ActivityLog::ACTIONS[$entry->action] ?? $entry->action }}</span></td>
                         <td><span class="text-sm text-slate-500">{{ $entry->subject_type }}</span><br><span class="font-semibold">{{ $entry->subject_label }}</span></td>
                         <td class="min-w-[280px]">
@@ -71,6 +71,9 @@
                                 </details>
                             @else
                                 <span class="text-slate-400">—</span>
+                            @endif
+                            @if (auth()->user()->isAdmin() && $restorer->restorable($entry))
+                                <a class="btn btn-small mt-2" href="{{ route('admin.history.compare', $entry) }}">Restore this version</a>
                             @endif
                         </td>
                     </tr>

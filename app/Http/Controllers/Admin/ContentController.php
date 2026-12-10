@@ -100,15 +100,15 @@ class ContentController extends Controller
         $config = $this->config($type);
         $config['model']::findOrFail($id)->delete();
 
-        return redirect()->route('admin.content.index', $type)->with('status', ucfirst($config['singular']).' deleted.');
+        return redirect()->route('admin.content.index', $type)->with('status', ucfirst($config['singular']).' moved to Trash.');
     }
 
-    private function config(string $type): array
+    public function config(string $type): array
     {
         return ContentTypes::all()[$type] ?? abort(404);
     }
 
-    private function save(Request $request, array $config, Model $record): void
+    public function save(Request $request, array $config, Model $record): void
     {
         $rules = [];
         $fields = collect($config['fields'])->reject(fn ($field) => ($field['locked'] ?? false) && $record->exists);
@@ -134,7 +134,7 @@ class ContentController extends Controller
         }
 
         $attributes = array_map(fn ($field) => Str::lower($field['label']), $fields->keyBy('name')->all());
-        $data = $request->validate($rules, [], $attributes);
+        $data = $request->validate($rules, ['unique' => 'That :attribute is already used, possibly by an item in the Trash.'], $attributes);
 
         foreach ($fields as $field) {
             $name = $field['name'];

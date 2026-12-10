@@ -44,7 +44,7 @@ class ContentSeeder extends Seeder
             $body = file_get_contents(database_path("seeders/data/content/{$file}.html"));
             $summary = Str::limit(html_entity_decode(strip_tags(Str::before($body, '</p>'))), 152);
 
-            Article::firstOrCreate(['slug' => $slug], [
+            Article::withTrashed()->firstOrCreate(['slug' => $slug], [
                 'title' => $title,
                 'excerpt' => $summary,
                 'meta_description' => $summary,
@@ -139,7 +139,7 @@ class ContentSeeder extends Seeder
 
     private function testimonial(string $context, int $order, string $name, array $values): void
     {
-        Testimonial::firstOrCreate(compact('context', 'name'), $values + ['sort_order' => $order + 1]);
+        Testimonial::withTrashed()->firstOrCreate(compact('context', 'name'), $values + ['sort_order' => $order + 1]);
     }
 
     private function team(): void
@@ -173,7 +173,7 @@ class ContentSeeder extends Seeder
 
         foreach ($pages as $page => $members) {
             foreach ($members as $order => [$name, $bio, $photo]) {
-                TeamMember::firstOrCreate(compact('page', 'name'), [
+                TeamMember::withTrashed()->firstOrCreate(compact('page', 'name'), [
                     'bio' => $bio,
                     'details' => $page === 'travel-agents' && isset($details[$name]) ? implode("\n\n", $details[$name]) : null,
                     'media_id' => $this->image($photo, $name),
@@ -205,7 +205,7 @@ class ContentSeeder extends Seeder
 
         $order = 0;
         foreach ($faqs as $question => $answer) {
-            Faq::firstOrCreate(compact('question'), ['answer' => $answer, 'sort_order' => ++$order]);
+            Faq::withTrashed()->firstOrCreate(compact('question'), ['answer' => $answer, 'sort_order' => ++$order]);
         }
     }
 }

@@ -31,6 +31,11 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! $this->app->isProduction());
 
         // Admin History: every model change made in a signed-in admin request (see RecordAdminActivity).
+        foreach (['creating', 'updating', 'deleting'] as $action) {
+            Event::listen("eloquent.{$action}: *", function (string $event, array $models) {
+                app(ActivityRecorder::class)->capture($models[0]);
+            });
+        }
         foreach (['created', 'updated', 'deleted'] as $action) {
             Event::listen("eloquent.{$action}: *", fn (string $event, array $models) => app(ActivityRecorder::class)->record($action, $models[0]));
         }

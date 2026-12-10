@@ -77,7 +77,7 @@ class GhlSync
     private function tourType(Enquiry $enquiry): ?string
     {
         return $enquiry->package_id
-            ? Package::with('tourType')->find($enquiry->package_id)?->tourType?->name
+            ? Package::withTrashed()->with('tourType')->find($enquiry->package_id)?->tourType?->name
             : null;
     }
 
