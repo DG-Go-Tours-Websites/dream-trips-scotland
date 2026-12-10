@@ -83,5 +83,5 @@
             </tbody>
         </table>
     </div>
-    <div class="mt-4">{{ $entries->links() }}</div>
+    <div class="mt-4">{{ $entries->onEachSide(1)->links('admin.pagination') }}</div>
 </x-admin::layout>

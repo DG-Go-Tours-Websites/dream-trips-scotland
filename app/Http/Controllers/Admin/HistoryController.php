@@ -26,7 +26,7 @@ class HistoryController extends Controller
 
         return view('admin.history.index', [
             'filters' => $filters,
-            'entries' => ActivityLog::filter($filters)->latest()->latest('id')->paginate(30)->withQueryString(),
+            'entries' => ActivityLog::filter($filters)->latest()->latest('id')->paginate(10)->withQueryString(),
             'users' => ActivityLog::distinct()->orderBy('user_name')->pluck('user_name'),
             'types' => ActivityLog::distinct()->orderBy('subject_type')->pluck('subject_type'),
             'restorer' => $restorer,

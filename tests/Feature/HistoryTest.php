@@ -140,6 +140,17 @@ class HistoryTest extends TestCase
         $this->assertNotNull(Setting::find('recaptcha_secret_key'));
     }
 
+    public function test_ten_entries_are_shown_per_page(): void
+    {
+        ActivityLog::insert(array_map(fn ($i) => [
+            'user_name' => 'Angus', 'action' => 'deleted', 'subject_type' => 'FAQ',
+            'subject_label' => sprintf('Item %02d', $i), 'created_at' => sprintf('2026-01-05 10:%02d:00', $i),
+        ], range(1, 12)));
+
+        $this->get('/admin/history')->assertSee('Item 12')->assertSee('Item 03')->assertDontSee('Item 02')->assertSee('aria-label="Page 2"', false);
+        $this->get('/admin/history?page=2&user=Angus')->assertSee('Item 02')->assertDontSee('Item 03');
+    }
+
     public function test_filters_and_search_narrow_the_list(): void
     {
         $this->post('/admin/packages', $this->packageForm())->assertSessionHasNoErrors();
