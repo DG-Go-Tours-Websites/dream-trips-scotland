@@ -45,7 +45,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | `app/Support/Security/` | Sign-in security: `LoginGuard` (lockout + alert), `ThreatNetwork` (AbuseIPDB), `TwoFactor`, `Passkeys`, `LoginAddress`, `PasswordPolicy`, `SecuritySettings`; controllers `Admin/AuthController`, `AccountController`, `SecurityController` |
 | `routes/admin.php`, `resources/views/admin`, `resources/js/admin` | The admin (own CSS and JS) |
 | `app/Support` | `Site` settings (`site('phone')`), `Consent`, `Attribution`, `CookieChoice`, `PhoneNumber`, `HtmlSanitizer`, `Icons` |
-| `database/seeders` | Starting content; `pages/` (one definition per page), `data/packages.json` (31 packages; a row with `"draft": true` is created unpublished), `data/content/` (article and legal text), `media/` (source images) |
+| `database/seeders` | Starting content; `pages/` (one definition per page), `data/packages.json` (34 packages; a row with `"draft": true` is created unpublished), `data/content/` (article and legal text), `media/` (source images) |
 | `resources/views/components` | Reusable Blade components |
 | `resources/views/sections` | One partial per page section type |
 | `resources/views/pages` | `show` (designed and text pages), `article`, `packages`, `package` |
@@ -62,6 +62,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 - The header's two mega menus are the `menu` section of the `shared` page (no view; `AppServiceProvider` feeds the header).
 - `package-template` holds wording used by every package page. `shared`, `package-template` and `packages` are not served as pages (`Page::HIDDEN`).
 - Legal pages use `pages.body`; `{company}`, `{phone}`, `{email}`, `{address}` come from settings.
+- A `package-grid` section picks tours by `tour_type` / `destination` / `featured`, or exactly the addresses in its `packages` list, in that order.
 - `/{slug}` serves a page, then an article, then a redirect, then 404. New fixed routes go above it.
 
 ## Business rules
@@ -74,7 +75,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 - **Sign-in security:** every password, code and passkey try is logged (`login_attempts`); `LoginGuard` blocks an IP after the Security tab's limit (`blocked_ips`), emails the alert address and may report to AbuseIPDB; the threat network and its failures must never lock staff out (fail open) and allowlisted IPs are never blocked. 2FA secrets are encrypted, recovery codes hashed, TOTP codes cannot be replayed. A secret sign-in address (`admin_login_path` setting) is served by `PageController::show` / `login.custom` (no route registration, routes are cached) and makes `/admin/*` 404 for guests. All admin passwords go through `PasswordPolicy`. `php artisan admin:reset-security` is the lockout escape hatch. Behind a proxy set `TRUSTED_PROXIES`.
 - **Admin HTML** is cleaned by `HtmlSanitizer` before saving; anything printed with `{!! !!}` must have gone through it.
 - **Countdowns:** derived from `packages.offer_ends_at`; they disappear after that date. Never hard-code urgency wording.
-- **Scotland content only:** the old site's Ireland-brand text and other companies' reviews were left out on the owner's instruction (see COPY_CHANGES.md). Do not copy them back.
+- **Scotland content only:** the old site's Ireland-brand text and other companies' reviews were left out on the owner's instruction (see COPY_CHANGES.md). Do not copy them back. The one exception: in December 2026 the owner asked for the Coach Tours menu to be "Scotland and Ireland Coach Tours" with the tours The Emerald & Highland Experience, Southern Loop Ireland, Classic Scotland Loop and Full Loop Ireland (added from the owner's saved copies of the old pages; the menu skips any that are unpublished).
 - **FAQs** are answered from the Terms; keep them in step.
 - **Claims** (ratings, counts, testimonials): copied on the owner's confirmation. Never add or alter figures. Unknowns are written `[CONFIRM: ...]` and listed in [CONTENT_TO_CONFIRM.md](docs/reference/CONTENT_TO_CONFIRM.md).
 - **Google Sheet:** each enquiry is posted to the owner's Apps Script web app (admin Google Sheets tab: address and secret stored encrypted, `SheetsClient::enabled()` is the only check). Rows are keyed by column label and the Enquiry ID (column A) so a re-send updates its row; `SheetRow::tab()` picks the tab (Main Quiz, Get Quote / Instant Quote, Self Drive, Chauffeur Driven, Coach Tour). Values starting with = + - @ are written as text. Columns live only in `SheetRow`.

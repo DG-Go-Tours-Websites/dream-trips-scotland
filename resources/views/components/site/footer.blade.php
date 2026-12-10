@@ -1,5 +1,5 @@
 @php
-    $quickLinks = ['Self Drive' => '/self-drive', 'Small Groups' => '/small-group', 'Large Groups' => '/large-group', 'Coach Tours' => '/coach-tours', 'Chauffeur Driven' => '/private-escorted', 'Get Quotes' => '/get-quote'];
+    $quickLinks = ['Home' => '/', 'Self Drive' => '/self-drive', 'Coach Tours' => '/coach-tours', 'Chauffeur Driven' => '/private-escorted'];
     $support = ['About Us' => '/about-us', 'Contact Us' => '/contact-us', 'Terms and Conditions' => '/terms-and-conditions', 'Privacy Policy' => '/privacy-policy', 'FAQs' => '/faqs'];
     $columns = ['Quick Links' => $quickLinks, 'Support' => $support];
     // Shown only for the profiles saved in the site settings.
@@ -36,7 +36,7 @@
                 <h2 class="text-2xl font-bold leading-8">{{ $heading }}</h2>
                 <ul class="mt-5">
                     @foreach ($links as $label => $url)
-                        <li><a href="{{ $url }}" class="inline-block min-h-[35px] text-xl font-light leading-[30px] hover:underline">{{ $label }}</a></li>
+                        <li><a href="{{ $url }}" class="inline-block min-h-[30px] text-xl font-light leading-[30px] hover:underline">{{ $label }}</a></li>
                     @endforeach
                 </ul>
             </nav>

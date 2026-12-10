@@ -1,4 +1,4 @@
-{{-- A grid of package cards chosen by tour type and destination (or the featured ones). --}}
+{{-- A grid of package cards chosen by tour type and destination (or the featured ones, or a list of package addresses). --}}
 @php $id = \Illuminate\Support\Str::slug($content['heading']); @endphp
 <section class="bg-[#f2f2f2] py-14 lg:py-[90px]" aria-labelledby="{{ $id }}">
     <div class="container-site">

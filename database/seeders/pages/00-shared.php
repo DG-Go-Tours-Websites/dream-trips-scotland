@@ -13,17 +13,15 @@ return fn (Closure $image): array => [
                 'coach' => [
                     'heading' => 'Explore More of Scotland with Our Exclusive Tours!',
                     'items' => [
-                        ['title' => 'Scotland Tours', 'url' => '/scotland-tour', 'image' => $image('2025/10/screen-2x-2-2-6902efea5fd02-1-6902f01f88b89', 'Castle tower on a green headland above the sea', 541, 243), 'text' => 'Experience the best of Scotland with expertly curated tours showcasing its castles, lochs, Highlands, and vibrant cities — all designed for effortless, memorable travel.'],
-                        ['title' => 'Scotland and Ireland Tours', 'url' => '/scotland-and-ireland', 'image' => $image('2025/10/inveraray-castle-1-6904518e4ac78', 'Inveraray Castle among trees', 541, 243), 'text' => 'Discover the timeless allure of Scotland and Ireland with curated tours through historic cities, legendary castles, and breathtaking landscapes — crafted for comfort, culture, and lasting memories.'],
+                        ['title' => 'Scotland and Ireland Coach Tours', 'url' => '/scotland-and-ireland', 'image' => $image('2025/10/inveraray-castle-1-6904518e4ac78', 'Inveraray Castle among trees', 541, 243), 'text' => 'Discover Scotland and Ireland on a guided coach tour, with historic cities, legendary castles and breathtaking landscapes, crafted for comfort, culture and lasting memories.'],
                     ],
                     // Package addresses (the part after /package/) and the wording shown for each, in order.
+                    // One that is not published yet is left out of the menu.
                     'packages' => [
                         ['slug' => 'the-emerald-highland-experience', 'label' => 'The Emerald & Highland Experience'],
-                        ['slug' => 'scotland-in-a-snapshot', 'label' => 'Scotland in a Snapshot Package'],
-                        ['slug' => 'scotland-explorer', 'label' => 'Scotland Explorer'],
-                        ['slug' => 'celtic-capitals-coastal-legends', 'label' => 'Celtic Capitals & Coastal Legends'],
-                        ['slug' => 'castles-cliffs-celtic-dreams', 'label' => 'Castles, Cliffs & Celtic Dreams'],
-                        ['slug' => 'highland-roads-emerald-shores', 'label' => 'Highland Roads & Emerald Shores'],
+                        ['slug' => 'southern-loop-ireland', 'label' => 'Southern Loop Ireland'],
+                        ['slug' => 'classic-scotland-loop', 'label' => 'Classic Scotland Loop'],
+                        ['slug' => 'full-loop-ireland', 'label' => 'Full Loop Ireland'],
                     ],
                 ],
                 'about' => [

@@ -137,8 +137,9 @@ return function (Closure $image): array {
                     'image' => $image('2026/06/coach-tour', 'Travellers enjoying a coach tour of Scotland', 1000, 830),
                     'image_side' => 'left',
                 ],
-                'packages_ireland' => $grid('Guided Scotland & Ireland Coach Tours', 'Scotland and Ireland Coach Tours', $irelandText, 'coach-tours', 'scotland-and-ireland', false),
-                'packages_scotland' => $grid('Guided Scotland Coach Tours', 'Scotland Coach Tours', $coachText, 'coach-tours', 'scotland'),
+                'packages_ireland' => $grid('Guided Scotland & Ireland Coach Tours', 'Scotland and Ireland Coach Tours', $irelandText, 'coach-tours', 'scotland-and-ireland', false)
+                    + ['packages' => ['the-emerald-highland-experience', 'southern-loop-ireland', 'classic-scotland-loop', 'full-loop-ireland']],
+                'packages_scotland' => $grid('Guided Scotland Coach Tours', 'Scotland Coach Tours', $coachText, 'coach-tours', 'scotland') + ['hidden' => true],
             ] + $tail('Find Your Perfect Coach Tour', 'coach', $ready([
                 'Ready for the Scottish getaway you deserve? Get in touch with Dream Trips Scotland today. Our travel experts will help you create the perfect itinerary and provide support every step of the way.',
                 'Contact us to ask a question, request more information, or schedule a call. We’re here to help you find the ideal Scotland experience.',

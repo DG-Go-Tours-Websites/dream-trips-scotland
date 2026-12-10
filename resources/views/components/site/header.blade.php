@@ -72,8 +72,9 @@
                                         {{-- Wide screens: photo cards, plus the package list on the coach menu. Sizes follow the old site:
                                              titles 20px, text 14px (coach) or 16px (about), list 18px, heading 25px. --}}
                                         <div class="mx-auto hidden w-[min(1390px,calc(100%-120px))] xl:flex">
+                                            @php $single = $key === 'coach' && count($items) === 1; @endphp
                                             @foreach ($items as $item)
-                                                <a href="{{ $item['url'] }}" class="flex w-1/3 flex-col gap-[15px] px-[15px] pb-[25px] pt-[15px] hover:bg-[#127bbb] focus-visible:bg-[#127bbb]">
+                                                <a href="{{ $item['url'] }}" @class(['flex flex-col gap-[15px] px-[15px] pb-[25px] pt-[15px] hover:bg-[#127bbb] focus-visible:bg-[#127bbb]', 'w-[41.2%]' => $single, 'w-1/3' => ! $single])>
                                                     <x-media :media="$menuImages[$item['image'] ?? 0] ?? null" alt="" sizes="470px"
                                                              @class(['h-[195px] w-full object-cover', 'object-right' => ($item['focus'] ?? '') === 'right']) />
                                                     <span class="font-ui text-xl font-semibold leading-[1.2]">{{ $item['title'] }}</span>
@@ -82,7 +83,7 @@
                                             @endforeach
 
                                             @if ($key === 'coach' && $menuPackages->isNotEmpty())
-                                                <div class="w-1/3 pb-5 pl-[30px] pr-[15px] pt-[15px]">
+                                                <div @class(['pb-5 pr-[15px] pt-[15px]', 'flex-1 pl-[50px]' => $single, 'w-1/3 pl-[30px]' => ! $single])>
                                                     <p class="font-ui text-[25px] font-semibold leading-[1.2]">{{ $menu['coach']['heading'] ?? '' }}</p>
                                                     <ul class="mt-[15px]">
                                                         @foreach ($menuPackages as $package)
@@ -136,7 +137,7 @@
 
                                 @if ($key === 'coach' && $coachCards->isNotEmpty())
                                     <div class="pb-4" x-show="dropdown === 'coach'" x-cloak>
-                                        <ul class="grid grid-cols-2 gap-3">
+                                        <ul @class(['grid gap-3', 'grid-cols-2' => $coachCards->count() > 1])>
                                             @foreach ($coachCards as $item)
                                                 <li>
                                                     <a href="{{ $item['url'] }}" class="relative isolate flex h-[120px] items-end overflow-hidden rounded-md p-2.5 font-ui text-base font-bold leading-[1.15] text-white">
@@ -145,6 +146,13 @@
                                                         {{ $item['title'] }}
                                                     </a>
                                                 </li>
+                                            @endforeach
+                                        </ul>
+                                        <ul class="mt-2">
+                                            @foreach ($menuPackages as $package)
+                                                <li><a href="/package/{{ $package['slug'] }}" class="flex min-h-11 items-center gap-2.5 font-ui text-base text-navy">
+                                                    <x-icon name="flag-outline" class="size-4 shrink-0 text-brand" /> {{ $package['label'] }}
+                                                </a></li>
                                             @endforeach
                                         </ul>
                                         <a href="{{ $url }}" class="mt-3 inline-flex min-h-11 items-center gap-1.5 font-ui text-sm font-bold uppercase tracking-[0.5px] text-brand-dark">

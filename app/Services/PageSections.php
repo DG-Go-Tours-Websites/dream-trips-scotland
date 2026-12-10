@@ -98,12 +98,16 @@ class PageSections
             'packages' => ['tourTypes' => TourType::where('is_active', true)->orderBy('sort_order')
                 ->with(['packages' => fn ($q) => $q->published()->where('is_featured', true)->orderBy('home_order')->with('cardImage')])
                 ->get()],
-            'package-grid' => ['packages' => Package::published()
-                ->when($content['tour_type'] ?? null, fn ($q, $slug) => $q->whereRelation('tourType', 'slug', $slug))
-                ->when($content['destination'] ?? null, fn ($q, $slug) => $q->whereRelation('destination', 'slug', $slug))
-                ->when($content['featured'] ?? false, fn ($q) => $q->where('is_featured', true)->orderBy('home_order'))
-                ->when($content['limit'] ?? null, fn ($q, $limit) => $q->limit($limit))
-                ->orderBy('sort_order')->orderBy('id')->with('cardImage')->get()],
+            // "packages" (a list of package addresses) picks exactly those, in that order, instead of filtering.
+            'package-grid' => ['packages' => ! empty($content['packages']) ? Package::published()
+                ->whereIn('slug', $content['packages'])->with('cardImage')->get()
+                ->sortBy(fn (Package $p) => array_search($p->slug, $content['packages'], true))->values()
+                : Package::published()
+                    ->when($content['tour_type'] ?? null, fn ($q, $slug) => $q->whereRelation('tourType', 'slug', $slug))
+                    ->when($content['destination'] ?? null, fn ($q, $slug) => $q->whereRelation('destination', 'slug', $slug))
+                    ->when($content['featured'] ?? false, fn ($q) => $q->where('is_featured', true)->orderBy('home_order'))
+                    ->when($content['limit'] ?? null, fn ($q, $limit) => $q->limit($limit))
+                    ->orderBy('sort_order')->orderBy('id')->with('cardImage')->get()],
             'testimonials', 'stories', 'customer-reviews' => ['testimonials' => Testimonial::where('context', $content['context'] ?? 'home')
                 ->where('is_active', true)->orderBy('sort_order')->with('image')->get()],
             'partners' => ['partners' => Partner::where('is_active', true)->orderBy('sort_order')->with('image')->get()],
