@@ -6,6 +6,7 @@
     $nav = [
         ['Dashboard', route('admin.dashboard'), request()->routeIs('admin.dashboard')],
         ['Enquiries', route('admin.enquiries.index'), request()->routeIs('admin.enquiries.*')],
+        ['Analytics', route('admin.analytics'), request()->routeIs('admin.analytics*')],
         ['Packages', route('admin.packages.index'), request()->routeIs('admin.packages.*')],
         ['Pages', route('admin.pages.index'), request()->routeIs('admin.pages.*')],
         ['Survey', route('admin.quiz.index'), request()->routeIs('admin.quiz.*')],
@@ -25,6 +26,8 @@
     );
     if ($user?->isAdmin()) {
         array_splice($nav, -3, 0, [['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')]]);
+        // Scripts run in every visitor's browser, so only Admins see this tab.
+        array_splice($nav, array_search('Site settings', array_column($nav, 0), true) + 1, 0, [['Header & Footer', route('admin.snippets.index'), request()->routeIs('admin.snippets.*')]]);
     }
 @endphp
 <!DOCTYPE html>
@@ -85,6 +88,17 @@
                     <div class="flex flex-wrap gap-2">{{ $actions ?? '' }}</div>
                 </div>
 
+                @isset($restoredDraft)
+                    <div class="mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900" role="status">
+                        <p><strong>Your unsaved changes were restored.</strong> You were signed out for inactivity before saving, so we kept them as a draft ({{ $restoredDraft->updated_at->diffForHumans() }}). Review them below and press Save to keep them. Nothing on the website changes until you do.</p>
+                        <form method="post" action="{{ route('admin.session.draft.destroy') }}" class="mt-2">
+                            @csrf
+                            @method('DELETE')
+                            <input type="hidden" name="path" value="{{ $restoredDraft->path }}">
+                            <button type="submit" class="btn btn-small" data-confirm="Discard the restored changes and go back to the saved version?">Discard restored changes</button>
+                        </form>
+                    </div>
+                @endisset
                 @if (session('status'))
                     <p class="mb-4 rounded-md border border-green-300 bg-green-50 px-4 py-3 text-green-900" role="status">{{ session('status') }}</p>
                 @endif
@@ -108,5 +122,6 @@
     </div>
 
     <x-admin::picker />
+    <x-admin::idle-timeout />
 </body>
 </html>

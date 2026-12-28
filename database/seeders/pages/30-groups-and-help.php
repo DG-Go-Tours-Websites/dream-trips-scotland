@@ -6,7 +6,7 @@ return function (Closure $image): array {
     $stories = ['shared' => 'shared.stories'];
     $assurances = ['shared' => 'shared.assurances'];
 
-    $group = fn (string $name, array $included, string $photo) => [
+    $group = fn (string $name, array $included, string $photo, string $photoAlt) => [
         'title' => "{$name} Group",
         'seo_title' => "Coach Tours for {$name} Groups | Book Now!",
         'meta_description' => 'Plan a '.strtolower($name).' group vacation in Scotland with expert guides, comfortable travel and planned itineraries. Request a free quote.',
@@ -24,7 +24,7 @@ return function (Closure $image): array {
             'included' => [
                 'heading' => "What’s Included in Our {$name} Group Tours?",
                 'items' => array_map(fn ($item) => ['title' => $item[0], 'text' => $item[1]], $included),
-                'image' => $image($photo, '', 1200, 800),
+                'image' => $image($photo, $photoAlt, 1200, 800),
             ],
             'reviews' => ['shared' => 'shared.customer_reviews'],
             'assurances' => $assurances,
@@ -40,7 +40,7 @@ return function (Closure $image): array {
             ['Gourmet Meals', 'Enjoy daily breakfasts, select lunches, and refined dinners showcasing authentic Scottish flavours — including a welcome and farewell dinner.'],
             ['Signature Experiences', 'From castle visits to whisky tastings and Highland adventures — all entry fees and guided tours are included.'],
             ['Dedicated Support Team', 'Our on-the-ground team and 24/7 customer support ensure every detail is flawlessly handled throughout your journey.'],
-        ], '2025/05/small-group'),
+        ], '2025/05/small-group', 'Piper in full Highland dress playing the bagpipes against a stone wall'),
 
         'large-group' => $group('Large', [
             ['Professional Tour Director', 'An experienced guide who manages every detail and delivers engaging commentary throughout Scotland’s iconic sites.'],
@@ -49,7 +49,7 @@ return function (Closure $image): array {
             ['Curated Group Dining', 'Savour daily breakfasts and pre-arranged group lunches and dinners at trusted local restaurants and hotel dining rooms.'],
             ['Planned Excursions & Highlights', 'All entrance fees, group activities, and guided visits are pre-scheduled for a seamless travel experience.'],
             ['On-Tour Coordination & Support', 'Our dedicated team ensures smooth transitions, timely departures, and round-the-clock assistance during your journey.'],
-        ], '2025/05/large-group'),
+        ], '2025/05/large-group', 'Visitors in sun hats on a boat trip, looking up at a rocky cliff beside the water'),
 
         'testimonial' => [
             'title' => 'Testimonials',

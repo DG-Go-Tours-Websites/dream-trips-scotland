@@ -327,6 +327,20 @@ class AdminTest extends TestCase
         $this->get('/admin/content/nonsense')->assertNotFound();
     }
 
+    public function test_every_page_in_the_list_has_an_edit_button_that_opens_its_editor(): void
+    {
+        $this->actingAs($this->admin);
+        $about = Page::create(['slug' => 'about-us', 'title' => 'About']);
+        $contact = Page::create(['slug' => 'contact-us', 'title' => 'Contact']);
+
+        $list = $this->get('/admin/pages')->assertOk();
+
+        foreach ([$about, $contact] as $page) {
+            $list->assertSee('<a class="btn btn-small" href="'.route('admin.pages.edit', $page).'">Edit', false);
+            $this->get("/admin/pages/{$page->id}/edit")->assertOk()->assertSee($page->title);
+        }
+    }
+
     public function test_page_wording_can_be_changed_without_changing_a_sections_structure(): void
     {
         $this->actingAs($this->admin);

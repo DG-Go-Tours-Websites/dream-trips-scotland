@@ -40,6 +40,7 @@ trait SendsEnquiries
             'email' => 'Ada@Example.com',
             'country_code' => 'US',
             'phone' => '(212) 555-0147',
+            'travel_date' => now()->addMonths(3)->toDateString(),
             'consent' => '1',
             'consent_version' => Consent::VERSION,
             'g-recaptcha-response' => 'good',

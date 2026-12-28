@@ -1,6 +1,6 @@
 @php $value = fn (string $key) => $settings[$key] ?? null; @endphp
 <x-admin::layout title="Site settings">
-    <form method="post" action="{{ route('admin.settings.update') }}" class="space-y-4">
+    <form method="post" action="{{ route('admin.settings.update') }}" class="space-y-4" data-draft>
         @csrf @method('PUT')
 
         <section class="card grid gap-4 sm:grid-cols-2">

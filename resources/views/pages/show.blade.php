@@ -2,9 +2,11 @@
 @php
     $first = $sections->first();
     $overlay = ($first['type'] ?? null) === 'hero';
+    // A page with an active "landing" section drops the menu and big footer (no view; its data is the top bar tagline and button).
+    $landing = $page->sections->where('key', 'landing')->where('is_active', true)->first()?->data;
     $hero = $overlay ? ($images[$first['content']['image'] ?? 0] ?? null) : null;
 @endphp
-<x-layouts.app :title="$page->seo_title" :description="$page->meta_description" :image="$page->socialImage" :noindex="$page->noindex" :overlay="$overlay"
+<x-layouts.app :title="$page->seo_title" :description="$page->meta_description" :image="$page->socialImage" :noindex="$page->noindex" :overlay="$overlay" :landing="$landing"
                :breadcrumbs="$page->slug === 'home' ? [] : [$page->title => url($page->slug)]">
     @if ($hero?->url())
         <x-slot:head>

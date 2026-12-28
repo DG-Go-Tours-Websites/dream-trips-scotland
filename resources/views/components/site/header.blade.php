@@ -1,5 +1,5 @@
 {{-- Top bar, logo and navigation. Over a page's opening photo the bar is transparent until you scroll. --}}
-@props(['overlay' => false])
+@props(['overlay' => false, 'landing' => null])
 @php
     $logo = site()->media('logo_media_id');
     $links = [['Home', '/'], ['Self Drive', '/self-drive'], ['Chauffeur Driven', '/private-escorted']];
@@ -11,28 +11,62 @@
     $moreLinks = [['FAQs', '/faqs']];
     $mobileRow = 'flex min-h-[52px] flex-1 items-center font-ui text-[17px] font-semibold text-navy';
 @endphp
-<header x-data="siteHeader" @keydown.escape.window="close()">
-    {{-- Top bar --}}
-    <div class="hidden bg-navy text-white lg:block">
-        <div class="mx-auto flex min-h-[44px] max-w-site items-center justify-between gap-3 px-4 py-1.5 lg:min-h-[70px] lg:px-2.5">
-            <ul class="flex flex-wrap items-center gap-x-6 font-ui text-sm">
-                <li><a href="{{ site()->telHref() }}" class="flex min-h-8 items-center gap-2"><x-icon name="phone" class="size-3.5 text-cta" />{{ site('phone') }}</a></li>
-                <li><a href="mailto:{{ site('email') }}" class="flex min-h-8 items-center gap-2"><x-icon name="mail" class="size-3.5 text-cta" /><span class="max-sm:sr-only">{{ site('email') }}</span></a></li>
-            </ul>
-            <x-enquiry-link class="inline-flex min-h-9 items-center border-2 border-white px-4 font-ui text-sm font-medium text-white hover:bg-white hover:text-navy lg:min-h-10 lg:px-10 lg:text-base">Enquire Now</x-enquiry-link>
+@if ($landing)
+    {{-- Phones: a white bar that stays at the top, as on the old page: logo, short offer line and the quote button. --}}
+    @php $mobileLogo = ! empty($landing['logo']) ? \App\Models\Media::find($landing['logo']) : null; @endphp
+    <div class="sticky top-0 z-50 flex h-[62px] items-center justify-between gap-2 bg-white px-[10px] shadow-[0_2px_6px_rgba(0,0,0,0.12)] md:hidden">
+        <a href="/" aria-label="{{ site('brand_name') }} home"><x-media :media="$mobileLogo ?? $logo" alt="{{ site('brand_name') }}" eager sizes="96px" class="h-[42px] w-24 object-contain" /></a>
+        @if (! empty($landing['mobile_tagline']))
+            <p class="font-ui text-xs font-bold leading-[13px] text-ink">{!! preg_replace('/(\$\d[\d,]*)/', '<em class="text-cta">$1</em>', e($landing['mobile_tagline'])) !!}</p>
+        @endif
+        <x-enquiry-link :form="$landing['button'] ?? 'Start Your Adventure'" class="inline-flex h-[42px] w-[109px] items-center justify-center bg-cta px-2 text-center font-ui text-[11px] font-medium leading-[11px] text-white">{{ $landing['button'] ?? 'Start Your Adventure' }}</x-enquiry-link>
+    </div>
+@endif
+<header x-data="siteHeader" @keydown.escape.window="close()" @class(['max-md:hidden' => $landing])>
+    {{-- Top bar. A landing page shows it from tablet width, 1370 wide, with the tagline between the phone and email. --}}
+    <div @class(['hidden', 'lg:block bg-navy text-white' => ! $landing, 'md:block bg-[#e5ecf2] text-ink' => $landing])>
+        <div @class(['mx-auto flex items-center justify-between gap-3', 'min-h-[44px] max-w-site px-4 py-1.5 lg:min-h-[70px] lg:px-2.5' => ! $landing, 'min-h-[72px] w-full max-w-[1370px] px-[10px] py-[15px] lg:min-h-[51px] lg:px-0' => $landing])>
+            @if ($landing)
+                <a href="{{ site()->telHref() }}" class="flex shrink-0 items-center gap-[7px] text-sm"><x-icon name="phone" class="size-3.5 text-[#cc3366]" />{{ site('phone') }}</a>
+                @if (! empty($landing['tagline']))
+                    <p class="max-w-[627px] text-center font-ui text-sm font-medium leading-[14px] tracking-[1.4px]">{{ $landing['tagline'] }}</p>
+                @endif
+                <a href="mailto:{{ site('email') }}" class="flex items-center gap-2 text-sm"><x-icon name="mail" class="size-[18px] shrink-0 text-[#01406d]" /><span class="break-all max-lg:max-w-[160px]">{{ site('email') }}</span></a>
+            @else
+                <ul class="flex flex-wrap items-center gap-x-6 font-ui text-sm">
+                    <li><a href="{{ site()->telHref() }}" class="flex min-h-8 items-center gap-2"><x-icon name="phone" class="size-3.5 text-cta" />{{ site('phone') }}</a></li>
+                    <li><a href="mailto:{{ site('email') }}" class="flex min-h-8 items-center gap-2"><x-icon name="mail" class="size-3.5 text-cta" /><span class="max-sm:sr-only">{{ site('email') }}</span></a></li>
+                </ul>
+                <x-enquiry-link class="inline-flex min-h-9 items-center border-2 border-white px-4 font-ui text-sm font-medium text-white hover:bg-white hover:text-navy lg:min-h-10 lg:px-10 lg:text-base">Enquire Now</x-enquiry-link>
+            @endif
         </div>
     </div>
 
     <div class="relative z-40">
         {{-- Full width, so the mega menus (positioned against this bar) can span the screen. --}}
         <div @class(['inset-x-0 z-40', 'absolute' => $overlay, 'relative bg-navy' => ! $overlay])
-             :class="stuck ? '!fixed top-0 !bg-navy shadow-lg' : ''">
-            <div class="mx-auto flex max-w-site items-center justify-between px-[15px] py-2.5 lg:px-2.5">
-                <a href="/" class="shrink-0" aria-label="{{ site('brand_name') }} home">
+             :class="stuck ? '!fixed top-0 {{ $landing ? '!bg-white' : '!bg-navy' }} shadow-lg' : ''">
+            <div @class(['mx-auto flex items-center justify-between', 'max-w-site px-[15px] py-2.5 lg:px-2.5' => ! $landing, 'min-h-[110px] max-w-[1330px] px-[10px] lg:pl-0 lg:pr-[10px]' => $landing]) @if ($landing) x-bind:class="stuck && '!min-h-[100px]'" @endif>
+                @if ($landing)
+                    @php $stickyLogo = ! empty($landing['logo']) ? \App\Models\Media::find($landing['logo']) : null; @endphp
+                    {{-- Scrolled: a white bar with the coloured logo, the offer and the button (as on the old page). --}}
+                    <div class="flex w-full items-center justify-between gap-4 py-0.5 lg:py-0" x-show="stuck" x-cloak>
+                        <a href="/" class="shrink-0" aria-label="{{ site('brand_name') }} home"><x-media :media="$stickyLogo ?? $logo" alt="{{ site('brand_name') }}" sizes="160px" class="h-[55px] w-[120px] object-contain lg:h-[63px] lg:w-[154px]" /></a>
+                        @if (! empty($landing['sticky_text']))
+                            <p class="flex items-center gap-3 font-ui text-lg font-semibold text-ink"><x-stars class="text-star" /><span aria-hidden="true">|</span> <span>{!! preg_replace('/(\$\d[\d,]*)/', '<span class="text-cta">$1</span>', e($landing['sticky_text'])) !!}</span></p>
+                        @endif
+                        <x-enquiry-link :form="$landing['button'] ?? 'Start Your Adventure'" class="inline-flex min-h-[67px] w-[168px] items-center justify-center bg-cta px-4 text-center font-ui text-lg font-medium leading-5 text-white hover:bg-cta-hover lg:min-h-[44px] lg:w-[228px] lg:whitespace-nowrap lg:px-4">{{ $landing['button'] ?? 'Start Your Adventure' }}</x-enquiry-link>
+                    </div>
+                @endif
+                <a href="/" class="shrink-0" aria-label="{{ site('brand_name') }} home" @if ($landing) x-show="!stuck" @endif>
                     <x-media :media="$logo" alt="{{ site('brand_name') }}" eager sizes="198px"
-                             class="h-[69px] w-40 object-contain lg:h-[85px] lg:w-[198px]" x-bind:class="stuck && 'lg:!h-[60px] lg:!w-[140px]'" />
+                             class="object-contain {{ $landing ? 'h-[85px] w-[198px]' : 'h-[69px] w-40 lg:h-[85px] lg:w-[198px]' }}" x-bind:class="stuck && 'lg:!h-[60px] lg:!w-[140px]'" />
                 </a>
 
+                @if ($landing)
+                    {{-- A landing page has no menu: just the logo and one button. --}}
+                    <x-enquiry-link x-show="!stuck" :form="$landing['button'] ?? 'Start Your Adventure'" class="inline-flex items-center justify-center border-2 border-white px-5 py-3 text-center font-ui text-lg font-medium leading-5 text-white hover:bg-white hover:text-navy max-lg:w-[172px] lg:min-h-[53px] lg:px-10 lg:py-[15px] lg:text-xl lg:leading-6">{{ $landing['button'] ?? 'Start Your Adventure' }}</x-enquiry-link>
+                @else
                 <button type="button" class="js-only flex size-11 items-center justify-center border border-brand-bright text-white xl:hidden"
                         @click="menu = !menu" :aria-expanded="menu" aria-controls="mobile-menu">
                     <x-icon name="menu" class="size-7" x-show="!menu" />
@@ -188,6 +222,7 @@
                         <a href="mailto:{{ site('email') }}" class="flex min-h-11 items-center gap-3 break-all font-medium"><x-icon name="mail" class="size-4 shrink-0 text-brand" /> {{ site('email') }}</a>
                     </div>
                 </div>
+                @endif
             </div>
         </div>
     </div>

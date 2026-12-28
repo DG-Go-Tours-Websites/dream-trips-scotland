@@ -20,6 +20,13 @@
             <x-admin::field name="security_allowlist" label="Never block these addresses" :value="implode(', ', $settings->allowlist())" help="Your office or home IP address, or a range such as 203.0.113.0/24. Separate with commas." />
         </section>
 
+        <section class="card space-y-4" aria-labelledby="idle">
+            <h2 id="idle" class="card-title">Automatic sign-out</h2>
+            <p class="text-sm text-slate-600">Anyone signed in to the admin is signed out after this long without activity. A warning with a “Stay signed in” button appears {{ \App\Support\Security\SecuritySettings::IDLE_WARNING_SECONDS }} seconds before, and they return to the sign-in page. Anything not saved by then is lost.</p>
+            <x-admin::field name="security_idle_minutes" label="Sign out after (minutes of inactivity)" type="number" :value="$settings->idleMinutes()" class="sm:max-w-xs"
+                            :help="'Between '.\App\Support\Security\SecuritySettings::IDLE_MIN_MINUTES.' and '.$settings->idleMaxMinutes().' minutes. Each person’s timer restarts whenever they use the admin.'" />
+        </section>
+
         <section class="card space-y-4" aria-labelledby="tn">
             <h2 id="tn" class="card-title">Shared threat network (AbuseIPDB)</h2>
             <p class="text-sm text-slate-600">Addresses that other websites have reported as attackers are refused at sign-in. Needs a free key from <a class="underline" href="https://www.abuseipdb.com/account/api" target="_blank" rel="noopener">abuseipdb.com</a>. If the service cannot be reached, normal sign-in carries on.</p>

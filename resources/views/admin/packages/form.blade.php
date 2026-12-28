@@ -12,7 +12,7 @@
         @if ($editing)<a class="btn" href="{{ route('packages.show', $package) }}" target="_blank" rel="noopener">View page</a>@endif
     </x-slot:actions>
 
-    <form method="post" action="{{ $editing ? route('admin.packages.update', $package) : route('admin.packages.store') }}" class="space-y-4" data-unsaved-warning>
+    <form method="post" action="{{ $editing ? route('admin.packages.update', $package) : route('admin.packages.store') }}" class="space-y-4" data-unsaved-warning data-draft>
         @csrf
         @if ($editing) @method('PUT') @endif
 

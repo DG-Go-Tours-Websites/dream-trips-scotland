@@ -2,7 +2,7 @@
 <x-admin::layout :title="$editing ? 'Edit user' : 'Add user'">
     <x-slot:actions><a class="btn" href="{{ route('admin.users.index') }}">Back to users</a></x-slot:actions>
 
-    <form method="post" action="{{ $editing ? route('admin.users.update', $user) : route('admin.users.store') }}" class="card max-w-lg space-y-4">
+    <form method="post" action="{{ $editing ? route('admin.users.update', $user) : route('admin.users.store') }}" class="card max-w-lg space-y-4" data-draft>
         @csrf
         @if ($editing) @method('PUT') @endif
         <x-admin::field name="name" label="Name" :value="$user->name" required />

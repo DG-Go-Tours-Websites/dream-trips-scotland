@@ -25,6 +25,7 @@ class Icons
         'headset' => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.500"/><rect x="17" y="13" width="4" height="6" rx="1.500"/><path d="M19 19c0 1.500-2 2.500-5 2.500"/>',
         'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
         'chevron-left' => '<path d="m15 5-7 7 7 7"/>',
+        'chevron-right' => '<path d="m9 5 7 7-7 7"/>',
         'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
         'close' => '<path d="M6 6l12 12M18 6 6 18"/>',
         'calendar' => '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',

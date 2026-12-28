@@ -380,3 +380,9 @@ Source URL = `https://dreamtripsscotland.com/wp-content/uploads/` followed by th
 | `2026/12/quiz/unsure` | Survey tile: Unsure just researching |
 | `2026/12/quiz/winter` | Survey tile: Winter |
 | `2026/12/quiz/yes` | Survey tile: Yes |
+
+## Small Group Tours page (30 December 2026)
+
+Uses photos already in the library (`2026/05/scotland-tours-2`, `2026/05/small-group-3`, `2026/05/cooach`, `2026/05/escorted-tours-1`, `2026/05/scotland-tours-3`, `2026/05/gallery4-1`, `2026/06/loch-lomond`, `2026/06/scotland-6`, `2026/05/scotland-bg-1`, the three reviewer portraits and the home gallery). They stand in for the old page's photos until the originals are supplied.
+
+**Update, 28 December 2026:** the hero (`2026/06/scotland-4`), journeys background (`2026/05/scotland-bg`), journey cards (`2026/06/family-scotland-tours`, `senior-scotland-adventures`, `custom-private-tours`), why (`2026/05/small-group-2`), benefits (`2026/05/customized-small-group-tours`, `2026/05/scotland-2-1`) and review background (`2026/05/scotland-1`) are the owner's own photos from the old page.

@@ -1,6 +1,6 @@
 <section class="bg-white py-14 lg:py-[90px]" aria-labelledby="journeys-heading">
     <div class="container-site">
-        <x-section-heading id="journeys-heading" :eyebrow="$content['eyebrow']" :heading="$content['heading']" :text="$content['text']" />
+        <x-section-heading id="journeys-heading" :eyebrow="$content['eyebrow']" :heading="$content['heading']" :text="$content['text']" class="max-md:[&>p.mt-5]:hidden" />
     </div>
     {{-- The cards run edge to edge; their height grows with the screen so the photos keep their shape. --}}
     <div class="mt-12 lg:mt-[74px]">

@@ -109,6 +109,7 @@ class HomeSeeder extends Seeder
                 'video_id' => 'VEgYa9z4-s4', // background video on larger screens
             ],
             'gallery' => [
+                'hide_on_mobile' => true,
                 'eyebrow' => 'Gallery',
                 'heading' => 'Discover the Best of Scotland',
                 'text' => 'Scotland has a way of taking your breath away around every corner. These are just a few of the moments travelers have experienced — and yours could be next.',
@@ -139,6 +140,7 @@ class HomeSeeder extends Seeder
                 'text' => 'Our journeys are supported by trusted partners who share our commitment to exceptional service, seamless travel, and unforgettable experiences.',
             ],
             'articles' => [
+                'hide_on_mobile' => true,
                 'eyebrow' => 'Latest Articles',
                 'heading' => 'Our Articles',
                 'text' => 'A curated collection of insights, guides, and stories to inspire your next unforgettable Scotland experience.',

@@ -2,7 +2,7 @@
     Base page. <x-layouts.app :title="…" :description="…" :image="$media" :breadcrumbs="['Page' => url]" noindex overlay>
     Use the "head" slot for page-specific tags such as image preloads.
 --}}
-@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'overlay' => false, 'breadcrumbs' => []])
+@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'overlay' => false, 'landing' => null, 'breadcrumbs' => []])
 @php
     $title = $title ?: site('default_seo_title', site('brand_name'));
     // Search results show about 60 characters; a longer title loses the " | Brand" ending rather than its keywords.
@@ -70,16 +70,21 @@
         @php $trail = ['Home' => url('/')] + $breadcrumbs; @endphp
         <x-json-ld :data="['@type' => 'BreadcrumbList', 'itemListElement' => collect($trail)->keys()->map(fn ($name, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => $trail[$name]])->all()]" />
     @endif
+    <x-custom-code placement="head" />
 </head>
 <body>
+    <x-custom-code placement="body_start" />
     <a href="#main" class="sr-only z-[60] bg-white px-4 py-2 text-ink focus:not-sr-only focus:absolute focus:left-2 focus:top-2">Skip to content</a>
-    <x-site.header :overlay="$overlay" />
+    <x-site.header :overlay="$overlay" :landing="$landing" />
     <main id="main">
         {{ $slot }}
     </main>
-    <x-site.footer />
-    <x-site.sticky-bar />
+    <x-site.footer :landing="$landing" />
+    @unless ($landing)
+        <x-site.sticky-bar />
+    @endunless
     <x-modal />
     <x-cookie-banner />
+    <x-custom-code placement="body_end" />
 </body>
 </html>

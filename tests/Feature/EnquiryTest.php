@@ -12,8 +12,10 @@ use App\Support\Consent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\ViewErrorBag;
 use Tests\Concerns\SendsEnquiries;
 use Tests\TestCase;
 
@@ -138,6 +140,30 @@ class EnquiryTest extends TestCase
         $this->assertDatabaseCount('enquiries', 0);
     }
 
+    public function test_the_travel_date_is_required_with_a_clear_message(): void
+    {
+        Http::fake($this->fakeRecaptcha());
+
+        foreach ([null, ''] as $empty) {
+            $this->post('/enquiry', $this->enquiryData(['travel_date' => $empty]))
+                ->assertSessionHasErrors(['travel_date' => 'Please choose your preferred travel date.']);
+        }
+
+        $this->post('/enquiry', $this->enquiryData(['travel_date' => 'next summer']))
+            ->assertSessionHasErrors(['travel_date' => 'Please choose a valid travel date.']);
+
+        $this->assertDatabaseCount('enquiries', 0);
+    }
+
+    public function test_every_form_marks_the_travel_date_as_required(): void
+    {
+        Page::create(['slug' => 'contact-us', 'title' => 'Contact'])->sections()->create(['key' => 'contact', 'data' => ['heading' => 'Contact', 'map_heading' => 'Find us']]);
+
+        $html = $this->get('/contact-us')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('/<input[^>]*name="travel_date"[^>]*\brequired\b/s', $html);
+    }
+
     public function test_a_filled_honeypot_is_discarded_quietly(): void
     {
         Http::fake($this->fakeRecaptcha());
@@ -221,5 +247,18 @@ class EnquiryTest extends TestCase
         $this->app->forgetScopedInstances();
 
         $this->get('/about-us')->assertSeeInOrder(["'consent', 'default'", 'googletagmanager.com/gtm.js', 'GTM-ABC1234'], false);
+    }
+
+    public function test_the_contact_fields_carry_the_oai_classes_and_keep_their_own(): void
+    {
+        view()->share('errors', new ViewErrorBag);
+        $html = Blade::render('<x-enquiry-form uid="t" form="Test" extended />');
+
+        foreach (['first_name' => 'oai-first-name', 'last_name' => 'oai-last-name', 'email' => 'oai-email', 'country_code' => 'oai-phone-cc', 'phone' => 'oai-phone'] as $name => $class) {
+            $this->assertMatchesRegularExpression('/<(?:input|select) class="field '.preg_quote($class, '/').'"[^>]* name="'.$name.'"/', $html, "{$name} should have {$class} next to its own field class");
+        }
+        // This form has no full name or postal code field, so those classes are not used.
+        $this->assertStringNotContainsString('oai-full-name', $html);
+        $this->assertStringNotContainsString('oai-postal-code', $html);
     }
 }

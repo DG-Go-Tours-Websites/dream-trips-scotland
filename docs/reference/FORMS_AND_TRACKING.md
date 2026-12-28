@@ -8,7 +8,7 @@ All post to `POST /enquiry` (`EnquiryController` → `StoreEnquiryRequest` → `
 
 ### Fields
 
-First name, last name, email, country code and phone (required); preferred travel date, second quote from a partner, special request. Pop-up, package, contact and quote forms also ask time of year, group size and nights. The survey sends `quiz[key]`; package forms send the package id (the name is read from the database).
+First name, last name, email, country code, phone and preferred travel date (all required; the date must be today or later); second quote from a partner, special request. Pop-up, package, contact and quote forms also ask time of year, group size and nights. The survey sends `quiz[key]`; package forms send the package id (the name is read from the database).
 
 ### Protection
 

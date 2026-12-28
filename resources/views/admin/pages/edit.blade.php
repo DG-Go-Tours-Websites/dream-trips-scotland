@@ -4,7 +4,7 @@
         @if ($isPublic)<a class="btn" href="{{ $page->slug === 'home' ? url('/') : url($page->slug) }}" target="_blank" rel="noopener">View page</a>@endif
     </x-slot:actions>
 
-    <form method="post" action="{{ route('admin.pages.update', $page) }}" class="space-y-4">
+    <form method="post" action="{{ route('admin.pages.update', $page) }}" class="space-y-4" data-draft>
         @csrf @method('PUT')
 
         <section class="card grid gap-4 sm:grid-cols-2">

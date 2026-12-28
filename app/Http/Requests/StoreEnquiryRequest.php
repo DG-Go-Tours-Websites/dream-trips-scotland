@@ -51,7 +51,7 @@ class StoreEnquiryRequest extends FormRequest
             'email' => ['required', 'string', 'email:rfc', 'max:190'],
             'country_code' => ['required', Rule::in(array_keys(config('site.country_codes')))],
             'phone' => ['required', 'string', 'max:30'],
-            'travel_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'travel_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'time_of_year' => ['nullable', Rule::in(config('site.seasons'))],
             'group_size' => $count,
             'nights' => $count,
@@ -73,6 +73,8 @@ class StoreEnquiryRequest extends FormRequest
             'consent_version.*' => 'Our consent wording has changed. Please read it, tick the box and send again.',
             'first_name.not_regex' => 'Please enter your name without web addresses.',
             'last_name.not_regex' => 'Please enter your name without web addresses.',
+            'travel_date.required' => 'Please choose your preferred travel date.',
+            'travel_date.date_format' => 'Please choose a valid travel date.',
             'travel_date.after_or_equal' => 'Choose today or a later date.',
         ];
     }

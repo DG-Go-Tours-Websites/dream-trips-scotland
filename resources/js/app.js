@@ -5,6 +5,7 @@
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import carousel from './components/carousel';
+import packagePager from './components/package-pager';
 import quiz from './components/quiz';
 import enquiryModal from './components/enquiry-modal';
 import enquiryForm from './components/enquiry-form';
@@ -14,6 +15,7 @@ import backgroundVideo from './components/background-video';
 
 Alpine.plugin(focus);
 Alpine.data('carousel', carousel);
+Alpine.data('packagePager', packagePager);
 Alpine.data('quiz', quiz);
 Alpine.data('enquiryModal', enquiryModal);
 Alpine.data('enquiryForm', enquiryForm);

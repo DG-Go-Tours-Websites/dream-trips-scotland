@@ -4,7 +4,7 @@
         <a class="btn" href="{{ route('admin.content.index', $type) }}">Back to list</a>
     </x-slot:actions>
 
-    <form method="post" action="{{ $editing ? route('admin.content.update', [$type, $record->id]) : route('admin.content.store', $type) }}" class="card space-y-4">
+    <form method="post" action="{{ $editing ? route('admin.content.update', [$type, $record->id]) : route('admin.content.store', $type) }}" class="card space-y-4" data-draft>
         @csrf
         @if ($editing) @method('PUT') @endif
 

@@ -41,6 +41,7 @@ class SecurityController extends Controller
             'security_max_failures' => ['required', 'integer', 'between:3,100'],
             'security_window_minutes' => ['required', 'integer', 'between:1,1440'],
             'security_block_minutes' => ['required', 'integer', 'between:1,10080'],
+            'security_idle_minutes' => ['nullable', 'integer', 'between:'.SecuritySettings::IDLE_MIN_MINUTES.','.$settings->idleMaxMinutes()],
             'security_alert_email' => ['nullable', 'string', 'max:500', $this->emails()],
             'security_allowlist' => ['nullable', 'string', 'max:1000', $this->addresses()],
             'admin_login_path' => ['nullable', 'string', 'regex:/^[a-z0-9][a-z0-9-]{2,38}[a-z0-9]$/', $this->unusedAddress()],
@@ -50,7 +51,7 @@ class SecurityController extends Controller
             'forget_threat_key' => ['boolean'],
             'threat_min_score' => ['required', 'integer', 'between:1,100'],
             'threat_report' => ['boolean'],
-        ], ['admin_login_path.regex' => 'Use 4 to 40 lower case letters, numbers or hyphens, such as team-entrance-7.'], ['admin_login_path' => 'sign-in address']);
+        ], ['admin_login_path.regex' => 'Use 4 to 40 lower case letters, numbers or hyphens, such as team-entrance-7.'], ['admin_login_path' => 'sign-in address', 'security_idle_minutes' => 'inactivity time']);
 
         $forget = $request->boolean('forget_threat_key');
         $hasKey = ! $forget && (filled($data['threat_api_key'] ?? null) || $settings->threatKey() !== null);
@@ -65,6 +66,7 @@ class SecurityController extends Controller
         foreach (['security_max_failures', 'security_window_minutes', 'security_block_minutes', 'threat_min_score'] as $key) {
             Setting::updateOrCreate(['key' => $key], ['value' => (string) $data[$key]]);
         }
+        Setting::updateOrCreate(['key' => 'security_idle_minutes'], ['value' => (string) ($data['security_idle_minutes'] ?? SecuritySettings::DEFAULTS['security_idle_minutes'])]);
         foreach (['security_alert_email', 'security_allowlist', 'admin_login_path'] as $key) {
             Setting::updateOrCreate(['key' => $key], ['value' => filled($data[$key] ?? null) ? trim($data[$key]) : null]);
         }

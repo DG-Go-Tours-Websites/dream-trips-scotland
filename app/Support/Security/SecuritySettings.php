@@ -17,7 +17,13 @@ class SecuritySettings
         'security_window_minutes' => 15,
         'security_block_minutes' => 60,
         'threat_min_score' => 75,
+        'security_idle_minutes' => 30,
     ];
+
+    /** Seconds before the end that the "stay signed in?" warning appears. */
+    public const IDLE_WARNING_SECONDS = 60;
+
+    public const IDLE_MIN_MINUTES = 5;
 
     private function value(string $key): ?string
     {
@@ -45,6 +51,25 @@ class SecuritySettings
     public function blockMinutes(): int
     {
         return $this->number('security_block_minutes');
+    }
+
+    /** Longest allowed: the session itself ends after this many minutes (SESSION_LIFETIME), so a longer setting could never apply. */
+    public function idleMaxMinutes(): int
+    {
+        return max(self::IDLE_MIN_MINUTES, (int) config('session.lifetime'));
+    }
+
+    /** Minutes without activity before an admin is signed out. */
+    public function idleMinutes(): int
+    {
+        $minutes = (int) ($this->value('security_idle_minutes') ?? self::DEFAULTS['security_idle_minutes']);
+
+        return min($this->idleMaxMinutes(), max(self::IDLE_MIN_MINUTES, $minutes));
+    }
+
+    public function idleSeconds(): int
+    {
+        return $this->idleMinutes() * 60;
     }
 
     /** Who is emailed about repeated failures: the Security tab's address, else the enquiry notification addresses. */

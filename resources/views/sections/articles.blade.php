@@ -1,4 +1,4 @@
-<section class="bg-white py-14 lg:py-[90px]" aria-labelledby="articles-heading">
+<section @class(['bg-white py-14 lg:py-[90px]', 'max-md:hidden' => ! empty($content['hide_on_mobile'])]) aria-labelledby="articles-heading">
     <div class="container-site">
         <x-section-heading id="articles-heading" :eyebrow="$content['eyebrow'] ?? null" :heading="$content['heading']" :text="$content['text'] ?? null" />
         <x-carousel class="mt-8 lg:mt-12" label="Latest articles" track="gap-2.5 lg:gap-[30px]">

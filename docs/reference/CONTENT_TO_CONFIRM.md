@@ -24,6 +24,7 @@ Terms and Conditions and the Privacy Policy were copied from the previous site. 
 | Privacy contact | The policy gives `sarah@dreamtripsscotland.com`. Confirm, or change it to the general address. |
 | Google AdSense and DART cookies | The policy describes advertising the new site does not use, and does not describe Google Ads, Tag Manager, reCAPTCHA, Google Maps, YouTube or the CRM. |
 | SMS consent | The policy does not mention text messages, which the consent box asks for. |
+| Visitor counting (Analytics tab) | Added 29 December 2026. It counts page views without cookies and keeps only a monthly scrambled code, not the address. The policy should say the site counts visits this way. |
 | Cookies and stored data | The policy does not describe the site's cookies (30-day visit source, cookie choice) or the IP address stored with each enquiry. |
 | How long enquiries are kept | Nothing is deleted automatically. Decide a retention period. |
 | Address | The old policy gave an address in Kinnegad; Mullingar is used everywhere on the owner's instruction (1 December 2026). Both are in Ireland: confirm what a Scotland brand should show. |
@@ -42,6 +43,18 @@ Keep evidence for each; advertising rules require it.
 - "Official Scotland Tour Operator", "Certified Guides", "first aid" training, "24/7 Travel Support", "Guaranteed Departures", "Flexible Cancellation", "Handpicked 4-star accommodations"
 - "People Booked" and "Customer Reviews" counts on package cards
 - All reviews and eight partner logos
+
+## Small Group Tours page (/small-group-tours, 30 December 2026)
+
+Built from the owner's full-page screenshot of the old page, so please check:
+
+| Item | Note |
+|---|---|
+| Figures | 6,200+, 500+, 4.9, 7 days support, 15+ years, 12 guides, 214 locations, "Trusted ... Since 2010", "Save up to $1000" (top bar), 456+ reviews, and the journey card review counts 152 / 154 / 150: all copied from the screenshot, none checked against records |
+| "Star Your Journey Now" | The old page's typo is kept on the "Travel With Confidence"-style block, as the owner asked for an exact copy. Say if it should read "Start" |
+| Images | The hero, journey cards, about, why, benefits, FAQ and review background now use the owner's original photos from the old page (fetched through a browser, 28 December 2026). The gallery and the three reviewer portraits still use existing site photos; check them against the old page |
+| Ireland option | The survey card asks "Scotland or Ireland?" as on the old page; this is the shared survey |
+| Tablet and phone | Only the desktop screenshot was available; those layouts follow the site's own rules and have not been compared with the old page |
 
 ## Staff
 
@@ -71,3 +84,5 @@ Keep evidence for each; advertising rules require it.
 | Mail service (SMTP) | To be provided, so enquiry emails are delivered |
 | Button colour | The red buttons miss the accessibility contrast standard (3.9:1). Approve `#D23C34` to fix |
 | Cookie default | Analytics and advertising are off until the visitor accepts. Confirm this suits your advertising for US and Canadian visitors |
+
+- **Small Group Tours on a phone:** the survey card labels (Scotland, Ireland) are 15px DM Sans here and 18px system font on the old page (shared survey card, left alone); gallery captions use DM Sans where the old page uses Syne, and "Let Us Handle Everything" uses DM Sans where it uses Jost. Tablet is still about 300px shorter than the old page.

@@ -3,6 +3,7 @@
 namespace App\Support\Audit;
 
 use App\Models\ActivityLog;
+use App\Models\AdminDraft;
 use App\Models\QuizOption;
 use App\Models\Setting;
 use App\Support\Versioning\Snapshot;
@@ -92,7 +93,7 @@ class ActivityRecorder
     /** Called before a row is written: keep a copy of what it, or the item it belongs to, looks like now. */
     public function capture(Model $model): void
     {
-        if (! $this->active || $model instanceof ActivityLog) {
+        if (! $this->active || $model instanceof ActivityLog || $model instanceof AdminDraft) {
             return;
         }
 
@@ -119,7 +120,7 @@ class ActivityRecorder
     /** Called for eloquent.created / updated / deleted while an admin request is being handled. */
     public function record(string $action, Model $model): void
     {
-        if (! $this->active || $model instanceof ActivityLog) {
+        if (! $this->active || $model instanceof ActivityLog || $model instanceof AdminDraft) {
             return;
         }
 

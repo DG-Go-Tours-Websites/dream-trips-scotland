@@ -10,7 +10,7 @@
      x-data="quiz({{ Js::from($steps->pluck('key')) }}, {{ $returning ? $steps->count() : 0 }}, {{ Js::from($returning ? (object) old('quiz', []) : (object) []) }}, {{ Js::from($steps->where('type', 'select')->pluck('key')->values()) }})">
 
     <div class="bg-brand-deep p-5 text-white">
-        <h2 class="text-xl font-bold leading-6 tracking-[0.6px] lg:text-2xl lg:leading-[28.8px] lg:tracking-[0.72px]">{{ $content['heading'] }}</h2>
+        <h2 @class(['font-bold', 'text-xl leading-6 tracking-[0.6px] lg:text-2xl lg:leading-[28.8px] lg:tracking-[0.72px]' => empty($content['compact']), 'text-[22px] leading-[23.1px] tracking-[-0.22px] md:text-xl md:leading-6 md:tracking-[0.6px] lg:text-2xl lg:leading-[28.8px] lg:tracking-[0.72px]' => ! empty($content['compact'])])>{{ $content['heading'] }}</h2>
         <p class="mt-5 flex items-center justify-center gap-2 font-tight text-[11px] lg:text-sm">
             <x-icon name="star" class="size-4 text-star" /> {{ $content['rating'] }}
         </p>

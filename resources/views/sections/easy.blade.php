@@ -1,6 +1,6 @@
 <section class="bg-white py-14 lg:py-[90px]" aria-labelledby="easy-heading">
     <div class="container-site">
-        <x-section-heading id="easy-heading" :eyebrow="$content['eyebrow']" :heading="$content['heading']" :text="$content['text']" class="[&>p]:max-w-[960px]" />
+        <x-section-heading id="easy-heading" :eyebrow="$content['eyebrow']" :heading="$content['heading']" :text="$content['text']" class="[&>p]:max-w-[960px] max-md:[&>p.mt-5]:hidden" />
         <x-carousel class="mt-10 lg:mt-16" label="Stress-free travel" track="gap-2.5 lg:gap-[30px] lg:px-2.5">
             @foreach ($content['items'] as $item)
                 <li class="w-[calc(100%-35px)] border border-brand/10 bg-brand-card p-6 text-center text-white sm:w-[calc((100%-10px)/2)] lg:w-[calc((100%-60px)/3)] lg:p-10">

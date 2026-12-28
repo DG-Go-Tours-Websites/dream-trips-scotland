@@ -19,6 +19,16 @@ class PackageSeeder extends Seeder
     /** Slugs used by the recovery script that differ from the tour type URL. */
     private const TYPE_SLUGS = ['chauffeur-driven' => 'private-escorted'];
 
+    /** Photos whose file name gives a poor description. Keep in step with the 2026_12_28 migration. */
+    private const ALT = [
+        '2025/06/80730-edinburgh-castle-large-1-683fce21dbdcd' => 'Autumn view over Edinburgh’s rooftops to Edinburgh Castle',
+        '2026/12/day-13-edinburgh-2-6b192890ce3dc' => 'Dugald Stewart Monument on Calton Hill above the Edinburgh skyline',
+        '2026/12/day-7-dublin-2-69dc9b4201a95' => 'River Liffey and Ha’penny Bridge in Dublin at sunset',
+        '2026/12/day-7-stirling-2-6b19546d6e84e' => 'Aerial view of the Wallace Monument near Stirling',
+        '2026/12/day-2-epic-6b19288b4a33f' => 'The EPIC sign outside the museum entrance in Dublin',
+        '2026/12/day-3-kilarney-national-park-6b19288bb6c82' => 'Still lake framed by autumn ferns in Killarney National Park',
+    ];
+
     private MediaLibrary $media;
 
     public function run(MediaLibrary $media): void
@@ -95,6 +105,10 @@ class PackageSeeder extends Seeder
     {
         if (! $source) {
             return null;
+        }
+
+        if ($described = self::ALT[$this->media->key($source)] ?? null) {
+            return $this->media->fromSource($source, $described, $width, $height)->id;
         }
 
         // File names such as "eilean-donan-castle-2" describe the place; generic names do not.

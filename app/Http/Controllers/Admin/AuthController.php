@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Middleware\EnforceIdleTimeout;
+use App\Models\AdminDraft;
 use App\Models\AdminUser;
 use App\Support\Security\LoginAddress;
 use App\Support\Security\LoginGuard;
@@ -161,9 +163,16 @@ class AuthController extends Controller
         Auth::login($user, $remember);
         $request->session()->forget('login.pending');
         $request->session()->regenerate();
+        $request->session()->put(EnforceIdleTimeout::KEY, now()->timestamp); // the inactivity clock starts at sign-in
         $user->forceFill(['last_login_at' => now()])->save();
         RateLimiter::clear('login|'.Str::lower($user->email).'|'.$request->ip());
         $this->guard->succeeded($request->ip(), $user->email, $method);
+
+        // Signed out by inactivity with changes not saved: back to that page, where RestoreDraft refills the form.
+        $draft = AdminDraft::latestFor($user->id);
+        if ($draft && AdminDraft::validPath($draft->path)) {
+            return redirect($draft->path);
+        }
 
         return redirect()->intended(route('admin.dashboard'));
     }

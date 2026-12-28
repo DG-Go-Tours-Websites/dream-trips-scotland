@@ -64,16 +64,16 @@
 
     <div @class(['grid gap-3 sm:grid-cols-2' => ! $modal, 'grid grid-cols-6 gap-2 sm:gap-3' => $modal])>
         <x-form.field label="First name" :for="$id('first_name')" name="first_name" :show="$active" required :class="$span('', 'col-span-3')">
-            <input class="field" id="{{ $id('first_name') }}" name="first_name" value="{{ $value('first_name') }}" autocomplete="given-name" maxlength="80" {{ $hint('First name *') }} required {{ $invalid('first_name') }}>
+            <input class="field oai-first-name" id="{{ $id('first_name') }}" name="first_name" value="{{ $value('first_name') }}" autocomplete="given-name" maxlength="80" {{ $hint('First name *') }} required {{ $invalid('first_name') }}>
         </x-form.field>
         <x-form.field label="Last name" :for="$id('last_name')" name="last_name" :show="$active" required :class="$span('', 'col-span-3')">
-            <input class="field" id="{{ $id('last_name') }}" name="last_name" value="{{ $value('last_name') }}" autocomplete="family-name" maxlength="80" {{ $hint('Last name *') }} required {{ $invalid('last_name') }}>
+            <input class="field oai-last-name" id="{{ $id('last_name') }}" name="last_name" value="{{ $value('last_name') }}" autocomplete="family-name" maxlength="80" {{ $hint('Last name *') }} required {{ $invalid('last_name') }}>
         </x-form.field>
         <x-form.field label="Email" :for="$id('email')" name="email" :show="$active" required :class="$span('sm:col-span-2', 'col-span-6')">
-            <input class="field" id="{{ $id('email') }}" type="email" name="email" value="{{ $value('email') }}" autocomplete="email" maxlength="190" {{ $hint('Email *') }} required {{ $invalid('email') }}>
+            <input class="field oai-email" id="{{ $id('email') }}" type="email" name="email" value="{{ $value('email') }}" autocomplete="email" maxlength="190" {{ $hint('Email *') }} required {{ $invalid('email') }}>
         </x-form.field>
         <x-form.field label="Country code" :for="$id('country_code')" name="country_code" :show="$active" required :class="$span('', 'col-span-2')">
-            <select class="field" id="{{ $id('country_code') }}" name="country_code" autocomplete="country" required @change="countryChanged()" {{ $invalid('country_code') }}>
+            <select class="field oai-phone-cc" id="{{ $id('country_code') }}" name="country_code" autocomplete="country" required @change="countryChanged()" {{ $invalid('country_code') }}>
                 @foreach (config('site.country_codes') as $iso => [$label, $dial, $digits])
                     {{-- The pop-up's country box is narrow, so it shows the short form ("US +1"). --}}
                     <option value="{{ $iso }}" data-dial="{{ $dial }}" data-digits="{{ $digits }}" @selected($value('country_code', 'US') === $iso)>{{ $modal ? $iso.' '.$dial : $label }}</option>
@@ -81,7 +81,7 @@
             </select>
         </x-form.field>
         <x-form.field label="Phone" :for="$id('phone')" name="phone" :show="$active" required :class="$span('', 'col-span-4')">
-            <input class="field" id="{{ $id('phone') }}" type="tel" name="phone" value="{{ $value('phone') }}" autocomplete="tel-national" inputmode="numeric" maxlength="30" @input="phoneTyped()" @blur="phoneBlurred()" {{ $hint('Phone *') }} required {{ $invalid('phone') }}>
+            <input class="field oai-phone" id="{{ $id('phone') }}" type="tel" name="phone" value="{{ $value('phone') }}" autocomplete="tel-national" inputmode="numeric" maxlength="30" @input="phoneTyped()" @blur="phoneBlurred()" {{ $hint('Phone *') }} required {{ $invalid('phone') }}>
         </x-form.field>
 
         @if ($extended)
@@ -105,14 +105,15 @@
             @endforeach
         @endif
 
-        <x-form.field label="Preferred travel date (approx.)" :for="$id('travel_date')" name="travel_date" :show="$active" :class="$span($secondQuote ? '' : 'sm:col-span-2', 'col-span-6')">
+        <x-form.field label="Preferred travel date (approx.)" :for="$id('travel_date')" name="travel_date" :show="$active" required :class="$span($secondQuote ? '' : 'sm:col-span-2', 'col-span-6')">
             {{-- A click anywhere in the box opens the calendar. In the pop-up the field's name shows inside the box while it is empty. --}}
             <div class="relative" x-data="{ empty: {{ $value('travel_date') ? 'false' : 'true' }} }">
-                <input id="{{ $id('travel_date') }}" type="date" name="travel_date" value="{{ $value('travel_date') }}" min="{{ now()->toDateString() }}" {{ $invalid('travel_date') }}
-                       x-on:click="openCalendar($el)" x-on:input="empty = ! $el.value" x-on:change="empty = ! $el.value"
+                <input id="{{ $id('travel_date') }}" type="date" name="travel_date" value="{{ $value('travel_date') }}" min="{{ now()->toDateString() }}" required {{ $invalid('travel_date') }}
+                       x-on:click="openCalendar($el)" x-on:invalid="$el.setCustomValidity($el.validity.rangeUnderflow ? 'Choose today or a later date.' : 'Please choose your preferred travel date.')"
+                       x-on:input="empty = ! $el.value; $el.setCustomValidity('')" x-on:change="empty = ! $el.value; $el.setCustomValidity('')"
                        @class(['field cursor-pointer', 'peer' => $modal]) @if ($modal) :class="empty && 'text-transparent focus:text-ink'" @endif>
                 @if ($modal)
-                    <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-base text-[#8a97a3] peer-focus:hidden" x-show="empty" aria-hidden="true">Preferred travel date (approx.)</span>
+                    <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-base text-[#8a97a3] peer-focus:hidden" x-show="empty" aria-hidden="true">Preferred travel date (approx.) *</span>
                 @endif
             </div>
         </x-form.field>

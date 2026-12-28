@@ -51,3 +51,4 @@ Also left out:
 - Dollar-saving badges were hidden on the old package cards and are not shown there.
 - Package and several inner pages showed white menu text on a white bar on the old site; they now use the blue bar.
 - The contact map loads only when scrolled into view.
+- Small Group Tours (/small-group-tours) is a landing page: it has no menu and a short footer, set by its "landing" section. Its payment cards use the old page's order, and the countdowns on its package cards are worked out from each package's end date rather than the old fixed "6 days".

@@ -47,7 +47,7 @@ return fn (Closure $image): array => [
                 'eyebrow' => '',
                 'text' => 'No hidden costs. No overcrowded buses. No tourist traps. Just a carefully crafted Scotland experience designed around the things that matter most to you as a traveler.',
             ],
-            'articles' => ['shared' => 'home.articles', 'eyebrow' => ''],
+            'articles' => ['shared' => 'home.articles', 'eyebrow' => '', 'hide_on_mobile' => false],
             'payments' => ['shared' => 'home.payments', 'eyebrow' => ''],
             'testimonials' => [
                 'heading' => 'What Our Guests Say',

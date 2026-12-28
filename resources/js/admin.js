@@ -1,15 +1,18 @@
-/** The staff area: image picker, rich text editor and repeating fields. */
+/** The staff area: image picker, rich text editor, repeating fields and the inactivity sign-out. */
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import mediaPicker from './admin/media-picker';
 import richText from './admin/rich-text';
 import repeater from './admin/repeater';
+import idleTimeout from './admin/idle-timeout';
 import './admin/list-editor';
+import './admin/drafts';
 
 Alpine.plugin(focus);
 Alpine.store('picker', mediaPicker);
 Alpine.data('richText', richText);
 Alpine.data('repeater', repeater);
+Alpine.data('idleTimeout', idleTimeout);
 
 import './admin/trash.js';
 

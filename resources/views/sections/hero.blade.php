@@ -8,8 +8,10 @@
     $variant = $content['variant'] ?? 'default';
     $banner = $variant === 'banner';
     $classic = $variant === 'classic';
+    // "fit" => "sgt": the sizes of the old Small Group Tours opening (as tall as the screen like the old page, 680 + 610 columns, 48px heading).
+    $sgt = ($content['fit'] ?? null) === 'sgt';
 @endphp
-<section class="relative isolate flex items-center overflow-hidden bg-[#031927] text-white lg:min-h-[max(50rem,100svh)]">
+<section class="relative isolate flex items-center overflow-hidden bg-[#031927] text-white {{ $sgt ? 'min-h-screen' : 'lg:min-h-[max(50rem,100svh)]' }}">
     <x-media :media="$images[$content['image'] ?? 0] ?? null" alt="" eager sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
     <div @class([
         'absolute inset-0 -z-10',
@@ -19,7 +21,9 @@
 
     <div @class([
         'container-site grid w-full items-center gap-6 pb-12 pt-[110px] lg:!px-5 lg:pb-16 lg:pt-[120px]',
-        'lg:grid-cols-2 lg:gap-[50px]' => ! $banner,
+        'max-md:!pb-[84px] max-md:!pt-10 lg:!pb-[54px]' => $sgt,
+        'lg:grid-cols-2 lg:gap-[50px]' => ! $banner && ! $sgt,
+        '!max-w-[1330px] md:grid-cols-[1fr_357px] md:justify-between md:gap-10 lg:grid-cols-[680px_610px]' => $sgt,
         'justify-items-center' => $banner,
     ])>
         <div @class(['min-w-0 text-center', 'lg:text-left' => ! $banner])>
@@ -52,11 +56,11 @@
             @else
                 {{-- The home page opening (the one with figures) is letter-spaced; the others are set tighter and bold. --}}
                 @php $spaced = ! empty($content['stats']); @endphp
-                <h1 @class(['mt-5 text-[30px] font-semibold leading-[1.2] lg:text-[56px]', 'tracking-[1.5px] lg:tracking-[2.8px]' => $spaced])>
+                <h1 @class(['mt-5 font-semibold', 'text-[30px] leading-[1.2] lg:text-[56px]' => ! $sgt, 'text-[33px] leading-[39.6px] tracking-[1.65px] md:text-[48px] md:leading-[57.6px] md:tracking-[2.4px]' => $sgt, 'tracking-[1.5px] lg:tracking-[2.8px]' => $spaced])>
                     {{ $content['heading'] }} <span @class(['text-accent', 'font-normal' => $spaced])>{{ $content['highlight'] }}</span>
                 </h1>
                 <div class="mx-auto mt-3 h-0.5 w-[80px] bg-cta lg:mx-0 lg:mt-5"></div>
-                <p class="mt-5 hidden text-lg leading-[27px] lg:block">{{ $content['text'] }}</p>
+                <p @class(['mt-5 hidden text-lg lg:block', 'leading-[27px]' => ! $sgt, 'leading-[30.6px]' => $sgt])>{{ $content['text'] }}</p>
                 @if (! empty($content['stats']))
                     <dl class="mt-6 hidden gap-8 lg:flex">
                         @foreach ($content['stats'] as $stat)
@@ -78,7 +82,7 @@
         </div>
 
         @if (! empty($quiz) && $quizSteps->isNotEmpty())
-            <div @class(['w-full min-w-0', 'lg:max-w-[640px] lg:justify-self-end' => ! $banner, 'max-w-[640px]' => $banner])>
+            <div @class(['w-full min-w-0', 'lg:max-w-[640px] lg:justify-self-end' => ! $banner && ! $sgt, 'md:max-w-[357px] lg:max-w-[610px] md:justify-self-end' => $sgt, 'max-w-[640px]' => $banner])>
                 <x-quiz :steps="$quizSteps" :content="$quiz" />
             </div>
         @endif

@@ -21,6 +21,8 @@ Open **My account** (left menu, under your name).
 - **Brute-force protection:** an address that fails to sign in too many times (default 10 in 15 minutes) is blocked (default 60 minutes) and the alert email is sent with the address, the number of tries and the accounts it tried. Addresses in *Never block these addresses* are exempt (add the office IP). Blocked addresses can be unblocked, and you can block one by hand. Alert emails need working mail settings.
 - **Shared threat network:** with a free key from abuseipdb.com, addresses that other websites have reported as attackers are refused at sign-in, and addresses blocked here can be reported to it (only the address and a fixed sentence are sent). If the service is down, sign-in carries on normally.
 - **Secret sign-in address:** write it down before saving. Locked out? On the server run `php artisan admin:reset-security` (add `--email=you@example.com` to also remove that person's authenticator app and passkeys).
+- **Automatic sign-out:** staff are signed out after a period with no activity (default 30 minutes, set 5 to 120 under "Automatic sign-out"; it cannot exceed the session lifetime). A minute before, an "Are you still there?" box counts down with a "Stay signed in" button; otherwise they return to the sign-in page with a message. The server enforces it too, so closing the tab or a stale page cannot keep a session alive.
+- **Unsaved changes are kept as a draft:** when the warning appears, anything typed but not saved in the page's form (pages, packages, articles and other lists, site settings, Header & Footer, admin users) is saved on the server, never passwords or keys. After signing in again you land on that same page with the changes filled in and a yellow note; review them and press Save, or press "Discard restored changes". Nothing on the website changes until you save. "Stay signed in" throws the draft away because you are still there. A draft is kept for 7 days, and signing in only takes you back to it within 24 hours. If a computer sleeps through the whole period there was no warning, so the draft is made only if the server still accepts it; save before leaving a long edit unattended.
 - **Everyone must use an authenticator app or a passkey:** people without one are sent to My account until they set it up. You must have one yourself first.
 
 ## Dashboard
@@ -33,6 +35,16 @@ Choose **7, 30 or 90 days** at the top right (30 is the default). Everything exc
 - **Where they came from**, **Campaigns** (utm_campaign), **Forms** and **Popular journeys** (enquiries naming a package): the top five of each.
 - **Recent enquiries**: the latest ten.
 - **Site health**: a checklist (reCAPTCHA keys, GoHighLevel, phone, Tag Manager, notification email, email sending, images, [CONFIRM] placeholders). Anything that needs doing has a **Fix** link to the right tab.
+
+## Analytics
+
+Visits and unique visitors to the public website for each month, with the change from the month before, so you can see whether traffic is rising or falling. Choose 6, 12 or 24 months. The current month says "so far" and usually looks lower until it ends.
+
+- **Visit:** someone's first page view, or their first after 30 minutes of nothing (looking at five pages in one sitting is one visit).
+- **Unique visitor:** one browser on one connection, once a month. A person on a phone and a laptop counts twice, so treat it as a close estimate.
+- **Not counted:** search engines and other robots, signed-in staff, the staff area and files such as images.
+- **Privacy:** no cookies are set by the counting and no address is kept, only a scrambled code that changes every month.
+- **History starts the day this tab was added.** Earlier months cannot be filled in. Admins can untick "Count visitors" to pause counting; nothing is deleted.
 
 ## Enquiries
 
@@ -109,6 +121,20 @@ Each has a list: **Add**, **Edit**, arrows to reorder, **Delete**.
 | Send new enquiries to | One or more email addresses |
 | Search title, description, sharing image | Used where a page has none of its own |
 | Google Tag Manager ID | Measurement and advertising tags load only when set |
+
+## Header & Footer (Admins only)
+
+Adds scripts (tracking, chat widgets, pixels), styles or any HTML to the public pages. Editors do not see this tab.
+
+1. **Add code**, then give it a **Name** (only you see it).
+2. **Type**: Script, Style or HTML. Script or Style code pasted without its `<script>` or `<style>` tags is wrapped for you; code that already has tags, and all HTML, is added exactly as pasted.
+3. **Placement**: in `<head>`, at the start of `<body>`, or at the end of `<body>`.
+4. **Runs on**: the entire website, or only the pages you tick (pages, tour packages, articles). Tick **Thank You** for a conversion pixel.
+5. Keep **Run this code on the website** ticked and **Save**.
+
+In the list, click **Active** / **Paused** to switch an entry off or on at once (do this first if a page looks broken after adding code). Entries are printed in the order they were added.
+
+The code runs in every visitor's browser as typed and **whatever cookie choice they made**. For tracking that sets cookies, add it in Google Tag Manager (Site settings), which follows the cookie banner. It is never added to the admin area.
 
 ## GHL Integration
 

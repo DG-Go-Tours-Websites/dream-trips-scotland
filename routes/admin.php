@@ -6,9 +6,12 @@
  */
 
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\CodeSnippetController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DraftController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\GhlController;
 use App\Http\Controllers\Admin\HistoryController;
@@ -18,14 +21,17 @@ use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\RecaptchaController;
 use App\Http\Controllers\Admin\SecurityController;
+use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SheetsController;
 use App\Http\Controllers\Admin\TrashController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Middleware\AdminsOnly;
+use App\Http\Middleware\EnforceIdleTimeout;
 use App\Http\Middleware\EnforceStrongSignIn;
 use App\Http\Middleware\EnsureDefaultLoginAddress;
 use App\Http\Middleware\RecordAdminActivity;
+use App\Http\Middleware\RestoreDraft;
 use Illuminate\Support\Facades\Route;
 
 // With a secret sign-in address set (Security tab) these two answer 404; the form is served at that address instead (routes/web.php).
@@ -43,9 +49,15 @@ Route::middleware('guest')->controller(AuthController::class)->group(function ()
 });
 
 // Every change made in here is written to the History tab automatically.
-Route::middleware(['auth', 'auth.session', EnforceStrongSignIn::class, RecordAdminActivity::class])->group(function () {
+Route::middleware(['auth', 'auth.session', EnforceIdleTimeout::class, EnforceStrongSignIn::class, RestoreDraft::class, RecordAdminActivity::class])->group(function () {
     Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
+    // The inactivity timer in the browser: keep-alive counts as activity; status and the draft routes do not.
+    Route::post('session/keep-alive', [SessionController::class, 'keepAlive'])->name('session.keep-alive');
+    Route::get('session/status', [SessionController::class, 'status'])->name('session.status');
+    Route::post('session/draft', [DraftController::class, 'store'])->name('session.draft.store');
+    Route::delete('session/draft', [DraftController::class, 'destroy'])->name('session.draft.destroy');
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
     // Entries are read-only: there are no routes to change or remove them. Restoring writes a new one.
     Route::get('history', [HistoryController::class, 'index'])->name('history');
     Route::middleware(AdminsOnly::class)->group(function () {
@@ -162,6 +174,20 @@ Route::middleware(['auth', 'auth.session', EnforceStrongSignIn::class, RecordAdm
     Route::middleware(AdminsOnly::class)->group(function () {
         Route::delete('users/{user}/sign-in-security', [UserController::class, 'resetSecurity'])->name('users.reset-security');
         Route::resource('users', UserController::class)->except('show');
+    });
+
+    // Pausing the visitor count is an Admin choice.
+    Route::post('analytics/tracking', [AnalyticsController::class, 'tracking'])->middleware(AdminsOnly::class)->name('analytics.tracking');
+
+    // Header & Footer code runs in every visitor's browser: Admins only.
+    Route::middleware(AdminsOnly::class)->controller(CodeSnippetController::class)->prefix('header-footer')->name('snippets.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('{snippet}/edit', 'edit')->name('edit');
+        Route::put('{snippet}', 'update')->name('update');
+        Route::patch('{snippet}/toggle', 'toggle')->name('toggle');
+        Route::delete('{snippet}', 'destroy')->name('destroy');
     });
 
     // Simple lists (articles, reviews, staff, ...) share one controller; see App\Admin\ContentTypes.

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CaptureAttribution;
+use App\Http\Middleware\CountVisit;
 use App\Http\Middleware\HideFromSearchEngines;
 use App\Http\Middleware\SecurityHeaders;
 use App\Support\CookieChoice;
@@ -21,7 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         then: fn () => Route::middleware('web')->prefix('admin')->name('admin.')->group(__DIR__.'/../routes/admin.php'),
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [HideFromSearchEngines::class, SecurityHeaders::class, CaptureAttribution::class]);
+        $middleware->web(append: [HideFromSearchEngines::class, SecurityHeaders::class, CaptureAttribution::class, CountVisit::class]);
         $middleware->encryptCookies(except: [CookieChoice::COOKIE, 'export_token']); // read by the cookie banner and the admin export button
         // With a secret sign-in address, a visitor who opens /admin/... gets "not found", not a redirect that gives it away.
         $middleware->redirectGuestsTo(fn () => LoginAddress::isCustom() ? throw new NotFoundHttpException : LoginAddress::url());
