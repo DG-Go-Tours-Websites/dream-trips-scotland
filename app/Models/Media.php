@@ -30,13 +30,19 @@ class Media extends Model
         $widths = collect($this->variants)->sort()->values();
         $pick = $width ? ($widths->first(fn ($w) => $w >= $width) ?? $widths->last()) : $widths->last();
 
-        return Storage::disk('public')->url("{$this->directory}/{$pick}.webp");
+        return Storage::disk('public')->url("{$this->directory}/{$pick}.webp").$this->version();
+    }
+
+    /** "?v=" and the time the image last changed: replacing a file under the same name gives a new address, so browsers fetch it again. */
+    private function version(): string
+    {
+        return $this->updated_at ? '?v='.$this->updated_at->timestamp : '';
     }
 
     public function srcset(): string
     {
         return collect($this->variants)->sort()
-            ->map(fn ($w) => Storage::disk('public')->url("{$this->directory}/{$w}.webp")." {$w}w")
+            ->map(fn ($w) => Storage::disk('public')->url("{$this->directory}/{$w}.webp").$this->version()." {$w}w")
             ->implode(', ');
     }
 }

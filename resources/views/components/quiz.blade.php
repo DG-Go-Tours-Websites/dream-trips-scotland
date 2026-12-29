@@ -10,10 +10,20 @@
      x-data="quiz({{ Js::from($steps->pluck('key')) }}, {{ $returning ? $steps->count() : 0 }}, {{ Js::from($returning ? (object) old('quiz', []) : (object) []) }}, {{ Js::from($steps->where('type', 'select')->pluck('key')->values()) }})">
 
     <div class="bg-brand-deep p-5 text-white">
-        <h2 @class(['font-bold', 'text-xl leading-6 tracking-[0.6px] lg:text-2xl lg:leading-[28.8px] lg:tracking-[0.72px]' => empty($content['compact']), 'text-[22px] leading-[23.1px] tracking-[-0.22px] md:text-xl md:leading-6 md:tracking-[0.6px] lg:text-2xl lg:leading-[28.8px] lg:tracking-[0.72px]' => ! empty($content['compact'])])>{{ $content['heading'] }}</h2>
+        <h2 @class(['font-bold', 'text-xl leading-6 tracking-[0.6px] lg:text-2xl lg:leading-[28.8px] lg:tracking-[0.72px]' => empty($content['compact']), 'text-[22px] leading-[23.1px] tracking-[-0.22px] md:text-xl md:leading-6 md:tracking-[0.6px] lg:text-2xl lg:leading-[28.8px] lg:tracking-[0.72px]' => ($content['compact'] ?? null) === true, 'text-[22px] leading-[23.1px] tracking-[-0.22px] md:text-[26px] md:leading-[27.3px] md:tracking-[-0.26px]' => ($content['compact'] ?? null) === 'lg'])>{{ $content['heading'] }}</h2>
+        @if (! empty($content['stats']))
+            {{-- Short facts instead of the rating line (Escorted Tours): icon and capitals, divided by bars. --}}
+            <p class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-ui text-[10px] uppercase leading-4 lg:text-[11px]">
+                @foreach ($content['stats'] as $stat)
+                    <span class="inline-flex items-center gap-1.5"><x-icon :name="$stat['icon']" class="size-3" /> {{ $stat['text'] }}</span>
+                    @unless ($loop->last)<span aria-hidden="true">|</span>@endunless
+                @endforeach
+            </p>
+        @else
         <p class="mt-5 flex items-center justify-center gap-2 font-tight text-[11px] lg:text-sm">
             <x-icon name="star" class="size-4 text-star" /> {{ $content['rating'] }}
         </p>
+        @endif
     </div>
 
     <div class="p-2.5">
@@ -54,7 +64,7 @@
                                         :aria-pressed="answers['{{ $step->key }}'] === {{ Js::from($option->value) }}"
                                         @click="choose('{{ $step->key }}', {{ Js::from($option->value) }})">
                                     @if ($option->image && ! $option->image->is_placeholder)
-                                        <img src="{{ $option->image->url() }}" alt="" width="50" height="50" class="size-[50px] object-contain">
+                                        <img src="{{ $option->image->url() }}" alt="" width="50" height="50" @if ($i > 0 || $returning) loading="lazy" @endif decoding="async" class="size-[50px] object-contain">
                                     @elseif ($option->icon)
                                         <x-icon :name="$option->icon" class="size-[50px] text-brand" />
                                     @endif

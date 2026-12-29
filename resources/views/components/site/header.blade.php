@@ -24,14 +24,16 @@
 @endif
 <header x-data="siteHeader" @keydown.escape.window="close()" @class(['max-md:hidden' => $landing])>
     {{-- Top bar. A landing page shows it from tablet width, 1370 wide, with the tagline between the phone and email. --}}
-    <div @class(['hidden', 'lg:block bg-navy text-white' => ! $landing, 'md:block bg-[#e5ecf2] text-ink' => $landing])>
-        <div @class(['mx-auto flex items-center justify-between gap-3', 'min-h-[44px] max-w-site px-4 py-1.5 lg:min-h-[70px] lg:px-2.5' => ! $landing, 'min-h-[72px] w-full max-w-[1370px] px-[10px] py-[15px] lg:min-h-[51px] lg:px-0' => $landing])>
+    {{-- landing "topbar" => "dark" (Luxury Tours): navy bar, white text, 54px tall. --}}
+    @php $darkBar = ($landing['topbar'] ?? null) === 'dark'; @endphp
+    <div @class(['hidden', 'lg:block bg-navy text-white' => ! $landing, 'md:block' => $landing, 'bg-[#e5ecf2] text-ink' => $landing && ! $darkBar, 'bg-navy text-white' => $darkBar])>
+        <div @class(['mx-auto flex items-center justify-between gap-3', 'min-h-[44px] max-w-site px-4 py-1.5 lg:min-h-[70px] lg:px-2.5' => ! $landing, 'min-h-[72px] w-full max-w-[1370px] px-[10px] py-[15px] lg:px-0' => $landing, 'lg:min-h-[51px]' => $landing && ! $darkBar, 'lg:min-h-[54px]' => $darkBar])>
             @if ($landing)
-                <a href="{{ site()->telHref() }}" class="flex shrink-0 items-center gap-[7px] text-sm"><x-icon name="phone" class="size-3.5 text-[#cc3366]" />{{ site('phone') }}</a>
+                <a href="{{ site()->telHref() }}" class="flex shrink-0 items-center gap-[7px] text-sm"><x-icon name="phone" class="size-3.5 {{ $darkBar ? 'text-white' : 'text-[#cc3366]' }}" />{{ site('phone') }}</a>
                 @if (! empty($landing['tagline']))
                     <p class="max-w-[627px] text-center font-ui text-sm font-medium leading-[14px] tracking-[1.4px]">{{ $landing['tagline'] }}</p>
                 @endif
-                <a href="mailto:{{ site('email') }}" class="flex items-center gap-2 text-sm"><x-icon name="mail" class="size-[18px] shrink-0 text-[#01406d]" /><span class="break-all max-lg:max-w-[160px]">{{ site('email') }}</span></a>
+                <a href="mailto:{{ site('email') }}" class="flex items-center gap-2 text-sm"><x-icon name="mail" class="size-[18px] shrink-0 {{ $darkBar ? 'text-white' : 'text-[#01406d]' }}" /><span class="break-all max-lg:max-w-[160px]">{{ site('email') }}</span></a>
             @else
                 <ul class="flex flex-wrap items-center gap-x-6 font-ui text-sm">
                     <li><a href="{{ site()->telHref() }}" class="flex min-h-8 items-center gap-2"><x-icon name="phone" class="size-3.5 text-cta" />{{ site('phone') }}</a></li>
@@ -45,17 +47,17 @@
     <div class="relative z-40">
         {{-- Full width, so the mega menus (positioned against this bar) can span the screen. --}}
         <div @class(['inset-x-0 z-40', 'absolute' => $overlay, 'relative bg-navy' => ! $overlay])
-             :class="stuck ? '!fixed top-0 {{ $landing ? '!bg-white' : '!bg-navy' }} shadow-lg' : ''">
-            <div @class(['mx-auto flex items-center justify-between', 'max-w-site px-[15px] py-2.5 lg:px-2.5' => ! $landing, 'min-h-[110px] max-w-[1330px] px-[10px] lg:pl-0 lg:pr-[10px]' => $landing]) @if ($landing) x-bind:class="stuck && '!min-h-[100px]'" @endif>
+             :class="stuck ? '!fixed top-0 {{ $landing ? '!bg-white' : '!bg-navy' }} {{ $darkBar ? 'shadow-[1px_2px_5px_rgba(0,0,0,0.15)]' : 'shadow-lg' }}' : ''">
+            <div @class(['mx-auto flex items-center justify-between', 'max-w-site px-[15px] py-2.5 lg:px-2.5' => ! $landing, 'min-h-[110px] max-w-[1330px] px-[10px] lg:pl-0 lg:pr-[10px]' => $landing && ! $darkBar, 'min-h-[104px] max-w-[1440px] px-[10px] lg:px-[65px]' => $darkBar]) @if ($landing) x-bind:class="stuck && '{{ $darkBar ? '!min-h-[88px]' : '!min-h-[100px]' }}'" @endif>
                 @if ($landing)
                     @php $stickyLogo = ! empty($landing['logo']) ? \App\Models\Media::find($landing['logo']) : null; @endphp
                     {{-- Scrolled: a white bar with the coloured logo, the offer and the button (as on the old page). --}}
-                    <div class="flex w-full items-center justify-between gap-4 py-0.5 lg:py-0" x-show="stuck" x-cloak>
-                        <a href="/" class="shrink-0" aria-label="{{ site('brand_name') }} home"><x-media :media="$stickyLogo ?? $logo" alt="{{ site('brand_name') }}" sizes="160px" class="h-[55px] w-[120px] object-contain lg:h-[63px] lg:w-[154px]" /></a>
+                    <div class="relative flex w-full items-center justify-between gap-4 py-0.5 lg:py-0" x-show="stuck" x-cloak>
+                        <a href="/" class="shrink-0" aria-label="{{ site('brand_name') }} home"><x-media :media="$stickyLogo ?? $logo" alt="{{ site('brand_name') }}" sizes="160px" class="h-[55px] w-[120px] object-contain {{ $darkBar ? 'lg:h-[68px] lg:w-[156px]' : 'lg:h-[63px] lg:w-[154px]' }}" /></a>
                         @if (! empty($landing['sticky_text']))
-                            <p class="flex items-center gap-3 font-ui text-lg font-semibold text-ink"><x-stars class="text-star" /><span aria-hidden="true">|</span> <span>{!! preg_replace('/(\$\d[\d,]*)/', '<span class="text-cta">$1</span>', e($landing['sticky_text'])) !!}</span></p>
+                            <p class="flex items-center gap-3 font-ui text-lg text-ink {{ $darkBar ? 'font-medium lg:absolute lg:left-1/2 lg:-translate-x-1/2' : 'font-semibold' }}"><x-stars class="text-star" /><span aria-hidden="true">|</span> <span>{!! preg_replace('/(\$\d[\d,]*)/', '<span class="text-cta">$1</span>', e($landing['sticky_text'])) !!}</span></p>
                         @endif
-                        <x-enquiry-link :form="$landing['button'] ?? 'Start Your Adventure'" class="inline-flex min-h-[67px] w-[168px] items-center justify-center bg-cta px-4 text-center font-ui text-lg font-medium leading-5 text-white hover:bg-cta-hover lg:min-h-[44px] lg:w-[228px] lg:whitespace-nowrap lg:px-4">{{ $landing['button'] ?? 'Start Your Adventure' }}</x-enquiry-link>
+                        <x-enquiry-link :form="$landing['button'] ?? 'Start Your Adventure'" class="inline-flex min-h-[67px] w-[168px] items-center justify-center bg-cta px-4 text-center font-ui text-lg font-medium leading-5 text-white hover:bg-cta-hover {{ $darkBar ? 'lg:mr-9 lg:min-h-[49px] lg:w-[245px]' : 'lg:min-h-[44px] lg:w-[228px]' }} lg:whitespace-nowrap lg:px-4">{{ $landing['button'] ?? 'Start Your Adventure' }}</x-enquiry-link>
                     </div>
                 @endif
                 <a href="/" class="shrink-0" aria-label="{{ site('brand_name') }} home" @if ($landing) x-show="!stuck" @endif>
@@ -65,7 +67,7 @@
 
                 @if ($landing)
                     {{-- A landing page has no menu: just the logo and one button. --}}
-                    <x-enquiry-link x-show="!stuck" :form="$landing['button'] ?? 'Start Your Adventure'" class="inline-flex items-center justify-center border-2 border-white px-5 py-3 text-center font-ui text-lg font-medium leading-5 text-white hover:bg-white hover:text-navy max-lg:w-[172px] lg:min-h-[53px] lg:px-10 lg:py-[15px] lg:text-xl lg:leading-6">{{ $landing['button'] ?? 'Start Your Adventure' }}</x-enquiry-link>
+                    <x-enquiry-link x-show="!stuck" :form="$landing['button'] ?? 'Start Your Adventure'" class="inline-flex items-center justify-center border-2 border-white px-5 py-3 text-center font-ui text-lg font-medium leading-5 text-white hover:bg-white hover:text-navy max-lg:w-[172px] lg:min-h-[53px] lg:px-10 lg:py-[15px] {{ $darkBar ? 'lg:text-lg lg:leading-[18px]' : 'lg:text-xl lg:leading-6' }}">{{ $landing['button'] ?? 'Start Your Adventure' }}</x-enquiry-link>
                 @else
                 <button type="button" class="js-only flex size-11 items-center justify-center border border-brand-bright text-white xl:hidden"
                         @click="menu = !menu" :aria-expanded="menu" aria-controls="mobile-menu">

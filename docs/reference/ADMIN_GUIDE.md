@@ -2,6 +2,10 @@
 
 For staff. The admin is at **/admin** on the website (on your own PC: http://127.0.0.1:8000/admin).
 
+## Clear cache (Admins only)
+
+The dashboard's **Clear cache** button empties the site's stored copies of page templates and its short list of lookups; they rebuild on the next visit, so the first visits can be a little slower. Use it if a change looks old on the site. It cannot clear Hostinger's own cache (hPanel > Cache) or a visitor's browser. Images change address when they are replaced, so a new photo shows without clearing anything.
+
 ## Signing in
 
 Use your email and password (or a passkey, if you added one). If your account has two-step sign-in, you are then asked for the 6 digit code from your authenticator app, or one of your recovery codes. After five wrong tries you must wait a minute. Ask another admin to reset a forgotten password (**Admin users** > Edit).
@@ -169,7 +173,7 @@ The **reCAPTCHA** tab holds the "I'm not a robot" check for every form (quiz, qu
 
 ## Admin users
 
-Only Admins see this tab. **Role:** an **Admin** can do everything. An **Editor** can edit content and read History and Trash, but cannot restore, delete permanently or manage accounts. (Editors can still use the Security tab.)
+Only Admins see this tab. **Role:** an **Admin** can do everything. An **Editor** can edit content and read History and Trash, but cannot restore, delete permanently or manage accounts. Editors also do not see the reCAPTCHA, GHL Integration, Google Sheets, Security or Header & Footer tabs, because they hold keys and sign-in rules.
 
 Add people with a strong password (12+ characters, upper and lower case, a number and a symbol) and give it to them privately. **Reset 2-step** removes someone's authenticator app and passkeys if they lose their phone. You cannot delete yourself or the last account.
 

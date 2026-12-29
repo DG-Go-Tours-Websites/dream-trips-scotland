@@ -2,10 +2,12 @@
 @php
     $id = \Illuminate\Support\Str::slug($content['heading']);
     // "fit" => "sgt": white background and the heading scale of the old Small Group Tours page.
-    $sgt = ($content['fit'] ?? null) === 'sgt';
+    $sgt = in_array($content['fit'] ?? null, ['sgt', 'esc'], true);
+    $esc = ($content['fit'] ?? null) === 'esc';
+    $lux = ($content['tone'] ?? null) === 'lux'; // Luxury Tours: the section is 1809px tall on the old page
 @endphp
-<section @class(['py-14 lg:py-[90px]', 'bg-[#f2f2f2]' => ! $sgt, 'bg-white lg:min-h-[1906px]' => $sgt]) aria-labelledby="{{ $id }}">
-    <div class="container-site">
+<section @class(['py-14 lg:py-[90px]', 'bg-[#f2f2f2]' => ! $sgt, 'bg-white' => $sgt, 'lg:min-h-[1906px]' => $sgt && ! $lux, 'lg:min-h-[1809px]' => $lux]) aria-labelledby="{{ $id }}">
+    <div @class(['container-site', 'max-md:!px-[25px]' => $esc])>
         <x-section-heading :id="$id" :eyebrow="$content['eyebrow'] ?? null" :heading="$content['heading']" :text="$content['text'] ?? null" class="{{ $sgt ? 'max-md:px-2.5' : '' }}" :size="$sgt ? 'pk' : null" :intro="$sgt ? 'max-w-[340px] md:max-w-[608px] lg:max-w-[1041px]' : 'max-w-[870px]'" />
 
         @if ($packages->isNotEmpty())
@@ -14,7 +16,7 @@
             @endif
             <ul @class(['grid justify-items-center gap-[30px] sm:grid-cols-2 lg:grid-cols-3', 'mt-4' => ! $sgt, 'mt-10' => $sgt])>
                 @foreach ($packages as $package)
-                    <li class="w-full max-w-[460px]"><x-package-card :package="$package" heading="h3" :variant="$sgt ? 'tinted' : 'plain'" :md="$sgt" /></li>
+                    <li class="w-full max-w-[460px]"><x-package-card :package="$package" heading="h3" :variant="$sgt ? 'tinted' : 'plain'" :md="$sgt" :esc="$esc" :perks="$content['perks'] ?? null" /></li>
                 @endforeach
             </ul>
         @elseif (! empty($content['empty']))

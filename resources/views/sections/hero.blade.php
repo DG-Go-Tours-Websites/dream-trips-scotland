@@ -9,7 +9,10 @@
     $banner = $variant === 'banner';
     $classic = $variant === 'classic';
     // "fit" => "sgt": the sizes of the old Small Group Tours opening (as tall as the screen like the old page, 680 + 610 columns, 48px heading).
-    $sgt = ($content['fit'] ?? null) === 'sgt';
+    $sgt = in_array($content['fit'] ?? null, ['sgt', 'esc'], true);
+    $esc = ($content['fit'] ?? null) === 'esc';
+    // "tone" => "lux": the Luxury Tours opening (gold highlight, rule and figures, tight heading).
+    $lux = ($content['tone'] ?? null) === 'lux';
 @endphp
 <section class="relative isolate flex items-center overflow-hidden bg-[#031927] text-white {{ $sgt ? 'min-h-screen' : 'lg:min-h-[max(50rem,100svh)]' }}">
     <x-media :media="$images[$content['image'] ?? 0] ?? null" alt="" eager sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
@@ -28,8 +31,8 @@
     ])>
         <div @class(['min-w-0 text-center', 'lg:text-left' => ! $banner])>
             @if (! empty($content['badge']))
-                <p class="inline-flex items-center gap-2 rounded-full border border-[#046dae]/10 bg-[#eaeef1] px-4 py-1 font-ui text-[11px] font-medium text-[#0b73ba] lg:text-xs">
-                    <x-icon :name="$content['badge_icon'] ?? 'flag'" class="size-3 text-cta" /> {{ $content['badge'] }}
+                <p @class(['inline-flex items-center gap-2 rounded-full border px-4 py-1 font-ui text-[11px] font-medium lg:text-xs', 'border-[#046dae]/10 bg-[#eaeef1] text-[#0b73ba]' => ! $esc, '!rounded-[2px]' => $lux, 'border-transparent bg-black/40 text-white lg:!text-sm lg:!leading-[21px]' => $esc])>
+                    <x-icon :name="$content['badge_icon'] ?? 'flag'" class="size-3 {{ $esc ? 'text-star' : 'text-cta' }}" /> {{ $content['badge'] }}
                 </p>
             @endif
 
@@ -56,17 +59,17 @@
             @else
                 {{-- The home page opening (the one with figures) is letter-spaced; the others are set tighter and bold. --}}
                 @php $spaced = ! empty($content['stats']); @endphp
-                <h1 @class(['mt-5 font-semibold', 'text-[30px] leading-[1.2] lg:text-[56px]' => ! $sgt, 'text-[33px] leading-[39.6px] tracking-[1.65px] md:text-[48px] md:leading-[57.6px] md:tracking-[2.4px]' => $sgt, 'tracking-[1.5px] lg:tracking-[2.8px]' => $spaced])>
-                    {{ $content['heading'] }} <span @class(['text-accent', 'font-normal' => $spaced])>{{ $content['highlight'] }}</span>
+                <h1 @class(['mt-5 font-semibold', 'text-[30px] leading-[1.2] lg:text-[56px]' => ! $sgt, 'text-[33px] leading-[39.6px] tracking-[1.65px] md:text-[48px] md:leading-[57.6px] md:tracking-[2.4px]' => $sgt, 'tracking-[1.5px] lg:tracking-[2.8px]' => $spaced, '!tracking-[-0.48px]' => $lux])>
+                    {{ $content['heading'] }} <span @class(['text-accent' => ! $lux, 'text-[#c8a97e]' => $lux, 'font-normal' => $spaced])>{{ $content['highlight'] }}</span>
                 </h1>
-                <div class="mx-auto mt-3 h-0.5 w-[80px] bg-cta lg:mx-0 lg:mt-5"></div>
-                <p @class(['mt-5 hidden text-lg lg:block', 'leading-[27px]' => ! $sgt, 'leading-[30.6px]' => $sgt])>{{ $content['text'] }}</p>
+                <div @class(['mx-auto mt-3 h-0.5 w-[80px] lg:mx-0', 'lg:mt-5' => ! $lux, 'lg:mt-2.5' => $lux, 'bg-cta' => ! $lux, 'bg-[#c8a97e]' => $lux])></div>
+                <p @class(['mt-5 hidden text-lg lg:block', 'leading-[27px]' => ! $sgt, 'leading-[30.6px]' => $sgt && ! $lux, 'max-w-[636px] leading-[26px]' => $lux])>{{ $content['text'] }}</p>
                 @if (! empty($content['stats']))
                     <dl class="mt-6 hidden gap-8 lg:flex">
                         @foreach ($content['stats'] as $stat)
                             <div class="flex flex-col-reverse">
                                 <dt class="text-xs uppercase leading-[14px]">{{ $stat['label'] }}</dt>
-                                <dd class="font-display text-2xl font-bold leading-[30px] text-mist">{{ $stat['value'] }}</dd>
+                                <dd @class(['font-display', 'text-2xl font-bold leading-[30px] text-mist' => ! $lux, 'text-[26px] font-normal leading-[31.2px] text-[#c8a97e]' => $lux])>{{ $stat['value'] }}</dd>
                             </div>
                         @endforeach
                     </dl>

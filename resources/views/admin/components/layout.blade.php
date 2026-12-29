@@ -24,6 +24,10 @@
         ['History', route('admin.history'), request()->routeIs('admin.history*')],
         ['Trash', route('admin.trash.index'), request()->routeIs('admin.trash.*')],
     );
+    // Keys and sign-in rules are for Admins only, so Editors do not see these tabs.
+    if (! $user?->isAdmin()) {
+        $nav = array_values(array_filter($nav, fn ($item) => ! in_array($item[0], ['reCAPTCHA', 'GHL Integration', 'Google Sheets', 'Security'], true)));
+    }
     if ($user?->isAdmin()) {
         array_splice($nav, -3, 0, [['Admin users', route('admin.users.index'), request()->routeIs('admin.users.*')]]);
         // Scripts run in every visitor's browser, so only Admins see this tab.

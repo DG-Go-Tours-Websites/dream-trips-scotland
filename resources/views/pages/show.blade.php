@@ -14,6 +14,11 @@
         </x-slot:head>
     @endif
 
+    @if (($landing['topbar'] ?? null) === 'dark')
+        {{-- Luxury Tours: the short rule under every eyebrow is blue / gold / blue. --}}
+        <style>.eyebrow-rule::after{background:linear-gradient(to right,var(--color-brand) 0 18px,transparent 18px 26px,#c8a97e 26px 44px,transparent 44px 52px,var(--color-brand) 52px 70px)}</style>
+    @endif
+
     @if ($page->body && ! $overlay)
         <x-page-banner :title="$page->title" />
         <div class="container-site py-12 lg:py-20">

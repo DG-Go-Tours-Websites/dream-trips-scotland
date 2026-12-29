@@ -86,3 +86,72 @@ Built from the owner's full-page screenshot of the old page, so please check:
 | Cookie default | Analytics and advertising are off until the visitor accepts. Confirm this suits your advertising for US and Canadian visitors |
 
 - **Small Group Tours on a phone:** the survey card labels (Scotland, Ireland) are 15px DM Sans here and 18px system font on the old page (shared survey card, left alone); gallery captions use DM Sans where the old page uses Syne, and "Let Us Handle Everything" uses DM Sans where it uses Jost. Tablet is still about 300px shorter than the old page.
+
+## Escorted Tours page (/escorted-tours, 29 December 2026)
+
+Copied from the owner's full-page screenshot and the old page's own text. Please check:
+
+- **Figures copied as shown on the old page, not verified here:** 650+ and 4.9 and 7 in the hero, "214 Scotland Locations / 149 Escorted Tours / 12 Personal Advisors", 15+ years, 115 / 213 / 190 customer reviews on the three journey cards, "456+ Reviews on Google" and the three reviewers' quotes (Linda & Robert M., Susan & James T., Nancy W.).
+- **Wording kept as on the old page:** "Star Your Journey Now" (the old page's typo).
+- **Step 3 of "How we make travel effortless":** the old Escorted page said "Ireland"; this site's shared steps say Scotland (Scotland-only content rule).
+- **Prices on the Escorted package cards are shown without the "$" sign, like the old page** ("From $2799" still shows it). The "Prices go up in N days" lines are worked out from each package's offer end date, so they will not match the old page's days.
+- **Mobile bar text** ("Save up to $1,000 on Escorted Tours") was not visible in the screenshot and is a guess.
+- **Packages:** the six chauffeured tours are the same ones used on Small Group Tours; the old page's own list could not be seen in full.
+- **Known differences from the old page (checked in Chrome at 1440, 820 and 390px):** desktop height is within 41px of the original; the phone page is now deliberately shorter (trust strip and About hidden, three rows are carousels, as the owner asked); tablet is about 980px shorter because the old page sets 35px journey bullets and 24px "Get Quote" buttons at tablet width, which was treated as a layout bug and not copied. The phone and tablet hero survey labels, the About photo crop, the "Why" and trust icons (close redraws), the "Different brand" fonts (Raleway, Poppins) and the three reviewer portraits are not identical.
+
+## Group Tours page (/group-tours, 29 December 2026)
+
+Copied from the old page's text and the owner's full-page screenshot. Please check:
+
+- **Figures copied, not verified here:** 500+ / 4.9 / 7 in the hero, 6,200+ groups, 15+ years, 12 guides, 214 locations, 115 / 213 / 190 reviews on the three journey cards, "456+ Reviews on Google" and the three reviewers (Sarah T., Daniel C., Emily R.).
+- **Typos kept as on the old page:** "Star Your Journey Now", "Authenthic Scotland Eperience".
+- **Header and footer:** the landing header and footer (no menu), as in the screenshot. Switch the `landing` section off in the admin to use the normal site header and footer.
+- **Mobile bar text** ("Save up to $1,000 on Group Tours") was not visible and is a guess. Prices and "Prices go up in N days" come from the packages, so the days differ from the old page.
+- **Known differences (checked in Chrome):** desktop height is within 60px of the original; the phone page is now deliberately shorter (stats strip and About hidden, three rows are carousels, as the owner asked); tablet is about 760px shorter because the old page sets oversized journey bullets at tablet width (not copied). The "Why" card icons and the DIY badge icon are close matches, not the old glyphs; some small font sizes differ (journey bullets 16px against 17px, "Get Quote" 16px against 18px).
+
+## Luxury Tours page (copied from the old page, not verified)
+
+- Figures and quotes: 6,200+, 500+, 4.9, 214, 149, 12, 456+; review counts 118 / 213 / 190; three reviewers (Sandra & William T., Patricia H., The Morrison Family).
+- The typo "Stress-Fress" in the payments heading is kept as on the old page.
+- Package prices show the countdown as days left from each package's end date, so the days differ from the old page.
+- The reviews backdrop is a YouTube video on the old page; here it is the same video as the home page with a still on phones.
+- The survey option boxes are the shared size (118 × 145px), larger than the old page's 104 × 120px.
+- Icons (trust, payments, why) are close redraws, not the old glyphs. Tablet is about 1,500px shorter than the old page, which has a layout bug at that width that was not copied.
+
+## Private Tours page (copied from the old page, not verified)
+
+- Figures and quotes: 6,200+, 500+, 4.9, 214, 149, 12, 456+; review counts 118 / 213 / 190. The three reviewer names (Sandra & William T., Patricia H., The Morrison Family) were not readable on the old page and are the Luxury Tours ones: confirm them.
+- The typos "Looking for a Private Tour Made or You" and "Stress-Fress" are kept as on the old page.
+- The page's meta description is new (the old one was not read). The sticky bar text "Save up to $1,000 on Private Tours" is the old page's.
+- Countdown days on the package cards come from each package's end date, so they differ from the old page.
+- Known differences: the "Why" section is 13px taller than the old page, tablet is about 1,300px shorter and phone about 950px shorter (the old page has layout quirks at those widths), and the icons are close redraws.
+
+## Honeymoon page (copied from the old page, not verified)
+
+- Figures and quotes: 6,200+, 580+, 4.9, 15+, 12, 214, 456+ and the three reviews (Sarah & James M., Emma & David L., Lisa & Mark R.) were copied from the old page and have not been verified.
+- The page's meta description is new (the old one was not read). The sticky bar text "Save up to $1,000 on Honeymoon Tours" is the old page's.
+- Countdown days on the package cards come from each package's end date, so they differ from the old page.
+- Phone layout (owner request): the stats strip and About are hidden, the Why description is hidden, Why and reviews are swipeable rows (so the phone page is much shorter than the old page, which stacks them) and the closing reassurances are one line.
+- Known differences: the hero text and quiz card sit 10px right of the old page's, the FAQ list starts about 60px higher and its rows are 9px shorter, the reviews band is 5px taller, the "Why" icons are close redraws (the old page's hands, service bell and couple are not available), tablet is about 55px shorter and phone about 165px shorter.
+
+## Self Drive Tours page (copied from the old page, not verified)
+
+- Figures and quotes: 540+ self-drive journeys, 4.9, 7 days support, 15+ years, 214 / 540+ / 12 in the survey card, 456+ Google reviews, the review counts 115 / 213 / 190 and the three reviews (Sarah L., James D., Emily S.) were copied from the old page and have not been verified.
+- The page's meta description is new (the old one was not read). The sticky bar text "Save up to $1,000 on Self-Drive Tours" is the old page's.
+- Typos kept as on the old page: "Star Your Journey Now". The FAQ answers "We specialize in private self-drive tours of Scotland." and "Every self-drive tour is completely customized" are the old page's own short wording.
+- The reviewer portraits are the three existing site portraits (the old page shows its own three).
+- Countdown days on the package cards come from each package's end date, so they differ from the old page. The nine packages are the existing self drive tours.
+- Phone layout (owner request): the trust strip and About are hidden, the Why description is hidden, journeys, Why and reviews are swipeable rows (so the phone page is much shorter than the old page, which stacks them) and the closing reassurances are one line.
+- Known differences: on desktop the journeys section is 31px taller, the packages 40px shorter and the reviews 66px taller than the old page (the total is within 51px); tablet is about 650px shorter; the icons are close redraws.
+- This page is separate from `/self-drive`. That page and `config/redirects.php` were not changed.
+
+## Four draft packages (copied from the old site, December 2026, not verified)
+
+Highlands, Isles & Ancient Wonders (12 days), Britain's Castles, Coastlines & Culture (9 days), Britain's Castles & Countryside (7 days) and Grand Journey Through Britain & Ireland (14 days) wait in Admin > Packages **unpublished**, so they are not on the website, in its menus or in the sitemap. Tick "Published" on a package to show it.
+
+- Prices were copied as on the old pages ($5,499 reduced to $4,345; $5,499 to $3,345; $4,398 to $2,695; $6,459 to $4,795) and have not been verified.
+- The old pages have no inclusions, exclusions or questions, so those fields are empty (the same as the existing coach tour packages). The perks are the old "Package Includes" list. Only the first package has a route map.
+- Booked and review counts and any offer countdown are not on the old pages, so they are empty; add them in the admin if wanted.
+- Each is filed under the destination its text describes (Scotland, Britain, or Britain and Ireland). Only the first has a tour type (Coach Tours), because it is a Scotland guided tour; the three Britain tours have none, like the existing Britain packages. Change either in the admin before publishing.
+- Photo descriptions were made from the file names (for example "Glasgow", "Chester"); improve them in Admin > Media.
+- The old pages carry Ireland and England text. These three tours are not Scotland-only: the Scotland-only rule in CLAUDE.md should be considered before publishing them.

@@ -8,6 +8,7 @@
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\CacheController;
 use App\Http\Controllers\Admin\CodeSnippetController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -64,6 +65,8 @@ Route::middleware(['auth', 'auth.session', EnforceIdleTimeout::class, EnforceStr
         Route::get('history/{entry}/restore', [HistoryController::class, 'compare'])->name('history.compare');
         Route::post('history/{entry}/restore', [HistoryController::class, 'restore'])->name('history.restore');
     });
+
+    Route::post('cache/clear', [CacheController::class, 'clear'])->middleware(AdminsOnly::class)->name('cache.clear');
 
     Route::controller(TrashController::class)->prefix('trash')->name('trash.')->group(function () {
         Route::get('/', 'index')->name('index');
@@ -123,14 +126,14 @@ Route::middleware(['auth', 'auth.session', EnforceIdleTimeout::class, EnforceStr
         Route::delete('{media}', 'destroy')->name('destroy');
     });
 
-    Route::controller(GhlController::class)->prefix('gohighlevel')->name('ghl.')->group(function () {
+    Route::controller(GhlController::class)->middleware(AdminsOnly::class)->prefix('gohighlevel')->name('ghl.')->group(function () {
         Route::get('/', 'edit')->name('edit');
         Route::put('/', 'update')->name('update');
         Route::post('test', 'test')->name('test');
         Route::post('fields', 'setup')->name('setup');
     });
 
-    Route::controller(SheetsController::class)->prefix('google-sheets')->name('sheets.')->group(function () {
+    Route::controller(SheetsController::class)->middleware(AdminsOnly::class)->prefix('google-sheets')->name('sheets.')->group(function () {
         Route::get('/', 'edit')->name('edit');
         Route::put('/', 'update')->name('update');
         Route::post('generate', 'generate')->name('generate');
@@ -139,11 +142,13 @@ Route::middleware(['auth', 'auth.session', EnforceIdleTimeout::class, EnforceStr
     });
     Route::post('enquiries/{enquiry}/sheet', [SheetsController::class, 'resend'])->name('enquiries.sheet');
 
-    Route::controller(RecaptchaController::class)->prefix('recaptcha')->name('recaptcha.')->group(function () {
+    Route::controller(RecaptchaController::class)->middleware(AdminsOnly::class)->prefix('recaptcha')->name('recaptcha.')->group(function () {
         Route::get('/', 'edit')->name('edit');
         Route::put('/', 'update')->name('update');
         Route::post('check', 'check')->name('check');
     });
+
+    // GoHighLevel, Google Sheets, reCAPTCHA and Security hold keys and sign-in rules, so they are Admins only.
 
     // The signed-in person's own password, two-step sign-in and passkeys.
     Route::controller(AccountController::class)->prefix('account')->name('account')->group(function () {
@@ -159,7 +164,7 @@ Route::middleware(['auth', 'auth.session', EnforceIdleTimeout::class, EnforceStr
         Route::delete('passkeys/{passkey}', 'destroyPasskey')->name('.passkeys.destroy');
     });
 
-    Route::controller(SecurityController::class)->prefix('security')->name('security.')->group(function () {
+    Route::controller(SecurityController::class)->middleware(AdminsOnly::class)->prefix('security')->name('security.')->group(function () {
         Route::get('/', 'edit')->name('edit');
         Route::put('/', 'update')->name('update');
         Route::post('threat-network/test', 'testThreatNetwork')->name('threat.test');

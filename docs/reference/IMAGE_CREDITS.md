@@ -386,3 +386,31 @@ Source URL = `https://dreamtripsscotland.com/wp-content/uploads/` followed by th
 Uses photos already in the library (`2026/05/scotland-tours-2`, `2026/05/small-group-3`, `2026/05/cooach`, `2026/05/escorted-tours-1`, `2026/05/scotland-tours-3`, `2026/05/gallery4-1`, `2026/06/loch-lomond`, `2026/06/scotland-6`, `2026/05/scotland-bg-1`, the three reviewer portraits and the home gallery). They stand in for the old page's photos until the originals are supplied.
 
 **Update, 28 December 2026:** the hero (`2026/06/scotland-4`), journeys background (`2026/05/scotland-bg`), journey cards (`2026/06/family-scotland-tours`, `senior-scotland-adventures`, `custom-private-tours`), why (`2026/05/small-group-2`), benefits (`2026/05/customized-small-group-tours`, `2026/05/scotland-2-1`) and review background (`2026/05/scotland-1`) are the owner's own photos from the old page.
+
+## Escorted Tours page (29 December 2026)
+
+Seven photos were fetched from the old site on the owner's request to copy the page (headless Chrome, resized to compact WebP) and saved in `database/seeders/media/2026/06/`: `hero-image-3` (hero), `scotlands-most-trusted-escorted-tour-specialists` (About), `senior-escorted-tours`, `family-escorted-tours` and `custom-private-tours-escorted` (the three journey cards; the existing `custom-private-tours` is a different photo used by Small Group Tours), `why-were-the-right-choice-for-your-escorted-tour` (Why) and `why-we-are-the-right-choice-for-you` (the old page's reviews photo, not shown by the current reviews section). The gallery and closing photos are ones already in the library (`2026/06/scotland-3` for the closing skyline). The three reviewer portraits on the old page were not copied in because the reviews section has no portrait slot.
+
+## Group Tours page (29 December 2026)
+
+Seven photos fetched from the old site on the owner's request (headless Chrome, compact WebP): `2026/06/group-tours-hero` (hero), `2026/05/scotland-tours-5-1` (About), `2026/06/family-group-tours`, `corporate-group-retreats` and `customized-group-tours` (the three journey cards), `2026/05/scotland-tours-8` (the "Why" coach photo) and `2026/06/group-tours-reviews` (reviews background). The gallery, benefits cards, journeys background (`scotland-bg`), closing skyline and reviewer portraits are photos already in the library; the gallery photos were checked to be the same as the old page's.
+
+## Luxury Tours page
+
+Seven photos were fetched from the old site with a headless browser on the owner's request (December 2026) and saved as compact WebP in `database/seeders/media/2026/06`: `luxury-tours-hero`, `luxury-about-edinburgh`, `luxury-about-glenfinnan`, `luxury-castle-estate-tours`, `luxury-golf-tours`, `luxury-custom-tours`, `luxury-why-right`. The reviews backdrop reuses `2025/05/glenfinnan-viaduct`.
+
+## Private Tours page
+
+Six photos were fetched from the old site with a headless browser on the owner's request (December 2026) and saved as compact WebP in `database/seeders/media/2026/06`: `private-tours-hero`, `private-about-main`, `private-about-second`, `private-solo-tours`, `private-senior-tours`, `private-custom-tours`. The Why photo is the Luxury Tours one (`luxury-why-right`); the gallery, reviews backdrop and benefits photos are the ones already in the library.
+
+## Honeymoon page
+
+Five photos were fetched from the old site with a headless browser on the owner's request (December 2026) and saved as compact WebP: `2026/06/honeymoon-hero`, `honeymoon-about`, `honeymoon-why`, `honeymoon-faq` and `2026/05/scotland-tours-25` (the "With DreamTrips Scotland" panel). The gallery photos are the existing home gallery ones, and the closing skyline is `2026/06/scotland-3`. Alt texts were written from the photos.
+
+## Self Drive Tours page
+
+Six photos were fetched from the old site with a headless browser on the owner's request (December 2026) and saved as compact WebP in `database/seeders/media/2026/12`: `self-drive-tours-hero`, `self-drive-tours-about`, `self-drive-tours-couples`, `self-drive-tours-family`, `self-drive-tours-custom` and `self-drive-tours-why`. The reviewer portraits and the journeys backdrop (`scotland-bg`) are existing site images. Their descriptions are written from what each photo shows.
+
+## Four draft packages
+
+Twenty-six photos for the four draft packages were fetched from the old site with a headless browser on the owner's request (December 2026) and saved as compact WebP in `database/seeders/media/2025/06` (for example `isle-of-bute-2`, `chester`, `bath`, `dingle-peninsula`, `cliffs-of-moher-4`, and the route map `7`). The other photos the packages use were already in the project.

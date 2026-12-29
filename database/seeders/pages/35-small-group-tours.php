@@ -40,6 +40,7 @@ return function (Closure $image): array {
                 ],
                 'stats' => [
                     'type' => 'figures',
+                    'hide_on_mobile' => true,
                     'items' => [
                         ['icon' => 'car', 'value' => '6,200+', 'label' => 'Small Groups Explored Scotland'],
                         ['icon' => 'flag-outline', 'value' => '15+', 'label' => 'Years of Scotland Expertise'],
@@ -49,6 +50,7 @@ return function (Closure $image): array {
                 ],
                 'about' => [
                     'type' => 'split',
+                    'hide_on_mobile' => true,
                     'eyebrow' => 'Expertly Guided Scotland',
                     'heading' => 'Scotland\'s Premier Small Group Tour Experts',
                     'quote' => '"At Dream Trips Scotland, we make sure it stays with you forever."',

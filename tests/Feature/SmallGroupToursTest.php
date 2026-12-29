@@ -33,6 +33,20 @@ class SmallGroupToursTest extends TestCase
         $shared->sections()->create(['key' => 'custom_cta', 'sort_order' => 1, 'is_active' => true, 'data' => ['type' => 'custom-cta', 'eyebrow' => 'x', 'heading' => 'Cta', 'text' => 't', 'trust' => [], 'button' => 'b']]);
     }
 
+    public function test_on_a_phone_the_stats_and_expert_section_are_hidden_and_three_rows_are_carousels(): void
+    {
+        $page = Page::where('slug', 'small-group-tours')->first();
+        $this->assertTrue($page->sections()->where('key', 'stats')->first()->data['hide_on_mobile']);
+        $this->assertTrue($page->sections()->where('key', 'about')->first()->data['hide_on_mobile']);
+
+        $html = $this->get('/small-group-tours')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/<section[^>]*max-md:hidden[^>]*aria-label="Our figures"/', $html);
+        $this->assertStringContainsString('aria-label="Guided journeys"', $html);
+        $this->assertStringContainsString('aria-label="Why choose us"', $html);
+        $this->assertStringContainsString('aria-label="Guest reviews"', $html);
+        $this->assertStringContainsString('max-md:w-[85%]', $html);
+    }
+
     public function test_the_landing_page_is_served_with_its_own_sections(): void
     {
         $this->get('/small-group-tours')->assertOk()

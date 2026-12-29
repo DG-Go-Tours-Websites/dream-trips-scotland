@@ -91,7 +91,7 @@ class PageSections
     {
         return match ($type) {
             'hero' => ($content['panel'] ?? 'quiz') === 'quiz' ? [
-                'quiz' => ($this->content('home.quiz') || ! empty($content['quiz_heading'])) ? array_merge($this->content('home.quiz') ?? [], array_filter(['heading' => $content['quiz_heading'] ?? null, 'compact' => ! empty($content['quiz_heading']) ?: null])) : null,
+                'quiz' => ($this->content('home.quiz') || ! empty($content['quiz_heading'])) ? array_merge($this->content('home.quiz') ?? [], array_filter(['heading' => $content['quiz_heading'] ?? null, 'compact' => ! empty($content['quiz_heading']) ? ($content['quiz_title'] ?? true) : null, 'stats' => $content['quiz_stats'] ?? null])) : null,
                 'quizSteps' => QuizStep::forDisplay()->get()->filter(fn ($step) => $step->options->isNotEmpty())->values(),
             ] : [],
             'journeys' => ['tourTypes' => TourType::where('is_active', true)->orderBy('sort_order')->with('image')->get()],

@@ -1,0 +1,282 @@
+<?php
+
+/*
+ * The Private Tours landing page (/private-tours), copied from https://dreamtripsscotland.com/private-tours/ at the owner's
+ * request (29 December 2026). It is the Luxury Tours page with the old Private page's own wording and photos: the same
+ * sections, options ('fit', 'tone', 'variant', 'collage') and partials. Figures and wording are the old page's and are listed in
+ * docs/reference/CONTENT_TO_CONFIRM.md; photos in IMAGE_CREDITS.md. Prices and countdowns come from the packages.
+ */
+return function (Closure $image): array {
+    $google = 'Excellent • 456+ Reviews on Google';
+
+    return [
+        'private-tours' => [
+            'title' => 'Private Tours',
+            'seo_title' => 'Private Tours Scotland | Dream Trips Scotland',
+            'meta_description' => 'Private tours of Scotland with your own driver-guide, fully customized around you. No waiting for others, no fixed schedules. Request a free quote.',
+            'sections' => [
+                // No view: switches the page to the landing header and footer (no menu). Switch it off in the admin to bring them back.
+                'landing' => [
+                    'tagline' => 'Save up to $1000 on unforgettable Scotland tours.',
+                    'topbar' => 'dark',
+                    'button' => 'Start Your Adventure',
+                    'mobile_tagline' => 'Save $1000 Off',
+                    'sticky_text' => 'Save up to $1,000 on Private Tours',
+                    'logo' => $image('2026/05/logo-2-1-69045eacaeb76', 'Dream Trips Scotland', 201, 87),
+                ],
+                'hero' => [
+                    'badge' => 'Trusted by 6,200+ Travelers Since 2010',
+                    'badge_icon' => 'flag',
+                    'heading' => 'Private Tours',
+                    'highlight' => 'Crafted for You.',
+                    'text' => 'Skip the stress of driving unfamiliar roads and group tour schedules. Relax while your private driver-guide handles everything—from logistics to local insights. Customized entirely around you.',
+                    'stats' => [
+                        ['value' => '500+', 'label' => 'Private Journeys'],
+                        ['value' => '4.9', 'label' => 'Guest Rating'],
+                        ['value' => '214', 'label' => 'Destinations'],
+                    ],
+                    'image' => $image('2026/06/private-tours-hero', 'Three walkers beside a chauffeur car on a Highland road at sunset', 1920, 1071),
+                    'fit' => 'sgt',
+                    'tone' => 'lux',
+                    'panel' => 'quiz',
+                    'quiz_heading' => 'Begin Your Scotland Journey Today',
+                    'quiz_title' => 'lg',
+                    'quiz_stats' => [
+                        ['icon' => 'map-pin', 'text' => '214 Scotland Locations'],
+                        ['icon' => 'car', 'text' => '149 Private Tours'],
+                        ['icon' => 'users', 'text' => '12 Personal Advisors'],
+                    ],
+                ],
+                'trust' => [
+                    'fit' => 'sgt',
+                    'type' => 'trust-strip',
+                    'tone' => 'dark',
+                    'hide_on_mobile' => true,
+                    'label' => 'Why travel with us',
+                    'items' => [
+                        ['icon' => 'award', 'title' => '15 Years of Excellence', 'text' => 'Crafting Scotland journeys since 2009'],
+                        ['icon' => 'shield-lock', 'title' => 'Fully Bonded & Insured', 'text' => 'Travel with complete confidence'],
+                        ['icon' => 'timer', 'title' => '100% Tailor-Made', 'text' => 'No two journeys are alike'],
+                    ],
+                ],
+                'about' => [
+                    'type' => 'split',
+                    'eyebrow' => 'Exclusive Private Tours',
+                    'heading' => 'Your Own Private Experience.',
+                    'paragraphs' => [
+                        'With a private tour, it’s just you, your guide, and Scotland. No waiting for others, no fixed schedules, no “hurry up and move on.” Your guide is yours alone—dedicated to your pace, your interests, and your comfort.',
+                        'Our guides are born-and-raised Scots who know every loch, glen, and castle. But more importantly, they’re focused entirely on your journey. They adjust on the fly, share stories at your pace, and handle every detail so you can simply relax and explore.',
+                    ],
+                    'button' => 'Plan Your Private Journey',
+                    'image' => $image('2026/06/private-about-main', 'A couple on a rocky headland above Loch Ness with Urquhart Castle below', 1270, 1270),
+                    'second' => ['image' => $image('2026/06/private-about-second', 'A family of four hiking beside the Fairy Pools on the Isle of Skye', 900, 490)],
+                    'image_side' => 'left',
+                    'tone' => 'white',
+                    'fit' => 'sgt',
+                    'collage' => 'short',
+                    'hide_on_mobile' => true,
+                ],
+                'journeys' => [
+                    'fit' => 'sgt',
+                    'type' => 'guided-journeys',
+                    'bullet_image' => 'images/icons/group-flag.png',
+                    'eyebrow' => 'Premium Private Tours',
+                    'heading' => 'Our Most Popular Private Tours',
+                    'text' => 'Discover the private experiences travelers choose most. Completely customized, entirely yours, expertly guided.',
+                    'image' => $image('2026/05/scotland-bg', '', 1920, 700),
+                    'label' => 'Custom Built Itinerary',
+                    'button' => 'Get Quote',
+                    'button_caps' => true,
+                    'items' => [
+                        [
+                            'title' => 'Solo Private Tours', 'reviews' => 118,
+                            'text' => 'Explore Scotland at your own pace with a private guide. Perfect for travelers who want company without compromise.',
+                            'bullets' => ['Your Own Private Guide', 'Flexible Itineraries', 'Personalized Experiences'],
+                            'image' => $image('2026/06/private-solo-tours', 'A guide and a traveller walking along the cliffs at Neist Point', 900, 502),
+                        ],
+                        [
+                            'title' => 'Senior Private Tours', 'reviews' => 213,
+                            'text' => 'Comfortable pacing, accessible activities, and a dedicated guide focused on your comfort. Scotland without the stress.',
+                            'bullets' => ['Relaxed Daily Pace', 'Comfortable Accommodations', 'Accessible Stops & Activities'],
+                            'image' => $image('2026/06/private-senior-tours', 'A guide leading four guests down a Scottish high street', 900, 502),
+                        ],
+                        [
+                            'title' => 'Custom Private Tours', 'reviews' => 190,
+                            'text' => 'Your trip, your way. Create a tailor-made Scottish adventure built entirely around your interests and preferences.',
+                            'bullets' => ['100% Customizable', 'Personal Travel Concierge', 'Complete Flexibility & Support'],
+                            'image' => $image('2026/06/private-custom-tours', 'A family walking along the ruins of Urquhart Castle above Loch Ness', 900, 502),
+                        ],
+                    ],
+                ],
+                'packages' => [
+                    'type' => 'package-grid',
+                    'eyebrow' => 'Tailored Journeys',
+                    'heading' => 'Top Private Tour Packages',
+                    'text' => 'Six signature journeys, each crafted to reveal a side of Scotland most visitors never find.',
+                    'packages' => [
+                        'chauffeured-highlands-isle-of-skye-adventure',
+                        'chauffeured-scotlands-iconic-landscapes',
+                        'chauffeured-outlander-scotland-adventure',
+                        'chauffeured-scotlands-essence',
+                        'chauffeured-the-best-of-scotland-exploration',
+                        'chauffeured-scotlands-majestic-islands-highlands',
+                    ],
+                    'fit' => 'sgt',
+                    'tone' => 'lux',
+                    'perks' => ['Private Driver-Guide', 'Fully Customised Itinerary', '24/7 Travel Concierge Support'],
+                ],
+                'custom_cta' => [
+                    'shared' => 'shared.custom_cta',
+                    'fit' => 'sgt',
+                    'tone' => 'lux',
+                    'eyebrow' => 'Design Your Trip',
+                    'heading' => 'Looking for a Private Tour Made or You',
+                    'text' => 'Share your plans, and we’ll create the perfect Scotland itinerary.',
+                    'trust' => [
+                        ['icon' => 'users', 'text' => 'Scotland Travel Experts'],
+                        ['icon' => 'check-circle', 'text' => 'Fully Customized Tours'],
+                        ['icon' => 'headset', 'text' => '7 Day Customer Support'],
+                        ['icon' => 'thumbs-up', 'text' => 'Stress-Free Planning'],
+                    ],
+                    'button' => 'Request a Custom Tour',
+                ],
+                'payments' => [
+                    'shared' => 'home.payments',
+                    'fit' => 'esc',
+                    'tone' => 'lux',
+                    'eyebrow' => 'Pure Travel Ease',
+                    'heading' => 'Discover Scotland the Stress-Fress Way',
+                    'text' => 'We take care of every detail so you can simply show up, breathe in the Highland air, and let Scotland do the rest.',
+                    'items' => [
+                        ['icon' => 'users', 'title' => 'Every Detail. Already Handled.', 'text' => 'Native Scottish experts plan every moment — the hidden gems, the perfect pace, the insider stops. You arrive knowing nothing has been left to chance.'],
+                        ['icon' => 'search', 'title' => 'Insider Access. Zero Queues.', 'text' => 'Private guide relationships open doors public tours never reach. Exclusive access, no crowds, no wasted hours — just the best of Scotland, all yours.'],
+                        ['icon' => 'shield', 'title' => 'We Drive. You Discover.', 'text' => 'No left-hand roads, no roundabouts, no stress. Your private Scottish chauffeur handles every transfer so you simply sit back and let Scotland unfold.'],
+                    ],
+                    'button' => '',
+                ],
+                'why' => [
+                    'shared' => 'home.why',
+                    'fit' => 'esc',
+                    'variant' => 'row',
+                    'phone_carousel' => true,
+                    'hide_text_on_mobile' => true,
+                    'min_h' => 881,
+                    'photo_h' => 500,
+                    'eyebrow' => 'Why Choose Us',
+                    'heading' => 'Private Tours Done Differently',
+                    'paragraphs' => [
+                        'Most travellers who choose a private tour do so for one reason — they want Scotland to feel personal, not packaged. No shared coaches, no waiting for strangers, no itinerary built for the masses. At Dream Trips Scotland, every private tour is designed around you alone — your pace, your interests, your family, your story. From the moment your chauffeur meets you at arrivals to the final farewell, every detail is handled with quiet precision by people who know and love this land deeply.',
+                    ],
+                    'button' => 'Get Instant Quote',
+                    'image' => $image('2026/06/luxury-why-right', 'A guide opening the door of a private minibus for guests on a Highland road beneath a golden peak', 1300, 725),
+                    'items' => [
+                        ['icon' => 'car', 'title' => 'Your Own Private Chauffeur', 'text' => 'Your vehicle and chauffeur are yours alone — ready when you are, stopping where you wish.'],
+                        ['icon' => 'flag-outline', 'title' => 'Built Around You Alone', 'text' => 'Every itinerary crafted around your pace and interests — never a template, always personal.'],
+                        ['icon' => 'users', 'title' => 'Insider Access Included', 'text' => 'Local relationships built over fifteen years unlock doors no public tour ever reaches.'],
+                        ['icon' => 'map-fold', 'title' => 'Complete Privacy', 'text' => 'No crowds, no strangers. Just you and Scotland entirely on your terms.'],
+                    ],
+                ],
+                'benefits' => [
+                    'fit' => 'esc',
+                    'type' => 'benefits',
+                    'tone' => 'lux',
+                    'eyebrow' => 'Smooth Experiences',
+                    'heading' => 'How We Make Travel Effortless',
+                    'text' => 'Explore Scotland stress-free. We take care of every detail, including transport, stays, and experiences, so you enjoy every moment.',
+                    'us' => [
+                        'badge' => '456+ Five-Star Travelers',
+                        'title' => 'With DreamTrips Scotland',
+                        'items' => [
+                            ['title' => 'Expertly Planned Routes', 'text' => 'Thoughtfully designed by local Scotland experts.'],
+                            ['title' => 'Exclusive Access', 'text' => 'Enjoy special experiences and priority entry at top attractions.'],
+                            ['title' => 'Curated Private Experiences', 'text' => 'Handpicked accommodations and private culinary experiences.'],
+                            ['title' => 'Your Own Private Guide', 'text' => 'A dedicated driver-guide focused entirely on your comfort and pace.'],
+                        ],
+                        'button' => 'Start Your Journey Today',
+                        'image' => $image('2026/05/customized-small-group-tours', 'A group enjoying a boat trip on a Scottish loch', 1300, 726),
+                    ],
+                    'diy' => [
+                        'badge' => 'The DIY Travel Problem',
+                        'title' => 'Doing It Yourself',
+                        'items' => [
+                            ['title' => 'Complex Trip Planning', 'text' => 'Time-consuming research on routes, hotels, and logistics.'],
+                            ['title' => 'Hidden Costs', 'text' => 'Unexpected fees with no dedicated support.'],
+                            ['title' => 'Driving & Navigation Stress', 'text' => 'Unfamiliar roads and daily logistics can be overwhelming.'],
+                            ['title' => 'Limited Access & Flexibility', 'text' => 'Less guidance means fewer hidden experiences in Scotland.'],
+                        ],
+                        'button' => 'Let Us Handle Everything',
+                        'image' => $image('2026/05/scotland-2-1', '', 1300, 731),
+                    ],
+                ],
+                'gallery' => [
+                    'shared' => 'home.gallery',
+                    'fit' => 'esc',
+                    'hide_on_mobile' => false,
+                    'variant' => 'marquee',
+                    'eyebrow' => 'Gallery',
+                    'heading' => 'Discover the Best of Scotland',
+                    'text' => 'An inside look at the landscapes, culture, and unforgettable experiences that await you on our expertly guided journeys.',
+                    // The photos drift past in this order on the old page.
+                    'items' => [
+                        ['title' => 'Glencoe Valley', 'image' => $image('2026/06/glencoe-valley', 'Walkers in Glencoe Valley')],
+                        ['title' => 'Edinburgh Castle', 'image' => $image('2026/06/edinburgh-castle', 'Visitors with backpacks walking across the cobbles towards Edinburgh Castle')],
+                        ['title' => 'Isle of Skye', 'image' => $image('2026/06/isle-of-skye', 'A tour group on the Isle of Skye')],
+                        ['title' => 'Neist Point Lighthouse', 'image' => $image('2026/05/scotland-tours-3', 'Neist Point Lighthouse on the Isle of Skye')],
+                        ['title' => 'Loch Lomond', 'image' => $image('2026/06/loch-lomond', 'A tour group beside Loch Lomond')],
+                        ['title' => 'Castle Stalker', 'image' => $image('2026/06/castle-stalker', 'Walkers near Castle Stalker')],
+                    ],
+                ],
+                'reviews' => [
+                    'fit' => 'esc',
+                    'type' => 'group-reviews',
+                    'tone' => 'dark',
+                    'eyebrow' => 'Testimonials',
+                    'heading' => 'What Our Guests Say',
+                    'rating' => $google,
+                    // The old page plays a YouTube video above the heading (not on phones); the photo is a still from it.
+                    'video_id' => 'VEgYa9z4-s4',
+                    'image' => $image('2025/05/glenfinnan-viaduct', 'The Jacobite steam train crossing the Glenfinnan Viaduct', 1920, 1080),
+                    'items' => [
+                        ['name' => 'Sandra & William T.', 'label' => 'Private Anniversary Journey · 7 Days', 'quote' => 'My husband surprised me with this trip for our 30th anniversary and I was speechless from start to finish. The attention to detail was unlike anything we have ever experienced — flowers in our room at every property, a private sunset cruise on Loch Lomond, and a guide who somehow knew exactly when to speak and when to simply let Scotland do the talking.'],
+                        ['name' => 'Patricia H.', 'label' => 'Solo Private Luxury Tour · 6 Days', 'quote' => 'As someone who had always dreamed of Scotland but feared the logistics of travelling there alone, this was the perfect answer. I never once felt like a solo traveller — I felt like a guest. Every morning I woke up knowing exactly what extraordinary thing awaited me that day. That peace of mind alone was worth every penny.'],
+                        ['name' => 'The Morrison Family', 'label' => 'Family Luxury Tour · 9 Days', 'quote' => 'We brought three generations of our family to Scotland — grandparents, parents, and two teenage grandchildren — and somehow every single one of us was completely captivated. The guides made history come alive for the children while keeping the experience genuinely luxurious for the adults. A near impossible balance, pulled off perfectly.'],
+                    ],
+                ],
+                'faq' => [
+                    'fit' => 'esc',
+                    'type' => 'faq-image',
+                    'min_h' => 883,
+                    'eyebrow' => 'Travel FAQs',
+                    'heading' => 'Frequently Asked Question',
+                    'items' => [
+                        ['q' => 'What can we expect from a private Scotland tour?', 'a' => 'Enjoy a completely stress-free Scotland journey with a private driver-guide, carefully selected hotels, daily breakfasts, attraction entry fees, and exclusive local experiences—all included in one transparent price.'],
+                        ['q' => 'Is the price all-inclusive, or are there extras?', 'a' => 'None. Enjoy complete peace of mind with transparent, all-inclusive pricing. From your accommodation and private transport to your guide and experiences, everything is covered—so you can focus on making memories, not tracking expenses.'],
+                        ['q' => 'What does a private tour actually include for me?', 'a' => 'With a dedicated local guide by your side throughout the journey, every detail is taken care of. From seamless logistics to fascinating local insights, you can simply relax and experience Scotland without the stress of planning.'],
+                        ['q' => 'How customizable is a private tour?', 'a' => 'Every tour is crafted exclusively around you. No fixed schedules, no compromises—just a personalized Scottish journey shaped by your interests, preferred pace, and the experiences that matter most to you.'],
+                        ['q' => 'Who will I be travelling with?', 'a' => 'Only your chosen companions. Our private tours are reserved exclusively for your group—whether it’s just the two of you, your family, or close friends. Enjoy a dedicated guide and private vehicle throughout, with no strangers, no shared schedules, and complete freedom to travel your way. This is Scotland, tailored entirely around you.'],
+                    ],
+                ],
+                // The closing band is the lattice band of "custom_cta" with a red glow in its corner and plain-text reassurances.
+                'closing' => [
+                    'shared' => 'shared.custom_cta',
+                    'type' => 'custom-cta',
+                    'fit' => 'sgt',
+                    'tone' => 'lux',
+                    'glow' => 'red',
+                    'one_line_on_phone' => true,
+                    'heading_id' => 'closing-heading',
+                    'min_h' => 513,
+                    'eyebrow' => 'Your Private Journey',
+                    'heading' => 'Plan Your Private Scotland Tour',
+                    'text' => 'Let Scotland’s stories become yours. Our team of native experts is ready to craft something extraordinary — crafted entirely around you.',
+                    'trust' => [
+                        ['text' => 'No commitment required'],
+                        ['text' => 'Response within 24 hours'],
+                        ['text' => '15 years of expertise'],
+                    ],
+                    'button' => 'Start Planning',
+                ],
+            ],
+        ],
+    ];
+};

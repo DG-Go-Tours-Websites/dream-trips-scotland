@@ -145,7 +145,7 @@
                             <span>
                                 <span @class(['block', 'font-semibold' => ! $ok])>{{ $title }}</span>
                                 @unless ($ok)
-                                    <span class="block text-slate-600">{{ $detail }} <a class="underline" href="{{ $fix }}">Fix</a></span>
+                                    <span class="block text-slate-600">{{ $detail }} @if (auth()->user()?->isAdmin() || ! in_array($fix, [route('admin.recaptcha.edit'), route('admin.ghl.edit'), route('admin.sheets.edit')], true))<a class="underline" href="{{ $fix }}">Fix</a>@endif</span>
                                 @endunless
                             </span>
                         </li>
@@ -156,6 +156,12 @@
                 <a class="btn" href="{{ route('admin.packages.create') }}">New package</a>
                 <a class="btn" href="{{ route('admin.content.index', 'articles') }}">Articles</a>
                 <a class="btn" href="/" target="_blank" rel="noopener">View site</a>
+                @if (auth()->user()?->isAdmin())
+                    <form method="post" action="{{ route('admin.cache.clear') }}" class="inline">
+                        @csrf
+                        <button type="submit" class="btn" data-confirm="Clear the site's cache? Pages are rebuilt on their next visit, so the first visits may be a little slower.">Clear cache</button>
+                    </form>
+                @endif
             </section>
         </div>
     </div>

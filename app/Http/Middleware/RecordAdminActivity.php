@@ -16,7 +16,7 @@ use Throwable;
 class RecordAdminActivity
 {
     /** These call outside services and change no versioned content, so they hold no transaction open. */
-    private const NO_TRANSACTION = ['admin.enquiries.*', 'admin.sheets.test', 'admin.sheets.backfill', 'admin.ghl.test', 'admin.ghl.setup', 'admin.recaptcha.check', 'admin.security.threat.test'];
+    private const NO_TRANSACTION = ['admin.enquiries.*', 'admin.sheets.test', 'admin.sheets.backfill', 'admin.ghl.test', 'admin.ghl.setup', 'admin.recaptcha.check', 'admin.security.threat.test', 'admin.cache.clear'];
 
     public function __construct(private ActivityRecorder $recorder) {}
 
