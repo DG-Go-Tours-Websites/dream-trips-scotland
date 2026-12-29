@@ -75,7 +75,7 @@ Built from the owner's full-page screenshot of the old page, so please check:
 | Travel guide download | The checklist file was not recovered. "Download Now!" opens the enquiry form |
 | Travel Guides page | Ireland guides and Ireland text left out. Send Scotland replacements if wanted |
 | Testimonial page | The old Google review feed showed reviews of "Go Irish Tours" and was left out. Send Dream Trips Scotland reviews to add |
-| FAQs | Written from the Terms because the old page held filler text. Check the answers |
+| FAQs | The /faqs page now copies the old site's 22 questions and answers in 5 categories (December 2026). Several answers differ from the Terms and Conditions, so confirm each is correct before ads run: the balance is "typically due 60 days before departure" (the Terms say 100 days); cancellation is "available under our flexible booking terms" (the Terms set fixed charges by notice period and non-refundable deposits); payment is by Visa, Mastercard, American Express and bank transfer (the Terms mention a card fee); "24/7 access" to the support team; the ETA and visa wording; "Never" for hidden fees. The earlier 14 Terms-based questions are in the admin Trash (Restore if wanted). The intro line above the list was changed to match the old page |
 | Images | 1 placeholder (`2025/02/travel-checklist-things-to-bring_`, the Travel Guides page), see IMAGE_CREDITS.md |
 | Domain | To be provided |
 | Google Tag Manager ID | To be provided (the old site used GTM-5H6JFD5G and Ads tag AW-18122968942) |

@@ -7,6 +7,7 @@ use App\Models\Faq;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
 use App\Services\MediaLibrary;
+use App\Support\HtmlSanitizer;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -183,29 +184,17 @@ class ContentSeeder extends Seeder
         }
     }
 
-    /** Answered only from the Terms and Conditions; keep the two in step. */
+    /** The 22 questions on the old site's FAQs page, in 5 categories (data/faqs.json). */
     private function faqs(): void
     {
-        $faqs = [
-            'How do I book?' => 'You can book by phone (credit card) or through our payment portal. Using either method, or paying by bank transfer, confirms agreement to our Terms and Conditions for all travellers.',
-            'How much is the deposit?' => 'The standard deposit is 30% of the total trip price. Some services, such as golf, event tickets, special accommodation and transport, may require full payment upfront. Those amounts are non-refundable and are flagged when you book.',
-            'When is the balance due?' => 'The balance is due 100 days before departure, unless otherwise agreed with our agent.',
-            'How can I pay, and are there card fees?' => 'You can pay by bank transfer or by credit card, through the online portal or by phone. A third-party payment processing fee of up to 5.5% applies to card transactions.',
-            'Is my deposit refundable?' => 'Deposits are non-refundable unless your tour is cancelled by us. In some cases they may be transferable to another date or traveller.',
-            'How do I cancel, and what does it cost?' => 'The lead passenger must cancel in writing (email is fine). If you booked through an agent, the agent must notify us. Cancellation takes effect when we confirm receipt. Charges depend on the notice given: 60 days or more, the 30% deposit; 30 to 59 days, 50% of the total trip cost; 15 to 29 days, 75%; 8 to 14 days, 90%; 0 to 7 days, 100%. Refunds are subject to a 10% handling fee, and supplier penalties may also apply.',
-            'Can I transfer my booking to someone else?' => 'Yes, if you authorise it in writing, the new traveller accepts the Terms and Conditions and has valid travel insurance (insurance is not transferable), and all fees are paid.',
-            'Do I need travel insurance?' => 'Yes. Travel insurance is mandatory for all travellers and must cover accidents, medical expenses, evacuation, cancellations and activities.',
-            'Who can drive on a self-drive tour?' => 'The main driver needs a valid credit card in their name and a licence held for at least two years, and should be aged 25 to 75. Some vehicles require drivers to be 30 or over, and younger or older drivers may be accepted with surcharges. Contact us if you are outside this age range.',
-            'What is included in a self-drive package?' => 'Accommodation, breakfasts, a rental car (with compulsory insurance, unlimited mileage and breakdown cover) and a personal itinerary.',
-            'What is included in an escorted tour?' => 'A driver-guide, vehicle, accommodation, breakfasts, attraction entry, sightseeing, tolls and road fees, and dining advice. For safety, drivers are limited to eight hours of driving plus one hour for lunch each day.',
-            'Can children travel?' => 'Travellers under 18 must be accompanied by an adult. Certain offers may have additional restrictions. Tell us if anyone in your party will be under 18 at the time of travel.',
-            'What if you cancel or change my booking?' => 'We may cancel if minimum numbers are not met or payments are not made on time. If we cancel for other reasons, you may choose a refund or, if available, a replacement trip of equivalent standard and price. If we need to make changes, we will tell you as early as possible.',
-            'How do I make a complaint?' => 'Raise it in writing with your sales agent as soon as possible. They can escalate it to management.',
-        ];
+        $rows = json_decode(file_get_contents(database_path('seeders/data/faqs.json')), true);
 
-        $order = 0;
-        foreach ($faqs as $question => $answer) {
-            Faq::withTrashed()->firstOrCreate(compact('question'), ['answer' => $answer, 'sort_order' => ++$order]);
+        foreach ($rows as $order => $row) {
+            Faq::withTrashed()->firstOrCreate(['question' => $row['question']], [
+                'category' => $row['category'],
+                'answer' => HtmlSanitizer::clean($row['answer']),
+                'sort_order' => $order + 1,
+            ]);
         }
     }
 }

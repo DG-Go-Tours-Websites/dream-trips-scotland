@@ -105,7 +105,7 @@ Each has a list: **Add**, **Edit**, arrows to reorder, **Delete**.
 
 - A tour type's address cannot be changed after it is created. A new tour type also needs a developer to give it a page.
 - **Testimonials:** "Shown on" chooses the page. Publish only real reviews, in the guest's words, with their permission.
-- **FAQs:** answers are based on the Terms and Conditions; keep both in step.
+- **FAQs:** each question has a **Category** (the heading it sits under on the FAQs page; questions with the same category are grouped, in position order, and the first of each group opens first). The page numbers them automatically, so type the question without a number. Answers can use bold, italic, links and lists. The answers should agree with the Terms and Conditions; keep both in step.
 
 ## Images
 

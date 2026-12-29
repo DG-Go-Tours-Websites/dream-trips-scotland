@@ -121,7 +121,7 @@ return function (Closure $image): array {
                 ],
                 'highlights' => ['hide_on_mobile' => true, 'shared' => 'shared.highlights'],
                 'stories' => ['hidden' => true] + $stories,
-                'faq_list' => ['type' => 'faq-list', 'heading' => 'Frequently Asked Questions', 'text' => 'Answers taken from our Terms and Conditions, where you can read the full details.'],
+                'faq_list' => ['type' => 'faq-list', 'heading' => 'Frequently Asked Questions', 'text' => 'Helpful answers to your most common Scotland travel questions, all in one place.'],
                 'ready' => ['heading' => 'Ready to Start?', 'paragraphs' => ['Tell us when you would like to travel and what you would love to see. One of our travel specialists will put together a free, no-obligation quote for your Scotland trip.'], 'button' => 'Get Free Quote', 'image' => $image('2026/05/small-group-3', '', 1920, 1080)],
                 'assurances' => $assurances,
                 'stories_again' => ['hidden' => true, 'shared' => 'shared.stories'],

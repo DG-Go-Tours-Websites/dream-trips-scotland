@@ -111,10 +111,11 @@ class ContentTypes
             ],
             'faqs' => [
                 'label' => 'FAQs', 'singular' => 'question', 'model' => Faq::class, 'title' => 'question', 'order' => true,
-                'columns' => ['is_active' => 'Shown'],
+                'columns' => ['category' => 'Category', 'is_active' => 'Shown'],
                 'fields' => [
+                    $text('category', 'Category', false, 120) + ['help' => 'The heading the question sits under on the FAQs page. Questions with the same category are grouped, in position order.'],
                     $text('question', 'Question', true),
-                    $area('answer', 'Answer', true),
+                    ['type' => 'richtext'] + $area('answer', 'Answer', true),
                     $order, $active,
                 ],
             ],
