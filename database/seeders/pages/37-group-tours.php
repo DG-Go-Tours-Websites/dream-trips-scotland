@@ -219,6 +219,7 @@ return function (Closure $image): array {
                         'Ready to plan your group’s Scottish adventure?',
                     ],
                     'trust' => ['Secure booking', 'Free quote', '5 star Rated'],
+                    'one_line_on_phone' => true,
                     'button' => 'Plan My Group Tour',
                 ],
             ],

@@ -251,6 +251,7 @@ return function (Closure $image): array {
                         'Ready to experience it for yourself?',
                     ],
                     'trust' => ['Secure booking', 'Free quote', '5 Star Rated'],
+                    'one_line_on_phone' => true,
                     'button' => 'Plan My Scotland Tour',
                 ],
             ],
