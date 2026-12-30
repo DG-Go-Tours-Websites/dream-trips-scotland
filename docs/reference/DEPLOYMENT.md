@@ -80,6 +80,8 @@ cd ~/apps/dream-trips-scotland && php83 artisan config:cache
 
 Changing `SITE_NOINDEX` also needs a fresh publish, which rewrites `.htaccess`.
 
+Built files (`build/assets`) have a hash in their names, so a publish also puts `deploy/hostinger/build-assets.htaccess` in that folder as `.htaccess`: every file there is cached for a year with `immutable`. The main `.htaccess` also lists `application/x-javascript` for a year as a fallback. After a change, check one CSS, one JavaScript and one font file with `curl -sI` and look for `Cache-Control: public, max-age=31536000, immutable`; Hostinger's content network sits in front and could alter it.
+
 ## Email
 
 Set the SMTP values in `.env` (see [FORMS_AND_TRACKING.md](FORMS_AND_TRACKING.md#email)), then `config:cache` and send a test enquiry. Until then emails only go to the log.

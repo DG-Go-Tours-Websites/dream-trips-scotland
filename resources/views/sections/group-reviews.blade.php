@@ -5,14 +5,14 @@
     @if ($dark)
         {{-- Larger screens: the old page plays its background video in a 500px band that fades into navy (the photo is its still frame); phones show neither. --}}
         <div class="relative hidden h-[500px] overflow-hidden lg:block">
-            <x-media :media="$images[$content['image'] ?? 0] ?? null" alt="" sizes="100vw" class="absolute inset-0 size-full object-cover" />
+            <x-media :media="$images[$content['image'] ?? 0] ?? null" sizes="100vw" class="absolute inset-0 size-full object-cover" />
             @if (! empty($content['video_id']))
                 <div class="absolute inset-0" x-data="backgroundVideo({{ Js::from($content['video_id']) }})"></div>
             @endif
             <div class="absolute inset-0 bg-linear-to-b from-transparent to-deep"></div>
         </div>
     @else
-    <x-media :media="$images[$content['image'] ?? 0] ?? null" alt="" sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover" />
+    <x-media :media="$images[$content['image'] ?? 0] ?? null" sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover" />
     <div class="absolute inset-0 -z-10 bg-deep/70"></div>
     @endif
     <div @class(['mx-auto md:px-5', 'max-w-[1370px]' => ! $dark, 'relative max-w-[1440px] lg:-mt-[62px]' => $dark])>

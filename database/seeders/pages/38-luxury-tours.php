@@ -15,7 +15,7 @@ return function (Closure $image): array {
         'luxury-tours' => [
             'title' => 'Luxury Tours',
             'seo_title' => 'Luxury Tours Scotland | Dream Trips Scotland',
-            'meta_description' => 'Luxury private tours of Scotland: château stays, exclusive estate access and Michelin-starred dining, guided by those who know Scotland’s hidden treasures. Request a free quote.',
+            'meta_description' => 'Luxury private tours of Scotland: château stays, exclusive estate access and Michelin-starred dining with expert local guides. Request a free quote.',
             'sections' => [
                 // No view: switches the page to the landing header and footer (no menu). Switch it off in the admin to bring them back.
                 'landing' => [
@@ -30,7 +30,7 @@ return function (Closure $image): array {
                     'badge' => 'Trusted by 6,200+ Travelers Since 2010',
                     'badge_icon' => 'flag',
                     'heading' => 'Luxury Private Tours for the',
-                    'highlight' => 'Discerning Traveler.',
+                    'highlight' => 'Discerning Traveler',
                     'text' => 'Private château stays, exclusive estate access, and Michelin-starred dining—guided by those who know Scotland’s hidden treasures. Designed for those who expect nothing less than exceptional.',
                     'stats' => [
                         ['value' => '500+', 'label' => 'Private Journeys'],

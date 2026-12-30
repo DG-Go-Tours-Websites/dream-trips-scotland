@@ -2,7 +2,7 @@
     Base page. <x-layouts.app :title="…" :description="…" :image="$media" :breadcrumbs="['Page' => url]" noindex overlay>
     Use the "head" slot for page-specific tags such as image preloads.
 --}}
-@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'overlay' => false, 'landing' => null, 'breadcrumbs' => []])
+@props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false, 'ogType' => 'website', 'overlay' => false, 'landing' => null, 'breadcrumbs' => []])
 @php
     $title = $title ?: site('default_seo_title', site('brand_name'));
     // Search results show about 60 characters; a longer title loses the " | Brand" ending rather than its keywords.
@@ -13,6 +13,10 @@
     $description = $description ?: site('default_meta_description');
     $image = $image ?: site()->media('default_social_media_id');
     $imageUrl = $image?->url(1200) ? url($image->url(1200)) : null;
+    // Share tags use a 1.91:1 JPEG made from the same image; if it cannot be made, the WebP is used instead.
+    $social = $imageUrl ? $image->social() : null;
+    $shareUrl = $social ? url($social['url']) : $imageUrl;
+    $shareAlt = ($image?->alt ?? '') !== '' ? $image->alt : $title;
     $canonical = url()->current();
     $noindex = $noindex || config('site.noindex');
     $favicon = site()->media('favicon_media_id')?->url(480);
@@ -41,15 +45,22 @@
     @if ($noindex)
         <meta name="robots" content="noindex, nofollow">
     @endif
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:site_name" content="{{ site('brand_name') }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonical }}">
-    @if ($imageUrl)
-        <meta property="og:image" content="{{ $imageUrl }}">
+    @if ($shareUrl)
+        <meta property="og:image" content="{{ $shareUrl }}">
+        @if ($social)
+            <meta property="og:image:type" content="{{ $social['type'] }}">
+            <meta property="og:image:width" content="{{ $social['width'] }}">
+            <meta property="og:image:height" content="{{ $social['height'] }}">
+        @endif
+        <meta property="og:image:alt" content="{{ $shareAlt }}">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:image" content="{{ $imageUrl }}">
+        <meta name="twitter:image" content="{{ $shareUrl }}">
+        <meta name="twitter:image:alt" content="{{ $shareAlt }}">
     @endif
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">

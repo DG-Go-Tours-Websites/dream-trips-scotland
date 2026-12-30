@@ -11,7 +11,7 @@
                     <div class="relative">
                         <x-icon name="quote" class="absolute right-0 top-0 size-9 text-brand" />
                         @if ($review->image && ! $review->image->is_placeholder)
-                            <img src="{{ $review->image->url() }}" alt="" width="64" height="64" class="mx-auto size-16 rounded-full object-cover" loading="lazy">
+                            <img src="{{ $review->image->url() }}" alt="{{ $review->image->alt }}" width="64" height="64" class="mx-auto size-16 rounded-full object-cover" loading="lazy">
                         @else
                             <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-pale text-lg font-semibold text-brand-dark" aria-hidden="true">{{ \Illuminate\Support\Str::substr($review->name, 0, 1) }}</span>
                         @endif

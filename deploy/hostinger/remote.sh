@@ -33,6 +33,8 @@ if [ -f "$WEB/default.php" ]; then
     mv "$WEB/default.php" "$APP/storage/app/hostinger-default.php.bak"
 fi
 rsync -a --delete public/build/ "$WEB/build/"
+# Built files are named by hash, so they are cached for a year (the sync above would delete this file).
+cp deploy/hostinger/build-assets.htaccess "$WEB/build/assets/.htaccess"
 rsync -a public/images/ "$WEB/images/"
 cp public/favicon.png "$WEB/favicon.png"
 cp deploy/hostinger/index.php "$WEB/index.php"

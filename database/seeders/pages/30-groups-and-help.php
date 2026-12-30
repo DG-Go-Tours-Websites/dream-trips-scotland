@@ -113,7 +113,7 @@ return function (Closure $image): array {
                 'hero' => [
                     'badge' => 'FAQs',
                     'badge_icon' => 'question',
-                    'heading' => 'Your Questions,',
+                    'heading' => 'Your Scotland Tour Questions,',
                     'highlight' => 'Answered',
                     'text' => 'Answers about booking, deposits, payments, cancellations, travel insurance and what is included in our Scotland tours.',
                     'image' => $image('2023/12/untitled-design-51', 'Highland glen under a cloudy sky', 1920, 900),
@@ -170,7 +170,7 @@ return function (Closure $image): array {
             'sections' => [
                 'thank_you' => [
                     'type' => 'thank-you',
-                    'heading' => 'Tapadh leat ( Thank You )',
+                    'heading' => 'Tapadh leat (Thank You)',
                     'image' => $image('2025/06/81329-castle-campbell-large-1-2-1-684305b344622', 'Castle Campbell', 1024, 402),
                     'subheading' => 'Thank You for Choosing Dream Trips Scotland!',
                     'paragraphs' => [

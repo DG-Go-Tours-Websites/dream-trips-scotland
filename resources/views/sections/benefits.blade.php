@@ -6,7 +6,7 @@
     </div>
     <div class="grid lg:grid-cols-2">
         <div class="relative isolate flex flex-col overflow-hidden px-5 py-[60px] text-white md:px-[110px] {{ $lux ? 'lg:min-h-[631px]' : 'lg:min-h-[629px]' }} lg:px-[60px]">
-            <x-media :media="$images[$us['image'] ?? 0] ?? null" alt="" sizes="50vw" class="absolute inset-0 -z-20 size-full object-cover" />
+            <x-media :media="$images[$us['image'] ?? 0] ?? null" sizes="50vw" class="absolute inset-0 -z-20 size-full object-cover" />
             <div class="absolute inset-0 -z-10 bg-brand-deep/85"></div>
             <p class="inline-flex w-fit items-center gap-2 {{ $esc ? 'font-sans' : 'font-ui' }} text-sm font-semibold leading-[21px] max-lg:self-center"><x-icon name="check" class="size-4 text-[#6ec1e4]" /> {{ $us['badge'] }}</p>
             <h3 class="mt-4 font-display text-[30px] max-lg:text-center font-bold leading-9 tracking-[1.5px]">{{ $us['title'] }}</h3>
@@ -21,7 +21,7 @@
             <x-enquiry-link :form="$us['button']" class="mt-9 inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#c94b47] px-6 font-sans text-sm font-bold uppercase leading-[14px] tracking-[1.68px] text-white hover:bg-cta-hover">{{ $us['button'] }} <x-icon name="arrow-right" class="size-4" /></x-enquiry-link>
         </div>
         <div class="relative isolate flex flex-col overflow-hidden {{ $lux ? 'bg-[#faf6ef]' : 'bg-pale' }} px-5 py-[60px] md:px-[110px] {{ $lux ? 'lg:min-h-[631px]' : 'lg:min-h-[629px]' }} lg:px-[60px]">
-            <x-media :media="$images[$diy['image'] ?? 0] ?? null" alt="" sizes="50vw" class="absolute inset-0 -z-10 size-full object-cover opacity-20" />
+            <x-media :media="$images[$diy['image'] ?? 0] ?? null" sizes="50vw" class="absolute inset-0 -z-10 size-full object-cover opacity-20" />
             <p class="inline-flex w-fit items-center gap-2 {{ $esc ? 'font-sans' : 'font-ui' }} text-sm font-semibold leading-[21px] text-heading max-lg:self-center"><x-icon name="x-circle" class="size-4 text-[#cc3366]" /> {{ $diy['badge'] }}</p>
             <h3 class="mt-4 font-display text-[30px] max-lg:text-center font-semibold leading-9 tracking-[1.5px] text-heading">{{ $diy['title'] }}</h3>
             <ul class="mt-6 max-lg:grid max-lg:grid-cols-2 max-lg:gap-4 lg:space-y-3.5">

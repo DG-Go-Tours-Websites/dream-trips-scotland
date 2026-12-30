@@ -15,7 +15,7 @@
     $lux = ($content['tone'] ?? null) === 'lux';
 @endphp
 <section class="relative isolate flex items-center overflow-hidden bg-[#031927] text-white {{ $sgt ? 'min-h-screen' : 'lg:min-h-[max(50rem,100svh)]' }}">
-    <x-media :media="$images[$content['image'] ?? 0] ?? null" alt="" eager sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <x-media :media="$images[$content['image'] ?? 0] ?? null" eager sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
     <div @class([
         'absolute inset-0 -z-10',
         'bg-[linear-gradient(106deg,#031927_39%,#031927a1_100%)] opacity-85' => ! $classic && ! $banner,

@@ -1,0 +1,6 @@
+# Copied to build/assets/.htaccess on the server by remote.sh (Vite empties public/build on every build,
+# so it cannot live there). Every file in this folder has a hash in its name that changes whenever the
+# file changes, so browsers may keep each one for a year without checking again.
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

@@ -1,6 +1,6 @@
 <section class="relative isolate bg-pale py-14 lg:pb-[130px] lg:pt-[90px]" aria-labelledby="cta-heading">
     @if (($art = $images[$content['image']] ?? null)?->url())
-        <img src="{{ $art->url() }}" alt="" width="{{ $art->width }}" height="{{ $art->height }}" loading="lazy" class="absolute inset-x-0 bottom-0 -z-10 h-auto w-full">
+        <img src="{{ $art->url() }}" alt="{{ $art->alt }}" width="{{ $art->width }}" height="{{ $art->height }}" loading="lazy" class="absolute inset-x-0 bottom-0 -z-10 h-auto w-full">
     @endif
     <div class="container-site text-center">
         <x-section-heading id="cta-heading" :eyebrow="$content['eyebrow']" :heading="$content['heading']" :text="$content['text']" class="[&>p]:max-w-[860px]" />

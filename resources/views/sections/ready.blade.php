@@ -6,7 +6,7 @@
 <section @class(['relative isolate overflow-hidden py-14 lg:py-[100px]', 'bg-brand-deep text-white' => $photo, 'bg-white text-center' => ! $photo]) aria-labelledby="{{ $id }}">
     @if ($photo)
         @if (($art = $images[$content['image']] ?? null)?->url())
-            <x-media :media="$art" alt="" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <x-media :media="$art" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
         @endif
         <div class="absolute inset-0 -z-10 bg-[linear-gradient(100deg,#01406ee6_0%,#01406e99_40%,#02223666_100%)]"></div>
     @endif

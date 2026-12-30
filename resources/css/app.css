@@ -246,6 +246,10 @@
     .prose-site h4 {
         font-size: 19px;
     }
+    /* Articles sit under the page title, so their section headings are h2 but keep the smaller size. */
+    .prose-article h2 {
+        font-size: 23px;
+    }
     .prose-site > :first-child {
         margin-top: 0;
     }

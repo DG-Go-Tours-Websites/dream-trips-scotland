@@ -5,7 +5,7 @@
         <ul class="mt-10 flex flex-wrap justify-center gap-[30px]">
             @foreach ($content['items'] as $item)
                 <li class="flex w-full max-w-[400px] flex-col bg-white shadow-card">
-                    <x-media :media="$images[$item['image'] ?? 0] ?? null" alt="" sizes="400px" class="h-[220px] w-full object-cover" />
+                    <x-media :media="$images[$item['image'] ?? 0] ?? null" sizes="400px" class="h-[220px] w-full object-cover" />
                     <div class="flex grow flex-col items-start p-6">
                         <h3 class="text-[22px] font-bold leading-7 text-heading">{{ $item['title'] }}</h3>
                         <p class="mt-3 grow text-base leading-6">{{ $item['text'] }}</p>

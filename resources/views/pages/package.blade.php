@@ -32,7 +32,7 @@
 
     {{-- Header --}}
     <section class="relative isolate flex min-h-[420px] flex-col items-center justify-center overflow-hidden bg-deep px-4 pb-24 pt-[110px] text-center text-white sm:min-h-[480px] lg:min-h-[480px] lg:pb-32 lg:pt-[130px]">
-        <x-media :media="$hero" alt="" eager sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <x-media :media="$hero" :alt="($hero?->alt && ! str_contains(mb_strtolower($hero->alt), mb_strtolower($package->title)) ? $hero->alt.': ' : '').$package->title" eager sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div class="absolute inset-0 -z-10 bg-deep/70"></div>
         <h1 class="mx-auto max-w-[900px] font-display text-[26px] font-bold leading-[1.2] sm:text-[32px] lg:text-[44px]">{{ $package->title }}</h1>
         @if ($package->destination || $package->days)
@@ -128,7 +128,13 @@
                                         @if ($photos->isNotEmpty())
                                             <div class="grid gap-3 sm:grid-cols-2">
                                                 @foreach ($photos as $photo)
-                                                    <x-media :media="$photo" sizes="(min-width: 640px) 380px, 100vw" class="h-[200px] w-full rounded-lg object-cover sm:h-[220px]" />
+                                                    @php
+                                                        $place = trim((string) $photo->alt);
+                                                        $photoAlt = $place === '' || str_contains(mb_strtolower($day->title), mb_strtolower($place))
+                                                            ? $day->title.', '.$package->title
+                                                            : $place.', '.$day->title;
+                                                    @endphp
+                                                    <x-media :media="$photo" :alt="$photoAlt" sizes="(min-width: 640px) 380px, 100vw" class="h-[200px] w-full rounded-lg object-cover sm:h-[220px]" />
                                                 @endforeach
                                             </div>
                                         @endif

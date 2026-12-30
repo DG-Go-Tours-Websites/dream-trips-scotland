@@ -28,7 +28,7 @@ return function (Closure $image): array {
                     'badge' => 'Trusted by 6,200+ Travelers Since 2010',
                     'badge_icon' => 'flag',
                     'heading' => 'Private Tours',
-                    'highlight' => 'Crafted for You.',
+                    'highlight' => 'Crafted for You',
                     'text' => 'Skip the stress of driving unfamiliar roads and group tour schedules. Relax while your private driver-guide handles everything—from logistics to local insights. Customized entirely around you.',
                     'stats' => [
                         ['value' => '500+', 'label' => 'Private Journeys'],

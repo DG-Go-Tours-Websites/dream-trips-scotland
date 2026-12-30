@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             HomeSeeder::class,
             PageSeeder::class,
             ContentSeeder::class,
+            MediaAltSeeder::class,
             AdminSeeder::class,
         ]);
     }

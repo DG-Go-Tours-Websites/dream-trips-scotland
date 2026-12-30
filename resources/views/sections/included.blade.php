@@ -19,7 +19,7 @@
         @if ($art?->url())
             <x-media :media="$art" sizes="(min-width: 1024px) 50vw, 100vw" class="h-full min-h-[260px] w-full object-cover" />
         @else
-            <x-media :media="$art" alt="" class="hidden min-h-[260px] lg:flex" />
+            <x-media :media="$art" class="hidden min-h-[260px] lg:flex" />
         @endif
     </div>
 </section>

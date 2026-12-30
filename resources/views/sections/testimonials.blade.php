@@ -22,7 +22,7 @@
                     <blockquote class="mt-4 grow text-[15px] leading-[22.5px]"><p>{{ $review->quote }}</p></blockquote>
                     <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
                         @if ($review->image && ! $review->image->is_placeholder)
-                            <img src="{{ $review->image->url() }}" alt="" width="33" height="33" class="size-[33px] rounded-full object-cover max-md:hidden" loading="lazy">
+                            <img src="{{ $review->image->url() }}" alt="{{ $review->image->alt }}" width="33" height="33" class="size-[33px] rounded-full object-cover max-md:hidden" loading="lazy">
                         @endif
                         <div class="grow">
                             <p class="font-ui text-base font-medium leading-4">{{ $review->name }}</p>

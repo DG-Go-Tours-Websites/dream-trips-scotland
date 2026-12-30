@@ -21,6 +21,11 @@ class MediaLibrary
 
     private const QUALITY = 72;
 
+    /** Share cards (Facebook, LinkedIn, X, messengers) use about 1.91:1; JPEG is the format every one of them reads. */
+    private const SOCIAL_WIDTH = 1200;
+
+    private const SOCIAL_RATIO = 1.91;
+
     /** @var array<string, array<string, string>> file index per directory */
     private array $indexes = [];
 
@@ -73,6 +78,48 @@ class MediaLibrary
         ])->save();
 
         return $media;
+    }
+
+    /**
+     * The share-card JPEG for an image: its largest WebP cropped to 1.91:1 from the middle, made the first
+     * time it is asked for and kept in the image's folder (the folder name changes when a file is replaced,
+     * so it cannot go stale). Returns the file, its size and type, or null when it cannot be made.
+     *
+     * @return array{file: string, width: int, height: int, type: string}|null
+     */
+    public function social(Media $media): ?array
+    {
+        if ($media->is_placeholder || empty($media->variants)) {
+            return null;
+        }
+
+        $disk = Storage::disk('public');
+        $largest = max($media->variants);
+        $width = min(self::SOCIAL_WIDTH, $largest);
+        $height = (int) round($width / self::SOCIAL_RATIO);
+        $file = "{$media->directory}/social.jpg";
+        $info = ['file' => $file, 'width' => $width, 'height' => $height, 'type' => 'image/jpeg'];
+
+        if ($disk->exists($file)) {
+            return $info;
+        }
+
+        try {
+            $image = $this->read($disk->path("{$media->directory}/{$largest}.webp"));
+            $sourceWidth = imagesx($image);
+            $sourceHeight = imagesy($image);
+            $scale = max($width / $sourceWidth, $height / $sourceHeight);
+            $cropWidth = (int) round($width / $scale);
+            $cropHeight = (int) round($height / $scale);
+
+            $canvas = imagecreatetruecolor($width, $height);
+            imagefill($canvas, 0, 0, imagecolorallocate($canvas, 255, 255, 255)); // JPEG has no transparency
+            imagecopyresampled($canvas, $image, 0, 0, intdiv($sourceWidth - $cropWidth, 2), intdiv($sourceHeight - $cropHeight, 2), $width, $height, $cropWidth, $cropHeight);
+
+            return @imagejpeg($canvas, $disk->path($file), 85) ? $info : null;
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     /** Resolve a seed image key to a Media record, creating a placeholder when the file is missing. */

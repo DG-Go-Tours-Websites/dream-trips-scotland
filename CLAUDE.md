@@ -35,7 +35,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | Path | Holds |
 |---|---|
 | `app/Models` | Eloquent models |
-| `app/Services/MediaLibrary.php` | Image to responsive WebP; placeholders |
+| `app/Services/MediaLibrary.php` | Image to responsive WebP; placeholders; `social()` makes the 1200 x 628 JPEG used in share tags (`Media::social()`) the first time a page asks for it and keeps it as `social.jpg` in the image's folder |
 | `app/Services/PageSections.php` | Prepares a page's sections and the records they need |
 | `app/Http/Controllers` | `Page` (pages, articles, redirects), `Package`, `Sitemap`, `Enquiry`; `Admin/` for the staff area |
 | `app/Services/EnquiryService.php`, `Recaptcha.php`, `Ghl/`, `Sheets/` | Saving enquiries, robot check, GoHighLevel, Google Sheet (`resources/google-sheets/Code.gs` is the Apps Script staff paste into their sheet) |
@@ -49,7 +49,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | `app/Support/Security/` | Sign-in security: `LoginGuard` (lockout + alert), `ThreatNetwork` (AbuseIPDB), `TwoFactor`, `Passkeys`, `LoginAddress`, `PasswordPolicy`, `SecuritySettings`; controllers `Admin/AuthController`, `AccountController`, `SecurityController`, `SessionController` (keep-alive/status); `DraftController`; `Http/Middleware/EnforceIdleTimeout`, `RestoreDraft`; `Models/AdminDraft`; `resources/js/admin/idle-timeout.js`, `drafts.js` |
 | `routes/admin.php`, `resources/views/admin`, `resources/js/admin` | The admin (own CSS and JS) |
 | `app/Support` | `Site` settings (`site('phone')`), `Consent`, `Attribution`, `CookieChoice`, `PhoneNumber`, `HtmlSanitizer`, `Icons` |
-| `database/seeders` | Starting content; `pages/` (one definition per page), `data/faqs.json` (the FAQs page questions), `data/packages.json` (38 packages, 4 of them unpublished drafts copied from the old site in December 2026: highlands-isles-ancient-wonders-2, a-journey-through-britain-castles-coastlines-culture, scenic-britain-castles-countryside-culture, grand-journey-through-britain-ireland, added to an existing database by the `add_four_draft_packages` migration; a row with `"draft": true` is created unpublished), `data/content/` (article and legal text), `media/` (source images) |
+| `database/seeders` | Starting content; `pages/` (one definition per page), `data/faqs.json` (the FAQs page questions), `data/media-alts.json` (alt text for images that had none, applied by `MediaAltSeeder` and the `add_missing_image_alt_text` migration; staff-written alt text is never replaced), `data/packages.json` (38 packages, 4 of them unpublished drafts copied from the old site in December 2026: highlands-isles-ancient-wonders-2, a-journey-through-britain-castles-coastlines-culture, scenic-britain-castles-countryside-culture, grand-journey-through-britain-ireland, added to an existing database by the `add_four_draft_packages` migration; a row with `"draft": true` is created unpublished), `data/content/` (article and legal text), `media/` (source images) |
 | `resources/views/components` | Reusable Blade components |
 | `resources/views/sections` | One partial per page section type |
 | `resources/views/pages` | `show` (designed and text pages), `article`, `packages`, `package` |
@@ -57,7 +57,7 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 | `resources/js/components` | One Alpine component per file |
 | `config/site.php` | Preview switch, menu packages, country codes, form options, admin seed |
 | `config/redirects.php` | Old site addresses and where they now go |
-| `deploy/hostinger` | Publish scripts and the server front controller |
+| `deploy/hostinger` | Publish scripts and the server front controller; `build-assets.htaccess` is copied to `build/assets/.htaccess` by `remote.sh` (files there have hashed names, so they get `Cache-Control: public, max-age=31536000, immutable`; it cannot live in `public/build`, which Vite empties) |
 
 ## How pages work
 
@@ -103,6 +103,9 @@ https://hushed-slategray-stork-91.hostingersite.com (`SITE_NOINDEX=true`). Publi
 ## Conventions
 
 - Page wording is data (`page_sections`), not Blade text. Image ids inside that data use a key named `image`.
+- Share tags (`layouts/app`): `og:image` and `twitter:image` are the image's 1.91:1 JPEG (`Media::social()`, falls back to the WebP) with `og:image:type`, `width`, `height` and `alt` (the image's description, else the page title); `og:type` is `website`, or `article` for articles (`og-type` prop). Keep search descriptions at 160 characters or fewer.
+- Alt text lives on the image (`media.alt`, admin Media tab) and `x-media` uses it unless a view passes its own. Every photo, background photo and reviewer picture gets a description (package heroes add the tour name). Only icons, quiz option pictures, menu thumbnails that sit inside a link with text, and the aria-hidden marquee copies keep `alt=""`; do not force `alt=""` on a photo.
+- Headings: every page has one H1 and no skipped levels. Article text uses h2 for its sections (`.prose-article` keeps them at the h3 size; the `heading_and_article_tidy` migration moved existing articles). Package day photos get the alt "Place, Day title" (`pages/package`).
 - Page titles over 60 characters drop the " | brand" ending (layout); keep search titles short. Article addresses changed on 3 December 2026; the old ones are in `config/redirects.php`.
 - Colours and fonts come from the `@theme` tokens. Fonts are self-hosted.
 - Package URLs are `/package/{slug}`; tour type URLs are the tour type slug (`private-escorted` = Chauffeur Driven), matching the old site.

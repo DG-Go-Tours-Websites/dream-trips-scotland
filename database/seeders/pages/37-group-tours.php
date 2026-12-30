@@ -13,7 +13,7 @@ return function (Closure $image): array {
         'group-tours' => [
             'title' => 'Group Tours',
             'seo_title' => 'Group Tours Scotland | Dream Trips Scotland',
-            'meta_description' => 'Private group tours of Scotland for families, friends and teams: expert guides, handpicked stays and a driver. Crafted group tours with every detail handled. Request a free quote.',
+            'meta_description' => 'Private group tours of Scotland for families, friends and teams: expert guides, handpicked stays and a driver. Request a free quote.',
             'sections' => [
                 // No view: switches the page to the landing header and footer (no menu). Switch it off in the admin to bring them back.
                 'landing' => [

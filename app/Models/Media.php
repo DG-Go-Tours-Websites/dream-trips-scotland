@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\MediaLibrary;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
@@ -37,6 +38,18 @@ class Media extends Model
     private function version(): string
     {
         return $this->updated_at ? '?v='.$this->updated_at->timestamp : '';
+    }
+
+    /**
+     * The 1.91:1 JPEG used in share tags (og:image, twitter:image), or null when it cannot be made.
+     *
+     * @return array{url: string, width: int, height: int, type: string}|null
+     */
+    public function social(): ?array
+    {
+        $made = app(MediaLibrary::class)->social($this);
+
+        return $made ? ['url' => Storage::disk('public')->url($made['file']).$this->version()] + $made : null;
     }
 
     public function srcset(): string
